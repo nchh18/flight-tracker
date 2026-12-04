@@ -2183,3 +2183,12 @@ checked_at,region,dest,trip,depart,return,price,airlines,stops
 2026-12-03T10:19:43+00:00,germany,MUC,rt,2027-02-18,2027-02-28,935,Turkish Airlines,1
 2026-12-03T10:19:43+00:00,korea,ICN,rt,2027-04-02,2027-04-09,465,Shandong,1
 2026-12-03T10:19:43+00:00,hungary,BUD,rt,2027-03-04,2027-03-14,1156,Turkish Airlines,1
+2026-12-04T08:56:58+00:00,norway,OSL,ow,2027-01-23,,575,"Etihad, Scandinavian Airlines",2
+2026-12-04T08:56:58+00:00,belgium,BRU,ow,2027-03-19,,637,Etihad,1
+2026-12-04T08:56:58+00:00,croatia,DBV,ow,2026-12-24,,624,"Qatar Airways, Croatia",2
+2026-12-04T08:56:58+00:00,germany,MUC,ow,2027-03-27,,488,Gulf Air,1
+2026-12-04T08:56:58+00:00,luxembourg,LUX,ow,2027-05-22,,926,"Air France, Luxair",1
+2026-12-04T08:56:58+00:00,luxembourg,LUX,ow,2026-12-25,,606,"Qatar Airways, SWISS",2
+2026-12-04T08:56:58+00:00,france,NCE,ow,2027-02-02,,504,Turkish Airlines,1
+2026-12-04T08:56:58+00:00,germany,MUC,rt,2027-05-01,2027-05-15,1004,Oman Air,1
+2026-12-04T08:56:58+00:00,japan,KIX,rt,2026-12-24,2026-12-31,1247,Trinity Airways,1
