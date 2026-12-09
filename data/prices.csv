@@ -2723,3 +2723,9 @@ checked_at,region,dest,trip,depart,return,price,airlines,stops
 2026-12-08T20:31:54+00:00,italy,MXP,ow,2027-08-08,,507,Qatar Airways,1
 2026-12-08T20:31:54+00:00,korea,ICN,rt,2027-04-02,2027-04-09,690,Singapore Airlines,0
 2026-12-08T20:31:54+00:00,thailand,CNX,rt,2027-05-24,2027-05-28,648,THAI,1
+2026-12-09T11:35:59+00:00,hungary,BUD,ow,2027-01-21,,557,Qatar Airways,1
+2026-12-09T11:35:59+00:00,portugal,OPO,ow,2027-02-01,,657,"Qatar Airways, Iberia",2
+2026-12-09T11:35:59+00:00,norway,OSL,ow,2027-01-23,,767,Turkish Airlines,1
+2026-12-09T11:35:59+00:00,netherlands,AMS,ow,2027-03-09,,351,"Malaysia Airlines, Oman Air",2
+2026-12-09T11:35:59+00:00,denmark,CPH,ow,2027-03-08,,608,Qatar Airways,1
+2026-12-09T11:35:59+00:00,germany,FRA,ow,2027-02-22,,527,Etihad,1
