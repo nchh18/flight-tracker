@@ -2763,3 +2763,16 @@ checked_at,region,dest,trip,depart,return,price,airlines,stops
 2026-12-10T06:17:34+00:00,germany,FRA,rt,2027-06-07,2027-06-21,1087,Emirates,1
 2026-12-10T06:17:34+00:00,france,CDG,ow,2027-02-25,,383,Oman Air,1
 2026-12-10T06:17:34+00:00,italy,FCO,ow,2027-02-13,,399,Oman Air,1
+2026-12-12T01:35:49+00:00,japan,HND,rt,2027-01-28,2027-02-02,770,Cathay Pacific,1
+2026-12-12T01:35:49+00:00,thailand,CNX,rt,2027-08-13,2027-08-17,668,THAI,1
+2026-12-12T01:35:49+00:00,hungary,BUD,ow,2027-01-21,,557,Qatar Airways,1
+2026-12-12T01:35:49+00:00,france,CDG,ow,2027-10-30,,504,Emirates,1
+2026-12-12T01:35:49+00:00,australia,PER,rt,2027-05-04,2027-05-14,628,Singapore Airlines,0
+2026-12-12T01:35:49+00:00,hong_kong,HKG,rt,2027-02-17,2027-02-24,394,Singapore Airlines,0
+2026-12-12T01:35:49+00:00,germany,MUC,rt,2027-02-18,2027-02-28,935,Turkish Airlines,1
+2026-12-12T01:35:49+00:00,germany,MUC,ow,2027-06-14,,575,Qatar Airways,1
+2026-12-12T01:35:49+00:00,italy,FCO,ow,2027-02-13,,399,Oman Air,1
+2026-12-12T01:35:49+00:00,japan,NRT,rt,2027-04-16,2027-04-23,775,Cathay Pacific,1
+2026-12-12T01:35:49+00:00,germany,MUC,ow,2027-10-25,,575,Qatar Airways,1
+2026-12-12T01:35:49+00:00,japan,CTS,rt,2027-02-14,2027-02-19,1116,Philippine Airlines,1
+2026-12-12T01:35:49+00:00,portugal,LIS,ow,2027-09-17,,715,Emirates,1
