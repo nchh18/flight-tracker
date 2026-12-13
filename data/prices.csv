@@ -2776,3 +2776,45 @@ checked_at,region,dest,trip,depart,return,price,airlines,stops
 2026-12-12T01:35:49+00:00,germany,MUC,ow,2027-10-25,,575,Qatar Airways,1
 2026-12-12T01:35:49+00:00,japan,CTS,rt,2027-02-14,2027-02-19,1116,Philippine Airlines,1
 2026-12-12T01:35:49+00:00,portugal,LIS,ow,2027-09-17,,715,Emirates,1
+2026-12-13T00:12:17+00:00,australia,PER,rt,2027-05-04,2027-05-14,628,Singapore Airlines,0
+2026-12-13T00:12:17+00:00,japan,NRT,rt,2027-07-27,2027-08-01,747,China Southern,1
+2026-12-13T00:12:17+00:00,germany,FRA,rt,2027-04-05,2027-04-15,1050,Etihad,1
+2026-12-13T00:12:17+00:00,belgium,BRU,ow,2027-01-28,,645,Emirates,1
+2026-12-13T00:12:17+00:00,czechia,PRG,ow,2027-04-07,,625,Turkish Airlines,1
+2026-12-13T00:12:17+00:00,new_zealand,AKL,rt,2027-02-12,2027-02-26,1367,Qantas,1
+2026-12-13T00:12:17+00:00,thailand,BKK,rt,2027-08-16,2027-08-20,361,Singapore Airlines,0
+2026-12-13T00:12:17+00:00,portugal,OPO,rt,2027-05-13,2027-05-23,1617,SWISS,1
+2026-12-13T00:12:17+00:00,croatia,DBV,ow,2027-01-07,,1305,"Emirates, Croatia",2
+2026-12-13T00:12:17+00:00,norway,OSL,ow,2027-01-23,,650,"Etihad, Scandinavian Airlines",2
+2026-12-13T00:12:17+00:00,australia,SYD,rt,2027-02-28,2027-03-07,714,Shenzhen,1
+2026-12-13T00:12:17+00:00,luxembourg,LUX,ow,2027-02-05,,670,"Qatar Airways, Luxair",2
+2026-12-13T00:12:17+00:00,thailand,CNX,rt,2027-02-24,2027-03-03,468,Malaysia Airlines,1
+2026-12-13T00:12:17+00:00,hong_kong,HKG,rt,2027-04-16,2027-04-23,399,Singapore Airlines,0
+2026-12-13T00:12:17+00:00,china,CAN,rt,2027-01-13,2027-01-18,350,Hainan,1
+2026-12-13T00:12:17+00:00,ireland,DUB,rt,2027-07-24,2027-08-03,2728,"THAI, Condor, Lufthansa",2
+2026-12-13T00:12:17+00:00,australia,MEL,rt,2027-04-05,2027-04-15,787,Singapore Airlines,0
+2026-12-13T00:12:17+00:00,germany,MUC,ow,2027-06-14,,575,Qatar Airways,1
+2026-12-13T00:12:17+00:00,korea,PUS,rt,2027-05-26,2027-06-02,652,"Cathay Pacific, Hong Kong Express",1
+2026-12-13T00:12:17+00:00,hungary,BUD,rt,2026-12-31,2027-01-14,948,Emirates,1
+2026-12-13T00:12:17+00:00,italy,FCO,ow,2027-02-13,,518,Gulf Air,1
+2026-12-13T00:12:17+00:00,vietnam,HAN,rt,2027-08-05,2027-08-09,353,Vietnam Airlines,0
+2026-12-13T00:12:17+00:00,spain,BCN,ow,2026-12-29,,473,Qatar Airways,1
+2026-12-13T00:12:17+00:00,luxembourg,LUX,ow,2027-05-05,,657,"Qatar Airways, Luxair",2
+2026-12-13T00:12:17+00:00,spain,MAD,rt,2027-06-04,2027-06-18,1987,"Etihad, Condor, Air Europa",2
+2026-12-13T00:12:17+00:00,taiwan,TPE,rt,2027-03-17,2027-03-24,411,China Airlines,0
+2026-12-13T00:12:17+00:00,netherlands,AMS,ow,2027-01-31,,548,Etihad,1
+2026-12-13T00:12:17+00:00,netherlands,AMS,rt,2027-09-17,2027-10-01,2211,"THAI, Condor, Lufthansa",2
+2026-12-13T00:12:17+00:00,france,NCE,ow,2027-02-02,,504,Turkish Airlines,1
+2026-12-13T00:12:17+00:00,czechia,PRG,rt,2027-05-14,2027-05-24,1236,"Cathay Pacific, Finnair",2
+2026-12-13T00:12:17+00:00,belgium,BRU,rt,2027-02-24,2027-03-06,1022,British Airways,1
+2026-12-13T00:12:17+00:00,spain,BCN,ow,2027-02-20,,543,Emirates,1
+2026-12-13T00:12:17+00:00,france,CDG,ow,2027-02-25,,475,Qatar Airways,1
+2026-12-13T00:12:17+00:00,france,CDG,ow,2027-01-13,,465,Turkish Airlines,1
+2026-12-13T00:12:17+00:00,belgium,BRU,rt,2026-12-27,2027-01-10,1075,Qatar Airways,1
+2026-12-13T00:12:17+00:00,australia,BNE,rt,2027-05-07,2027-05-17,947,Qantas,1
+2026-12-13T00:12:17+00:00,china,SZX,rt,2027-01-16,2027-01-21,350,Hainan,1
+2026-12-13T00:12:17+00:00,korea,PUS,rt,2027-02-14,2027-02-19,790,Korean Air,1
+2026-12-13T00:12:17+00:00,japan,KIX,rt,2027-07-10,2027-07-17,526,Shandong,1
+2026-12-13T00:12:17+00:00,spain,MAD,ow,2027-09-12,,611,Lufthansa,1
+2026-12-13T00:12:17+00:00,italy,FCO,ow,2027-03-15,,513,Etihad,1
+2026-12-13T00:12:17+00:00,korea,ICN,rt,2027-06-03,2027-06-10,465,Shandong,1
