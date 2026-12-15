@@ -2891,3 +2891,7 @@ checked_at,region,dest,trip,depart,return,price,airlines,stops
 2026-12-14T06:29:34+00:00,japan,FUK,rt,2027-06-28,2027-07-03,759,Philippine Airlines,1
 2026-12-14T06:29:34+00:00,australia,BNE,rt,2027-02-05,2027-02-15,1204,Qantas,1
 2026-12-14T06:29:34+00:00,italy,FCO,ow,2027-03-15,,519,Qatar Airways,1
+2026-12-15T05:16:56+00:00,thailand,BKK,rt,2027-03-22,2027-03-29,416,Singapore Airlines,0
+2026-12-15T05:16:56+00:00,australia,MEL,rt,2027-03-05,2027-03-12,715,Shenzhen,1
+2026-12-15T05:16:56+00:00,vietnam,DAD,rt,2027-01-28,2027-02-04,352,Malaysia Airlines,1
+2026-12-15T05:16:56+00:00,spain,BCN,rt,2027-01-25,2027-02-08,760,Turkish Airlines,1
