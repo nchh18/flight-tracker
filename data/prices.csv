@@ -2945,3 +2945,29 @@ checked_at,region,dest,trip,depart,return,price,airlines,stops
 2026-12-16T03:46:20+00:00,spain,MAD,rt,2027-06-04,2027-06-18,1987,"Etihad, Condor, Air Europa",2
 2026-12-16T03:46:20+00:00,belgium,BRU,ow,2027-07-13,,661,Emirates,1
 2026-12-18T05:31:23+00:00,thailand,HKT,rt,2027-02-06,2027-02-13,482,Malaysia Airlines,1
+2026-12-19T05:22:45+00:00,greece,ATH,ow,2027-05-24,,453,Gulf Air,1
+2026-12-19T05:22:45+00:00,france,NCE,ow,2027-02-02,,507,Turkish Airlines,1
+2026-12-19T05:22:45+00:00,taiwan,TPE,rt,2027-01-31,2027-02-07,526,Singapore Airlines,0
+2026-12-19T05:22:45+00:00,hungary,BUD,ow,2027-05-08,,561,Emirates,1
+2026-12-19T05:22:45+00:00,netherlands,AMS,rt,2027-09-17,2027-10-01,2155,"THAI, Condor, Lufthansa",2
+2026-12-19T05:22:45+00:00,thailand,CNX,rt,2027-02-24,2027-03-03,469,Malaysia Airlines,1
+2026-12-19T05:22:45+00:00,italy,MXP,rt,2027-06-21,2027-07-05,904,Emirates,1
+2026-12-19T05:22:45+00:00,korea,PUS,rt,2027-05-26,2027-06-02,599,"Cathay Pacific, Hong Kong Express",1
+2026-12-19T05:22:45+00:00,japan,NRT,rt,2027-04-02,2027-04-09,929,Philippine Airlines,1
+2026-12-19T05:22:45+00:00,australia,PER,rt,2027-05-04,2027-05-14,625,Singapore Airlines,0
+2026-12-19T05:22:45+00:00,thailand,CNX,rt,2027-01-22,2027-01-26,528,Malaysia Airlines,1
+2026-12-19T05:22:45+00:00,denmark,CPH,ow,2027-03-08,,607,Qatar Airways,1
+2026-12-19T05:22:45+00:00,norway,OSL,ow,2027-01-23,,577,"Etihad, Scandinavian Airlines",2
+2026-12-19T05:22:45+00:00,belgium,BRU,ow,2027-11-02,,782,Emirates,1
+2026-12-19T05:22:45+00:00,japan,HND,rt,2027-06-27,2027-07-04,794,Korean Air,1
+2026-12-19T05:22:45+00:00,czechia,PRG,rt,2027-05-14,2027-05-24,1313,"Cathay Pacific, Finnair",2
+2026-12-19T05:22:45+00:00,thailand,HKT,rt,2027-08-08,2027-08-12,294,Malaysia Airlines,1
+2026-12-19T05:22:45+00:00,japan,FUK,rt,2027-06-11,2027-06-18,870,Cathay Pacific,1
+2026-12-19T05:22:45+00:00,china,PEK,rt,2027-05-11,2027-05-18,621,Cathay Pacific,1
+2026-12-19T05:22:45+00:00,germany,FRA,rt,2027-04-05,2027-04-15,1125,British Airways,1
+2026-12-19T05:22:45+00:00,china,SZX,rt,2027-01-16,2027-01-21,352,Hainan,1
+2026-12-19T05:22:45+00:00,australia,PER,rt,2027-02-12,2027-02-22,777,Qantas,0
+2026-12-19T05:22:45+00:00,ireland,DUB,rt,2027-09-11,2027-09-21,2143,"THAI, Condor, Lufthansa",2
+2026-12-19T05:22:45+00:00,japan,FUK,rt,2027-02-08,2027-02-15,799,Philippine Airlines,1
+2026-12-19T05:22:45+00:00,japan,NRT,rt,2027-07-23,2027-07-30,675,Royal Brunei,1
+2026-12-19T05:22:45+00:00,croatia,DBV,ow,2027-01-07,,1306,"Emirates, Croatia",2
