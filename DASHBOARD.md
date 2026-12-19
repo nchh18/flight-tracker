@@ -1,6 +1,6 @@
 # Cheap fares from SIN
 
-Updated Sat 19 Dec 2026, 22:16 Singapore time. Refreshes every 8 hours. Fares for 1 adult in economy, seen in the last 7 days. Click a price to open it in Google Flights.
+Updated Sun 20 Dec 2026, 03:52 Singapore time. Refreshes every 8 hours. Fares for 1 adult in economy, seen in the last 7 days. Click a price to open it in Google Flights.
 
 **Asia-Pacific:** [Thailand](#thailand) S$276 return · [Vietnam](#vietnam) S$330 return · [China](#china) S$352 return · [Hong Kong](#hong-kong) S$381 return · [Taiwan](#taiwan) S$411 return · [Korea](#korea) S$466 return · [Japan](#japan) S$526 return · [Australia](#australia) S$625 return · [New Zealand](#new-zealand) S$1,062 return
 
@@ -12,7 +12,7 @@ Updated Sat 19 Dec 2026, 22:16 Singapore time. Refreshes every 8 hours. Fares fo
 |---|---|---|---|---|---|---|
 | 1 | [**S$276**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMTNqBRIDU0lOcgUSA0hLVBoaEgoyMDI3LTAyLTE3agUSA0hLVHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Phuket (HKT) | Sat 13 Feb – Wed 17 Feb 2027 (4 nights) | Singapore Airlines, direct | 9% below | 5d ago |
 | 2 | [**S$285**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDYtMDFqBRIDU0lOcgUSA0hLVBoaEgoyMDI3LTA2LTA1agUSA0hLVHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Phuket (HKT) | Tue 1 Jun – Sat 5 Jun 2027 (4 nights) | Singapore Airlines, direct | 6% below | 5d ago |
-| 3 | [**S$294**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMDhqBRIDU0lOcgUSA0hLVBoaEgoyMDI3LTA4LTEyagUSA0hLVHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Phuket (HKT) | Sun 8 Aug – Thu 12 Aug 2027 (4 nights) | Malaysia Airlines, 1 stop |  | 8h ago |
+| 3 | [**S$294**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMDhqBRIDU0lOcgUSA0hLVBoaEgoyMDI3LTA4LTEyagUSA0hLVHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Phuket (HKT) | Sun 8 Aug – Thu 12 Aug 2027 (4 nights) | Malaysia Airlines, 1 stop |  | 14h ago |
 
 <details><summary>Cheapest in each city</summary>
 
@@ -29,7 +29,7 @@ Updated Sat 19 Dec 2026, 22:16 Singapore time. Refreshes every 8 hours. Fares fo
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
 | 1 | [**S$330**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMjJqBRIDU0lOcgUSA0hBThoaEgoyMDI3LTA1LTI2agUSA0hBTnIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Hanoi (HAN) | Sat 22 May – Wed 26 May 2027 (4 nights) | Vietnam Airlines, direct | 21% below | 6d ago |
-| 2 | [**S$352**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMjhqBRIDU0lOcgUSA0RBRBoaEgoyMDI3LTAyLTA0agUSA0RBRHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Da Nang (DAD) | Thu 28 Jan – Thu 4 Feb 2027 (7 nights) | Malaysia Airlines, 1 stop | 23% below | 3d ago |
+| 2 | [**S$352**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMjhqBRIDU0lOcgUSA0RBRBoaEgoyMDI3LTAyLTA0agUSA0RBRHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Da Nang (DAD) | Thu 28 Jan – Thu 4 Feb 2027 (7 nights) | Malaysia Airlines, 1 stop | 22% below | 3d ago |
 | 3 | [**S$353**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMDVqBRIDU0lOcgUSA0hBThoaEgoyMDI3LTA4LTA5agUSA0hBTnIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Hanoi (HAN) | Thu 5 Aug – Mon 9 Aug 2027 (4 nights) | Vietnam Airlines, direct | 15% below | 6d ago |
 
 <details><summary>Cheapest in each city</summary>
@@ -45,9 +45,9 @@ Updated Sat 19 Dec 2026, 22:16 Singapore time. Refreshes every 8 hours. Fares fo
 
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
-| 1 | [**S$381**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMTdqBRIDU0lOcgUSA0hLRxoaEgoyMDI3LTAyLTI0agUSA0hLR3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Hong Kong (HKG) | Wed 17 Feb – Wed 24 Feb 2027 (7 nights) | Cathay Pacific, direct | 12% below | 3d ago |
-| 2 | [**S$399**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMTZqBRIDU0lOcgUSA0hLRxoaEgoyMDI3LTA0LTIzagUSA0hLR3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Hong Kong (HKG) | Fri 16 Apr – Fri 23 Apr 2027 (7 nights) | Singapore Airlines, direct | 8% below | 6d ago |
-| 3 | [**S$399**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMjNqBRIDU0lOcgUSA0hLRxoaEgoyMDI3LTA0LTMwagUSA0hLR3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Hong Kong (HKG) | Fri 23 Apr – Fri 30 Apr 2027 (7 nights) | Singapore Airlines, direct | 8% below | 3d ago |
+| 1 | [**S$381**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMTdqBRIDU0lOcgUSA0hLRxoaEgoyMDI3LTAyLTI0agUSA0hLR3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Hong Kong (HKG) | Wed 17 Feb – Wed 24 Feb 2027 (7 nights) | Cathay Pacific, direct | 11% below | 3d ago |
+| 2 | [**S$399**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMTZqBRIDU0lOcgUSA0hLRxoaEgoyMDI3LTA0LTIzagUSA0hLR3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Hong Kong (HKG) | Fri 16 Apr – Fri 23 Apr 2027 (7 nights) | Singapore Airlines, direct | 7% below | 6d ago |
+| 3 | [**S$399**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMjNqBRIDU0lOcgUSA0hLRxoaEgoyMDI3LTA0LTMwagUSA0hLR3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Hong Kong (HKG) | Fri 23 Apr – Fri 30 Apr 2027 (7 nights) | Singapore Airlines, direct | 7% below | 3d ago |
 
 ## Taiwan
 
@@ -55,13 +55,13 @@ Updated Sat 19 Dec 2026, 22:16 Singapore time. Refreshes every 8 hours. Fares fo
 |---|---|---|---|---|---|---|
 | 1 | [**S$411**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTdqBRIDU0lOcgUSA1RQRRoaEgoyMDI3LTAzLTI0agUSA1RQRXIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Taipei (TPE) | Wed 17 Mar – Wed 24 Mar 2027 (7 nights) | China Airlines, direct | 9% below | 6d ago |
 | 2 | [**S$436**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMTZqBRIDU0lOcgUSA1RQRRoaEgoyMDI3LTA4LTIzagUSA1RQRXIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Taipei (TPE) | Mon 16 Aug – Mon 23 Aug 2027 (7 nights) | China Airlines, direct |  | 3d ago |
-| 3 | [**S$526**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMzFqBRIDU0lOcgUSA1RQRRoaEgoyMDI3LTAyLTA3agUSA1RQRXIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Taipei (TPE) | Sun 31 Jan – Sun 7 Feb 2027 (7 nights) | Singapore Airlines, direct |  | 8h ago |
+| 3 | [**S$526**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMzFqBRIDU0lOcgUSA1RQRRoaEgoyMDI3LTAyLTA3agUSA1RQRXIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Taipei (TPE) | Sun 31 Jan – Sun 7 Feb 2027 (7 nights) | Singapore Airlines, direct |  | 14h ago |
 
 ## China
 
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
-| 1 | [**S$352**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMTZqBRIDU0lOcgUSA1NaWBoaEgoyMDI3LTAxLTIxagUSA1NaWHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Shenzhen (SZX) | Sat 16 Jan – Thu 21 Jan 2027 (5 nights) | Hainan, 1 stop |  | 8h ago |
+| 1 | [**S$352**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMTZqBRIDU0lOcgUSA1NaWBoaEgoyMDI3LTAxLTIxagUSA1NaWHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Shenzhen (SZX) | Sat 16 Jan – Thu 21 Jan 2027 (5 nights) | Hainan, 1 stop |  | 14h ago |
 | 2 | [**S$396**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMTNqBRIDU0lOcgUSA0NBThoaEgoyMDI3LTAxLTE4agUSA0NBTnIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Guangzhou (CAN) | Wed 13 Jan – Mon 18 Jan 2027 (5 nights) | Hainan, 1 stop | 8% below | 3d ago |
 | 3 | [**S$426**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMTBqBRIDU0lOcgUSA1BFSxoaEgoyMDI3LTA0LTE1agUSA1BFS3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Beijing (PEK) | Sat 10 Apr – Thu 15 Apr 2027 (5 nights) | Cathay Pacific, 1 stop |  | 3d ago |
 
@@ -79,9 +79,9 @@ Updated Sat 19 Dec 2026, 22:16 Singapore time. Refreshes every 8 hours. Fares fo
 
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
-| 1 | [**S$526**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDctMTBqBRIDU0lOcgUSA0tJWBoaEgoyMDI3LTA3LTE3agUSA0tJWHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Osaka (KIX) | Sat 10 Jul – Sat 17 Jul 2027 (7 nights) | Shandong, 1 stop | 37% below | 6d ago |
-| 2 | [**S$526**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMTAtMjBqBRIDU0lOcgUSA0tJWBoaEgoyMDI3LTEwLTI3agUSA0tJWHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Osaka (KIX) | Wed 20 Oct – Wed 27 Oct 2027 (7 nights) | Shandong, 1 stop | 37% below | 3d ago |
-| 3 | [**S$675**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDctMjNqBRIDU0lOcgUSA05SVBoaEgoyMDI3LTA3LTMwagUSA05SVHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Tokyo Narita (NRT) | Fri 23 Jul – Fri 30 Jul 2027 (7 nights) | Royal Brunei, 1 stop | 14% below | 8h ago |
+| 1 | [**S$526**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDctMTBqBRIDU0lOcgUSA0tJWBoaEgoyMDI3LTA3LTE3agUSA0tJWHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Osaka (KIX) | Sat 10 Jul – Sat 17 Jul 2027 (7 nights) | Shandong, 1 stop | 38% below | 6d ago |
+| 2 | [**S$526**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMTAtMjBqBRIDU0lOcgUSA0tJWBoaEgoyMDI3LTEwLTI3agUSA0tJWHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Osaka (KIX) | Wed 20 Oct – Wed 27 Oct 2027 (7 nights) | Shandong, 1 stop | 38% below | 3d ago |
+| 3 | [**S$675**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDctMjNqBRIDU0lOcgUSA05SVBoaEgoyMDI3LTA3LTMwagUSA05SVHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Tokyo Narita (NRT) | Fri 23 Jul – Fri 30 Jul 2027 (7 nights) | Royal Brunei, 1 stop | 14% below | 14h ago |
 
 <details><summary>Cheapest in each city</summary>
 
@@ -99,8 +99,8 @@ Updated Sat 19 Dec 2026, 22:16 Singapore time. Refreshes every 8 hours. Fares fo
 
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
-| 1 | [**S$466**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDYtMDNqBRIDU0lOcgUSA0lDThoaEgoyMDI3LTA2LTEwagUSA0lDTnIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Seoul (ICN) | Thu 3 Jun – Thu 10 Jun 2027 (7 nights) | Shandong, 1 stop | 25% below | 3d ago |
-| 2 | [**S$599**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMjZqBRIDU0lOcgUSA1BVUxoaEgoyMDI3LTA2LTAyagUSA1BVU3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Busan (PUS) | Wed 26 May – Wed 2 Jun 2027 (7 nights) | Cathay Pacific, Hong Kong Express, 1 stop | 24% below | 8h ago |
+| 1 | [**S$466**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDYtMDNqBRIDU0lOcgUSA0lDThoaEgoyMDI3LTA2LTEwagUSA0lDTnIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Seoul (ICN) | Thu 3 Jun – Thu 10 Jun 2027 (7 nights) | Shandong, 1 stop | 24% below | 3d ago |
+| 2 | [**S$599**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMjZqBRIDU0lOcgUSA1BVUxoaEgoyMDI3LTA2LTAyagUSA1BVU3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Busan (PUS) | Wed 26 May – Wed 2 Jun 2027 (7 nights) | Cathay Pacific, Hong Kong Express, 1 stop | 24% below | 14h ago |
 | 3 | [**S$790**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMTRqBRIDU0lOcgUSA1BVUxoaEgoyMDI3LTAyLTE5agUSA1BVU3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Busan (PUS) | Sun 14 Feb – Fri 19 Feb 2027 (5 nights) | Korean Air, 1 stop |  | 6d ago |
 
 <details><summary>Cheapest in each city</summary>
@@ -116,7 +116,7 @@ Updated Sat 19 Dec 2026, 22:16 Singapore time. Refreshes every 8 hours. Fares fo
 
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
-| 1 | [**S$625**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMDRqBRIDU0lOcgUSA1BFUhoaEgoyMDI3LTA1LTE0agUSA1BFUnIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Perth (PER) | Tue 4 May – Fri 14 May 2027 (10 nights) | Singapore Airlines, direct | 24% below | 8h ago |
+| 1 | [**S$625**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMDRqBRIDU0lOcgUSA1BFUhoaEgoyMDI3LTA1LTE0agUSA1BFUnIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Perth (PER) | Tue 4 May – Fri 14 May 2027 (10 nights) | Singapore Airlines, direct | 24% below | 14h ago |
 | 2 | [**S$714**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMjhqBRIDU0lOcgUSA1NZRBoaEgoyMDI3LTAzLTA3agUSA1NZRHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Sydney (SYD) | Sun 28 Feb – Sun 7 Mar 2027 (7 nights) | Shenzhen, 1 stop |  | 5d ago |
 | 3 | [**S$715**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMDVqBRIDU0lOcgUSA01FTBoaEgoyMDI3LTAzLTEyagUSA01FTHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Melbourne (MEL) | Fri 5 Mar – Fri 12 Mar 2027 (7 nights) | Shenzhen, 1 stop | 19% below | 4d ago |
 
@@ -135,8 +135,8 @@ Updated Sat 19 Dec 2026, 22:16 Singapore time. Refreshes every 8 hours. Fares fo
 
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
-| 1 | [**S$1,062**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDYtMDRqBRIDU0lOcgUSA0NIQxoaEgoyMDI3LTA2LTE0agUSA0NIQ3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Christchurch (CHC) | Fri 4 Jun – Mon 14 Jun 2027 (10 nights) | Qantas, 1 stop | 27% below | 6d ago |
-| 2 | [**S$1,165**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDctMzBqBRIDU0lOcgUSA0FLTBoaEgoyMDI3LTA4LTEzagUSA0FLTHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Auckland (AKL) | Fri 30 Jul – Fri 13 Aug 2027 (14 nights) | Qantas, 1 stop | 14% below | 3d ago |
+| 1 | [**S$1,062**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDYtMDRqBRIDU0lOcgUSA0NIQxoaEgoyMDI3LTA2LTE0agUSA0NIQ3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Christchurch (CHC) | Fri 4 Jun – Mon 14 Jun 2027 (10 nights) | Qantas, 1 stop |  | 6d ago |
+| 2 | [**S$1,165**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDctMzBqBRIDU0lOcgUSA0FLTBoaEgoyMDI3LTA4LTEzagUSA0FLTHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Auckland (AKL) | Fri 30 Jul – Fri 13 Aug 2027 (14 nights) | Qantas, 1 stop |  | 3d ago |
 | 3 | [**S$1,367**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMTJqBRIDU0lOcgUSA0FLTBoaEgoyMDI3LTAyLTI2agUSA0FLTHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Auckland (AKL) | Fri 12 Feb – Fri 26 Feb 2027 (14 nights) | Qantas, 1 stop |  | 6d ago |
 
 <details><summary>Cheapest in each city</summary>
@@ -254,7 +254,7 @@ Updated Sat 19 Dec 2026, 22:16 Singapore time. Refreshes every 8 hours. Fares fo
 
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
-| 1 | [**S$2,143**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMTFqBRIDU0lOcgUSA0RVQhoaEgoyMDI3LTA5LTIxagUSA0RVQnIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Dublin (DUB) | Sat 11 Sep – Tue 21 Sep 2027 (10 nights) | THAI, Condor, Lufthansa, 2 stops |  | 8h ago |
+| 1 | [**S$2,143**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMTFqBRIDU0lOcgUSA0RVQhoaEgoyMDI3LTA5LTIxagUSA0RVQnIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Dublin (DUB) | Sat 11 Sep – Tue 21 Sep 2027 (10 nights) | THAI, Condor, Lufthansa, 2 stops |  | 14h ago |
 | 2 | [**S$2,393**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMjRqBRIDU0lOcgUSA0RVQhoaEgoyMDI3LTA5LTA3agUSA0RVQnIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Dublin (DUB) | Tue 24 Aug – Tue 7 Sep 2027 (14 nights) | Etihad, Condor, Lufthansa, 2 stops |  | 5d ago |
 | 3 | [**S$2,728**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDctMjRqBRIDU0lOcgUSA0RVQhoaEgoyMDI3LTA4LTAzagUSA0RVQnIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Dublin (DUB) | Sat 24 Jul – Tue 3 Aug 2027 (10 nights) | THAI, Condor, Lufthansa, 2 stops |  | 6d ago |
 
@@ -271,7 +271,7 @@ Updated Sat 19 Dec 2026, 22:16 Singapore time. Refreshes every 8 hours. Fares fo
 
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
-| 1 | [**S$2,155**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMTdqBRIDU0lOcgUSA0FNUxoaEgoyMDI3LTEwLTAxagUSA0FNU3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Amsterdam (AMS) | Fri 17 Sep – Fri 1 Oct 2027 (14 nights) | THAI, Condor, Lufthansa, 2 stops |  | 8h ago |
+| 1 | [**S$2,155**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMTdqBRIDU0lOcgUSA0FNUxoaEgoyMDI3LTEwLTAxagUSA0FNU3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Amsterdam (AMS) | Fri 17 Sep – Fri 1 Oct 2027 (14 nights) | THAI, Condor, Lufthansa, 2 stops |  | 14h ago |
 
 ## Belgium
 
@@ -314,7 +314,7 @@ Updated Sat 19 Dec 2026, 22:16 Singapore time. Refreshes every 8 hours. Fares fo
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
 | 1 | [**S$936**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMThqBRIDU0lOcgUSA01VQxoaEgoyMDI3LTAyLTI4agUSA01VQ3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Munich (MUC) | Thu 18 Feb – Sun 28 Feb 2027 (10 nights) | Turkish Airlines, 1 stop | 35% below | 3d ago |
-| 2 | [**S$1,125**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDVqBRIDU0lOcgUSA0ZSQRoaEgoyMDI3LTA0LTE1agUSA0ZSQXIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Frankfurt (FRA) | Mon 5 Apr – Thu 15 Apr 2027 (10 nights) | British Airways, 1 stop |  | 8h ago |
+| 2 | [**S$1,125**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDVqBRIDU0lOcgUSA0ZSQRoaEgoyMDI3LTA0LTE1agUSA0ZSQXIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Frankfurt (FRA) | Mon 5 Apr – Thu 15 Apr 2027 (10 nights) | British Airways, 1 stop |  | 14h ago |
 | 3 | [**S$1,431**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMDVqBRIDU0lOcgUSA01VQxoaEgoyMDI3LTA5LTE5agUSA01VQ3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Munich (MUC) | Sun 5 Sep – Sun 19 Sep 2027 (14 nights) | Lufthansa, 1 stop |  | 6d ago |
 
 <details><summary>Cheapest in each city</summary>
@@ -354,7 +354,7 @@ _No fares seen in the last 7 days yet._
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
 | 1 | [**S$795**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMjJqBRIDU0lOcgUSA0ZDTxoaEgoyMDI3LTAzLTA4agUSA0ZDT3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Rome (FCO) | Mon 22 Feb – Mon 8 Mar 2027 (14 nights) | Turkish Airlines, 1 stop |  | 3d ago |
-| 2 | [**S$904**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDYtMjFqBRIDU0lOcgUSA01YUBoaEgoyMDI3LTA3LTA1agUSA01YUHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Milan (MXP) | Mon 21 Jun – Mon 5 Jul 2027 (14 nights) | Emirates, 1 stop |  | 8h ago |
+| 2 | [**S$904**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDYtMjFqBRIDU0lOcgUSA01YUBoaEgoyMDI3LTA3LTA1agUSA01YUHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Milan (MXP) | Mon 21 Jun – Mon 5 Jul 2027 (14 nights) | Emirates, 1 stop |  | 14h ago |
 | 3 | [**S$1,408**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMDRqBRIDU0lOcgUSA01YUBoaEgoyMDI3LTAxLTE4agUSA01YUHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Milan (MXP) | Mon 4 Jan – Mon 18 Jan 2027 (14 nights) | Etihad, 1 stop |  | 3d ago |
 
 <details><summary>Cheapest in each city</summary>
@@ -372,7 +372,7 @@ _No fares seen in the last 7 days yet._
 
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
-| 1 | [**S$453**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMjRqBRIDU0lOcgUSA0FUSEIBAUgBiAEBmAEC&hl=en&curr=SGD) | Athens (ATH) | Mon 24 May 2027 | Gulf Air, 1 stop | 20% below | 8h ago |
+| 1 | [**S$453**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMjRqBRIDU0lOcgUSA0FUSEIBAUgBiAEBmAEC&hl=en&curr=SGD) | Athens (ATH) | Mon 24 May 2027 | Gulf Air, 1 stop | 19% below | 14h ago |
 
 ### Return
 
@@ -387,7 +387,7 @@ _No fares seen in the last 7 days yet._
 
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
-| 1 | [**S$1,306**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMDdqBRIDU0lOcgUSA0RCVkIBAUgBiAEBmAEC&hl=en&curr=SGD) | Dubrovnik (DBV) | Thu 7 Jan 2027 | Emirates, Croatia, 2 stops |  | 8h ago |
+| 1 | [**S$1,306**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMDdqBRIDU0lOcgUSA0RCVkIBAUgBiAEBmAEC&hl=en&curr=SGD) | Dubrovnik (DBV) | Thu 7 Jan 2027 | Emirates, Croatia, 2 stops |  | 14h ago |
 
 ### Return
 
@@ -433,7 +433,7 @@ _No fares seen in the last 7 days yet._
 
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
-| 1 | [**S$1,313**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMTRqBRIDU0lOcgUSA1BSRxoaEgoyMDI3LTA1LTI0agUSA1BSR3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Prague (PRG) | Fri 14 May – Mon 24 May 2027 (10 nights) | Cathay Pacific, Finnair, 2 stops |  | 8h ago |
+| 1 | [**S$1,313**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMTRqBRIDU0lOcgUSA1BSRxoaEgoyMDI3LTA1LTI0agUSA1BSR3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Prague (PRG) | Fri 14 May – Mon 24 May 2027 (10 nights) | Cathay Pacific, Finnair, 2 stops |  | 14h ago |
 
 ## Hungary
 
@@ -441,7 +441,7 @@ _No fares seen in the last 7 days yet._
 
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
-| 1 | [**S$561**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMDhqBRIDU0lOcgUSA0JVREIBAUgBiAEBmAEC&hl=en&curr=SGD) | Budapest (BUD) | Sat 8 May 2027 | Emirates, 1 stop |  | 8h ago |
+| 1 | [**S$561**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMDhqBRIDU0lOcgUSA0JVREIBAUgBiAEBmAEC&hl=en&curr=SGD) | Budapest (BUD) | Sat 8 May 2027 | Emirates, 1 stop |  | 14h ago |
 | 2 | [**S$580**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMjFqBRIDU0lOcgUSA0JVREIBAUgBiAEBmAEC&hl=en&curr=SGD) | Budapest (BUD) | Thu 21 Jan 2027 | Emirates, 1 stop |  | 6d ago |
 | 3 | [**S$635**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMTdqBRIDU0lOcgUSA0JVREIBAUgBiAEBmAEC&hl=en&curr=SGD) | Budapest (BUD) | Sun 17 Jan 2027 | Turkish Airlines, 1 stop |  | 6d ago |
 
@@ -457,7 +457,7 @@ _No fares seen in the last 7 days yet._
 
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
-| 1 | [**S$607**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMDhqBRIDU0lOcgUSA0NQSEIBAUgBiAEBmAEC&hl=en&curr=SGD) | Copenhagen (CPH) | Mon 8 Mar 2027 | Qatar Airways, 1 stop |  | 8h ago |
+| 1 | [**S$607**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMDhqBRIDU0lOcgUSA0NQSEIBAUgBiAEBmAEC&hl=en&curr=SGD) | Copenhagen (CPH) | Mon 8 Mar 2027 | Qatar Airways, 1 stop |  | 14h ago |
 
 ### Return
 
@@ -512,7 +512,7 @@ _No fares seen in the last 7 days yet._
 
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
-| 1 | [**S$577**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMjNqBRIDU0lOcgUSA09TTEIBAUgBiAEBmAEC&hl=en&curr=SGD) | Oslo (OSL) | Sat 23 Jan 2027 | Etihad, Scandinavian Airlines, 2 stops |  | 8h ago |
+| 1 | [**S$577**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMjNqBRIDU0lOcgUSA09TTEIBAUgBiAEBmAEC&hl=en&curr=SGD) | Oslo (OSL) | Sat 23 Jan 2027 | Etihad, Scandinavian Airlines, 2 stops |  | 14h ago |
 
 ### Return
 
