@@ -1,6 +1,6 @@
 # Cheap fares from SIN
 
-Updated Tue 22 Dec 2026, 14:48 Singapore time. Refreshes every 8 hours. Fares for 1 adult in economy, seen in the last 7 days. Click a price to open it in Google Flights.
+Updated Tue 22 Dec 2026, 23:55 Singapore time. Refreshes every 8 hours. Fares for 1 adult in economy, seen in the last 7 days. Click a price to open it in Google Flights.
 
 **Asia-Pacific:** [Thailand](#thailand) S$294 return · [Vietnam](#vietnam) S$352 return · [China](#china) S$352 return · [Hong Kong](#hong-kong) S$381 return · [Taiwan](#taiwan) S$436 return · [Korea](#korea) S$466 return · [Japan](#japan) S$526 return · [Australia](#australia) S$625 return · [New Zealand](#new-zealand) S$1,165 return
 
@@ -77,7 +77,7 @@ Updated Tue 22 Dec 2026, 14:48 Singapore time. Refreshes every 8 hours. Fares fo
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
 | 1 | [**S$526**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMTAtMjBqBRIDU0lOcgUSA0tJWBoaEgoyMDI3LTEwLTI3agUSA0tJWHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Osaka (KIX) | Wed 20 Oct – Wed 27 Oct 2027 (7 nights) | Shandong, 1 stop | 38% below | 6d ago |
-| 2 | [**S$675**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDctMjNqBRIDU0lOcgUSA05SVBoaEgoyMDI3LTA3LTMwagUSA05SVHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Tokyo Narita (NRT) | Fri 23 Jul – Fri 30 Jul 2027 (7 nights) | Royal Brunei, 1 stop | 15% below | 3d ago |
+| 2 | [**S$675**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDctMjNqBRIDU0lOcgUSA05SVBoaEgoyMDI3LTA3LTMwagUSA05SVHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Tokyo Narita (NRT) | Fri 23 Jul – Fri 30 Jul 2027 (7 nights) | Royal Brunei, 1 stop | 14% below | 3d ago |
 | 3 | [**S$744**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMTZqBRIDU0lOcgUSA0hORBoaEgoyMDI3LTAyLTIzagUSA0hORHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Tokyo Haneda (HND) | Tue 16 Feb – Tue 23 Feb 2027 (7 nights) | Cathay Pacific, 1 stop | 5% below | 6d ago |
 
 <details><summary>Cheapest in each city</summary>
