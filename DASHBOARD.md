@@ -1,6 +1,6 @@
 # Cheap fares from SIN
 
-Updated Wed 23 Dec 2026, 23:50 Singapore time. Refreshes every 8 hours. Fares for 1 adult in economy, seen in the last 7 days. Click a price to open it in Google Flights.
+Updated Thu 24 Dec 2026, 05:22 Singapore time. Refreshes every 8 hours. Fares for 1 adult in economy, seen in the last 7 days. Click a price to open it in Google Flights.
 
 **Asia-Pacific:** [Thailand](#thailand) S$294 return · [China](#china) S$352 return · [Taiwan](#taiwan) S$526 return · [Korea](#korea) S$599 return · [Australia](#australia) S$625 return · [Japan](#japan) S$675 return · [Vietnam](#vietnam) no fares yet · [Hong Kong](#hong-kong) no fares yet · [New Zealand](#new-zealand) no fares yet
 
@@ -81,7 +81,7 @@ _No fares seen in the last 7 days yet._
 
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
-| 1 | [**S$625**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMDRqBRIDU0lOcgUSA1BFUhoaEgoyMDI3LTA1LTE0agUSA1BFUnIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Perth (PER) | Tue 4 May – Fri 14 May 2027 (10 nights) | Singapore Airlines, direct | 24% below | 4d ago |
+| 1 | [**S$625**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMDRqBRIDU0lOcgUSA1BFUhoaEgoyMDI3LTA1LTE0agUSA1BFUnIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Perth (PER) | Tue 4 May – Fri 14 May 2027 (10 nights) | Singapore Airlines, direct | 23% below | 4d ago |
 | 2 | [**S$777**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMTJqBRIDU0lOcgUSA1BFUhoaEgoyMDI3LTAyLTIyagUSA1BFUnIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Perth (PER) | Fri 12 Feb – Mon 22 Feb 2027 (10 nights) | Qantas, direct | 5% below | 4d ago |
 
 ## New Zealand
