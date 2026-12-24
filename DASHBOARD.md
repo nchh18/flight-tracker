@@ -1,6 +1,6 @@
 # Cheap fares from SIN
 
-Updated Thu 24 Dec 2026, 23:44 Singapore time. Refreshes every 8 hours. Fares for 1 adult in economy, seen in the last 7 days. Click a price to open it in Google Flights.
+Updated Fri 25 Dec 2026, 05:20 Singapore time. Refreshes every 8 hours. Fares for 1 adult in economy, seen in the last 7 days. Click a price to open it in Google Flights.
 
 **Asia-Pacific:** [Thailand](#thailand) S$294 return · [China](#china) S$352 return · [Taiwan](#taiwan) S$526 return · [Korea](#korea) S$599 return · [Australia](#australia) S$625 return · [Japan](#japan) S$675 return · [Vietnam](#vietnam) no fares yet · [Hong Kong](#hong-kong) no fares yet · [New Zealand](#new-zealand) no fares yet
 
