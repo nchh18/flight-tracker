@@ -1,6 +1,6 @@
 # Cheap fares from SIN
 
-Updated Thu 24 Dec 2026, 14:16 Singapore time. Refreshes every 8 hours. Fares for 1 adult in economy, seen in the last 7 days. Click a price to open it in Google Flights.
+Updated Thu 24 Dec 2026, 23:44 Singapore time. Refreshes every 8 hours. Fares for 1 adult in economy, seen in the last 7 days. Click a price to open it in Google Flights.
 
 **Asia-Pacific:** [Thailand](#thailand) S$294 return · [China](#china) S$352 return · [Taiwan](#taiwan) S$526 return · [Korea](#korea) S$599 return · [Australia](#australia) S$625 return · [Japan](#japan) S$675 return · [Vietnam](#vietnam) no fares yet · [Hong Kong](#hong-kong) no fares yet · [New Zealand](#new-zealand) no fares yet
 
@@ -59,7 +59,7 @@ _No fares seen in the last 7 days yet._
 |---|---|---|---|---|---|---|
 | 1 | [**S$675**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDctMjNqBRIDU0lOcgUSA05SVBoaEgoyMDI3LTA3LTMwagUSA05SVHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Tokyo Narita (NRT) | Fri 23 Jul – Fri 30 Jul 2027 (7 nights) | Royal Brunei, 1 stop | 16% below | 5d ago |
 | 2 | [**S$794**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDYtMjdqBRIDU0lOcgUSA0hORBoaEgoyMDI3LTA3LTA0agUSA0hORHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Tokyo Haneda (HND) | Sun 27 Jun – Sun 4 Jul 2027 (7 nights) | Korean Air, 1 stop |  | 5d ago |
-| 3 | [**S$799**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDhqBRIDU0lOcgUSA0ZVSxoaEgoyMDI3LTAyLTE1agUSA0ZVS3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Fukuoka (FUK) | Mon 8 Feb – Mon 15 Feb 2027 (7 nights) | Philippine Airlines, 1 stop | 5% below | 5d ago |
+| 3 | [**S$799**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDhqBRIDU0lOcgUSA0ZVSxoaEgoyMDI3LTAyLTE1agUSA0ZVS3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Fukuoka (FUK) | Mon 8 Feb – Mon 15 Feb 2027 (7 nights) | Philippine Airlines, 1 stop |  | 5d ago |
 
 <details><summary>Cheapest in each city</summary>
 
