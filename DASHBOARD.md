@@ -1,6 +1,6 @@
 # Cheap fares from SIN
 
-Updated Fri 25 Dec 2026, 23:46 Singapore time. Refreshes every 8 hours. Fares for 1 adult in economy, seen in the last 7 days. Click a price to open it in Google Flights.
+Updated Sat 26 Dec 2026, 05:21 Singapore time. Refreshes every 8 hours. Fares for 1 adult in economy, seen in the last 7 days. Click a price to open it in Google Flights.
 
 **Asia-Pacific:** [Thailand](#thailand) S$294 return · [China](#china) S$352 return · [Taiwan](#taiwan) S$526 return · [Korea](#korea) S$599 return · [Australia](#australia) S$625 return · [Japan](#japan) S$675 return · [Vietnam](#vietnam) no fares yet · [Hong Kong](#hong-kong) no fares yet · [New Zealand](#new-zealand) no fares yet
 
@@ -11,8 +11,8 @@ Updated Fri 25 Dec 2026, 23:46 Singapore time. Refreshes every 8 hours. Fares fo
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
 | 1 | [**S$294**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMDhqBRIDU0lOcgUSA0hLVBoaEgoyMDI3LTA4LTEyagUSA0hLVHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Phuket (HKT) | Sun 8 Aug – Thu 12 Aug 2027 (4 nights) | Malaysia Airlines, 1 stop |  | 6d ago |
-| 2 | [**S$469**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMjRqBRIDU0lOcgUSA0NOWBoaEgoyMDI3LTAzLTAzagUSA0NOWHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Chiang Mai (CNX) | Wed 24 Feb – Wed 3 Mar 2027 (7 nights) | Malaysia Airlines, 1 stop | 28% below | 6d ago |
-| 3 | [**S$528**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMjJqBRIDU0lOcgUSA0NOWBoaEgoyMDI3LTAxLTI2agUSA0NOWHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Chiang Mai (CNX) | Fri 22 Jan – Tue 26 Jan 2027 (4 nights) | Malaysia Airlines, 1 stop | 19% below | 6d ago |
+| 2 | [**S$469**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMjRqBRIDU0lOcgUSA0NOWBoaEgoyMDI3LTAzLTAzagUSA0NOWHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Chiang Mai (CNX) | Wed 24 Feb – Wed 3 Mar 2027 (7 nights) | Malaysia Airlines, 1 stop | 25% below | 6d ago |
+| 3 | [**S$528**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDEtMjJqBRIDU0lOcgUSA0NOWBoaEgoyMDI3LTAxLTI2agUSA0NOWHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Chiang Mai (CNX) | Fri 22 Jan – Tue 26 Jan 2027 (4 nights) | Malaysia Airlines, 1 stop | 16% below | 6d ago |
 
 <details><summary>Cheapest in each city</summary>
 
@@ -57,9 +57,9 @@ _No fares seen in the last 7 days yet._
 
 | | Price | Destination | Dates | Airline | vs typical | Checked |
 |---|---|---|---|---|---|---|
-| 1 | [**S$675**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDctMjNqBRIDU0lOcgUSA05SVBoaEgoyMDI3LTA3LTMwagUSA05SVHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Tokyo Narita (NRT) | Fri 23 Jul – Fri 30 Jul 2027 (7 nights) | Royal Brunei, 1 stop | 16% below | 6d ago |
+| 1 | [**S$675**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDctMjNqBRIDU0lOcgUSA05SVBoaEgoyMDI3LTA3LTMwagUSA05SVHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Tokyo Narita (NRT) | Fri 23 Jul – Fri 30 Jul 2027 (7 nights) | Royal Brunei, 1 stop | 15% below | 6d ago |
 | 2 | [**S$794**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDYtMjdqBRIDU0lOcgUSA0hORBoaEgoyMDI3LTA3LTA0agUSA0hORHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Tokyo Haneda (HND) | Sun 27 Jun – Sun 4 Jul 2027 (7 nights) | Korean Air, 1 stop |  | 6d ago |
-| 3 | [**S$799**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDhqBRIDU0lOcgUSA0ZVSxoaEgoyMDI3LTAyLTE1agUSA0ZVS3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Fukuoka (FUK) | Mon 8 Feb – Mon 15 Feb 2027 (7 nights) | Philippine Airlines, 1 stop |  | 6d ago |
+| 3 | [**S$799**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDhqBRIDU0lOcgUSA0ZVSxoaEgoyMDI3LTAyLTE1agUSA0ZVS3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&curr=SGD) | Fukuoka (FUK) | Mon 8 Feb – Mon 15 Feb 2027 (7 nights) | Philippine Airlines, 1 stop | 5% below | 6d ago |
 
 <details><summary>Cheapest in each city</summary>
 
