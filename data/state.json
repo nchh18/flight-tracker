@@ -3402,8 +3402,8 @@
   "ZAG|rt|2027-W49": "2026-12-06T17:14:13+00:00",
   "ZAG|rt|2027-W50": "2026-12-13T00:12:17+00:00"
  },
- "last_digest": "2026-12-29",
- "last_run": "2026-12-29T16:35:57+00:00",
- "last_run_summary": "Wed 30 Dec 00:35 SGT, 0 fares found, 6 errors",
+ "last_digest": "2026-12-30",
+ "last_run": "2026-12-30T06:42:01+00:00",
+ "last_run_summary": "Wed 30 Dec 14:42 SGT, 0 fares found, 6 errors",
  "last_warning": "2026-12-30"
 }
