@@ -1,6 +1,6 @@
 # Cheap fares from SIN
 
-Updated Wed 30 Dec 2026, 14:42 Singapore time. Refreshes every 8 hours. Fares for 1 adult in economy, seen in the last 7 days. Click a price to open it in Google Flights.
+Updated Thu 31 Dec 2026, 01:25 Singapore time. Refreshes every 8 hours. Fares for 1 adult in economy, seen in the last 7 days. Click a price to open it in Google Flights.
 
 **Asia-Pacific:** [Thailand](#thailand) no fares yet · [Vietnam](#vietnam) no fares yet · [Hong Kong](#hong-kong) no fares yet · [Taiwan](#taiwan) no fares yet · [China](#china) no fares yet · [Japan](#japan) no fares yet · [Korea](#korea) no fares yet · [Australia](#australia) no fares yet · [New Zealand](#new-zealand) no fares yet
 
