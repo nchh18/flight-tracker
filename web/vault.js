@@ -178,5 +178,16 @@
       throw new Error("Private watch archive unavailable or could not be opened.");
     }
   }
-  globalThis.Vault = Object.freeze({open, pack, unpack});
+  // A local plan is a date-search preset, never a key or a scheduled watch.
+  function unpackPlan(token) {
+    try {
+      check(typeof token === "string" && token.length < 8192);
+      const trip = parse(decode(token));
+      validateTrip(trip);
+      check(trip.name?.trim() && trip.party && trip.airports.length <= 50);
+      check(day(trip.end) - day(trip.start) <= 730 && trip.max <= 120);
+      return {maxStops: -1, bags: 0, budget: 0, airline: "", ...trip, type: "rt"};
+    } catch { invalid(); }
+  }
+  globalThis.Vault = Object.freeze({open, pack, unpack, unpackPlan});
 })();

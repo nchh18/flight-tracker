@@ -849,7 +849,7 @@
   });
   window.addEventListener("hashchange", () => {
     const page = location.hash.slice(1);
-    if (page.startsWith("watch=")) {
+    if (page.startsWith("watch=") || page.startsWith("plan=")) {
       location.reload();
       return;
     }
@@ -859,7 +859,8 @@
   });
   async function startup() {
     const token = location.hash.startsWith("#watch=") ? location.hash.slice(7) : "";
-    if (token) {
+    const plan = location.hash.startsWith("#plan=") ? location.hash.slice(6) : "";
+    if (token || plan) {
       current = "trips";
       history.replaceState(null, "", "#trips");
     }
@@ -905,6 +906,20 @@
       }
     };
     await Promise.all([fetchData(), open()]);
+    if (plan) {
+      try {
+        const trip = Vault.unpackPlan(plan);
+        const i = local.findIndex((t) => JSON.stringify(t) === JSON.stringify(trip));
+        if (i < 0) {
+          if (local.length >= 100) throw Error();
+          local.push(trip);
+          save("trips", local);
+        }
+        selected = (owner?.trips.length || 0) + (i < 0 ? local.length - 1 : i);
+      } catch {
+        warn("This trip link could not be imported. Existing watches are unchanged.");
+      }
+    }
     if (offline && !$("notice").textContent)
       warn("Using the published snapshot. Check the scan time before relying on a fare.");
     try {

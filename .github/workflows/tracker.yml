@@ -3,7 +3,7 @@ name: Flight tracker
 on:
   push:
     branches: [main]
-    paths: ['watch_key.py', 'data/watches.sealed']
+    paths: ['watch_key.py', 'data/watches.sealed', 'web/**']
   schedule:
     # Every 8 hours. Times are UTC: 08:17, 16:17 and 00:17 Singapore time.
     # (Off the hour on purpose: GitHub's scheduler is busiest at :00.)
