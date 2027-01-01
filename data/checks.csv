@@ -1,0 +1,7 @@
+checked_at,dest,trip,depart,ret,status,issue,attempts
+2027-01-01T16:45:57+00:00,ICN,rt,2027-09-20,2027-09-27,error,parse,1
+2027-01-01T16:45:57+00:00,FUK,rt,2027-05-30,2027-06-06,error,verification,1
+2027-01-01T16:45:57+00:00,HND,rt,2027-04-01,2027-04-08,skipped,verification,0
+2027-01-01T16:45:57+00:00,DBV,rt,2027-07-14,2027-07-24,skipped,verification,0
+2027-01-01T16:45:57+00:00,HKG,rt,2027-03-16,2027-03-23,skipped,verification,0
+2027-01-01T16:45:57+00:00,SZX,rt,2027-05-04,2027-05-09,skipped,verification,0
