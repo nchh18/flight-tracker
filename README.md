@@ -1,4 +1,4 @@
-# SIN cheap flight tracker
+# SIN cheap flight tracker · v1.2
 
 A free tracker that checks Google Flights fares out of Singapore every 8 hours on GitHub's servers, so your laptop can stay off. It keeps a dashboard of the 3 cheapest fares for each destination and messages you on Telegram when it spots a deal.
 
@@ -7,9 +7,9 @@ A free tracker that checks Google Flights fares out of Singapore every 8 hours o
 - **Asia-Pacific:** Thailand, Vietnam, Hong Kong, Taiwan, China, Japan, Korea, Australia and New Zealand. Return trips only.
 - **Europe:** Portugal, Spain, France, Ireland, Netherlands, Belgium, Germany, Luxembourg, Italy, Greece, Croatia, Slovenia, Austria, Czechia, Hungary, Denmark, Sweden, Finland, Iceland and Norway. Both one-way and return.
 
-Departures are searched from 2 weeks to 1 year out.
+Departures start two weeks ahead. During recovery the last flight must fall within 330 days. At full volume the window extends to 365 days.
 
-**No budget airlines.** Any itinerary with a leg on a low-cost carrier is skipped, for example Scoot, AirAsia, Jetstar, VietJet, Ryanair or easyJet. The full list is `exclude_airlines` in `config.toml`.
+**Airline preferences** use the names in `exclude_airlines` in `config.toml`, known aliases and matching carrier codes when available. On return searches Google provides a round-trip price with outbound details. Check the return carrier and stops before booking.
 
 **What you get:**
 
@@ -18,17 +18,28 @@ Departures are searched from 2 weeks to 1 year out.
 
 ## How it works
 
-GitHub Actions runs `tracker.py` at about 08:17, 16:17 and 00:17 Singapore time. GitHub's scheduler can be 5–30 minutes late.
+GitHub Actions schedules `tracker.py` for 08:17, 16:17 and 00:17 Singapore time. Actual starts can be delayed. The tracker rotates airports and departure weeks, reserving space for rechecks of recent low fares. Coverage is sampled. A search can miss other travel dates and airlines.
 
-Each run:
+### v1.1 · Collection and recovery
 
-1. Does about 180 searches in roughly 15 minutes.
-2. Works through the departure weeks that have gone longest without a check, so the year ahead gets covered every week or two.
-3. Re-checks the cheapest dates found so far.
-4. Saves the results to `data/prices.csv` and rebuilds the dashboard.
-5. Commits both back to the repo.
+The pinned [fast-flights revision](https://github.com/AWeirdDev/flights/commit/7c105db4ed5f73fbadbf6b0e9f6bdfd71f352d97) includes both result groups and tolerates unpriced entries. One transient network or server failure gets one retry after five seconds. Verification, access refusal and rate limits stop the scan immediately. Six consecutive failed searches or a 35-minute search budget also stop it.
 
-Prices come from Google Flights through the open-source [fast-flights](https://github.com/AWeirdDev/flights) library.
+Each scan starts at the current limit. Two healthy scans in a row raise the limit one step through 6, 12, 24, 48, 96 and 179 searches. A degraded scan reduces it one step. An unhealthy or interrupted scan resets it to six. The dashboard shows the scan size, answered searches and distinct timestamps for the last attempt, last healthy scan and latest fare.
+
+| Status | Conditions |
+|---|---|
+| Healthy | At least 90% of the planned searches answered, at least one fare and no early stop |
+| Degraded | At least 70% answered with a fare, but below 90% or stopped early |
+| Unhealthy | Under 70% answered or zero fares |
+
+A valid answer includes a fare, an explicit empty result or all priced results filtered out. Errors and skipped searches stay in the denominator. Stopped and unhealthy scans exit with a failure code while preserving data. They pause the digest and median alerts. Fresh target hits can still be sent with a partial-scan label. Telegram warnings are limited to one per Singapore day. Never store bot tokens in this repository.
+
+### v1.2 · Quote history and display
+
+- `data/prices.csv` keeps observed fares for 60 days. Changes to airline preferences affect rankings and comparisons without deleting history.
+- `data/checks.csv` records all planned lookups, including skipped dates, retry counts and final error categories. It is created on the first new scan and keeps at least 14 days. Earlier scans did not record individual outcomes.
+- A completed no-match or filtered check retires that quote immediately. A failed recheck moves a recent quote to a separate unverified list, outside the digest and rankings. A skipped search leaves the previous result alone.
+- The original 30-day median needs 15 distinct date combinations per airport and trip type. It compares different dates. One-way prices appear in the index when there is no eligible return quote.
 
 ## Setup (about 15 minutes)
 
@@ -58,6 +69,9 @@ GitHub Pages, the free web hosting, only works on public repos unless you pay fo
    - `config.toml`
    - `requirements.txt`
    - `tracker.py`
+   - `checks.py`
+   - `fare_source.py`
+   - `tests/`
    - `README.md`
 
 **Add file → Upload files** accepts dragged folders. If the `.github` folder doesn't come through:
@@ -114,7 +128,7 @@ Under each destination you'll see:
 
 Only fares seen in the last 7 days are shown. Older prices may no longer be available.
 
-The first day or two will look sparse. The full year of dates fills in over about a week.
+Sparse results can reflect a small recovery scan or a provider outage. Check scan health before interpreting missing fares.
 
 ## Tuning (`config.toml`)
 
@@ -138,22 +152,24 @@ Destinations are listed under `[regions.<name>]`. Each belongs to a group, `[gro
 
 To add a destination, copy a block such as `[regions.greece]`, give it a new name, set its `group`, and list its airports. You can also give an airport a display name under `[names]`.
 
-When you change the airline list, fares on newly excluded airlines are removed from the saved history on the next run, and those dates get searched again.
+Changing the airline list resets weekly search coverage. Excluded observations remain in the raw history until normal expiry.
 
 To change how often it runs, edit the `cron` line in `.github/workflows/tracker.yml`. Times are in UTC.
 
 ## Testing on your own computer (optional)
 
+Use Python 3.12. The **Tracker regression tests** workflow runs offline checks for code changes. Its manual **live_check** option tries up to three searches on a GitHub runner, with no Telegram credentials and no changes to saved prices. A development branch push that triggers this workflow can opt in with `[live-check]` in its commit message. Normal scheduled runs still use **Flight tracker**.
+
 ```bash
 pip install -r requirements.txt
-python tracker.py --dry-run --limit 10 --force-digest   # print messages, save nothing
+python -m unittest discover -s tests -v                 # offline, no Telegram or Google requests
+python tracker.py --dry-run --limit 3 --force-digest    # live lookups with no alerts or data changes
 python tracker.py --dashboard                           # rebuild the dashboard from saved data
 ```
 
 ## Good to know
 
-- **Unofficial data source.** fast-flights reads the Google Flights website. Google doesn't offer an official API, and automated use is against its terms, so keep the volume modest; the defaults do. If Google changes its site, searches will fail until fast-flights is updated. The fix is usually to bump the version in `requirements.txt`.
-- **Rate limiting.** If Google stops answering GitHub's servers, the run stops early and you get a ⚠️ message, at most once a day. Usually the next run is fine. If it keeps happening, lower the samples or remove a few airports.
+- **Unofficial data source.** The provider can change its response or restrict access. A verification page can have HTTP status 200. Inspect the reported failure category and respect provider restrictions. Persistent access failures may require a different source.
 - **Fares a year out are patchy.** Airlines usually open sales about 11 months ahead, so the far end of the window often has no flights yet. Those weeks fill in over time.
 - **Prices are a snapshot.** They're for 1 adult in economy, and budget airlines may not include bags. Always confirm on the booking page.
 - **Schedule stopped?** GitHub can pause scheduled workflows in inactive repos. The tracker's own commits normally prevent that. If it does happen, re-enable it from the Actions tab.

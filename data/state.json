@@ -235,7 +235,6 @@
   "PER|rt|2027-03-12|2027-03-22": 603,
   "PER|rt|2027-05-04|2027-05-14": 627,
   "PRG|ow|2027-04-07|": 625,
-  "PUS|rt|2027-05-26|2027-06-02": 599,
   "SGN|rt|2027-01-08|2027-01-15": 251,
   "SGN|rt|2027-02-24|2027-03-03": 245,
   "SGN|rt|2027-03-26|2027-03-30": 245,
@@ -3415,6 +3414,27 @@
   "ZAG|rt|2027-W48": "2026-12-05T07:56:50+00:00",
   "ZAG|rt|2027-W49": "2026-12-06T17:14:13+00:00",
   "ZAG|rt|2027-W50": "2026-12-13T00:12:17+00:00"
+ },
+ "health": {
+  "attempted": 6,
+  "completed": 0,
+  "errors": 6,
+  "filtered": 0,
+  "found": 0,
+  "issues": {
+   "legacy_index_error": 4,
+   "legacy_missing_script": 2
+  },
+  "last_attempt": "2027-01-01T07:05:56+00:00",
+  "last_fare": "2026-12-31T06:38:10+00:00",
+  "last_success": null,
+  "no_match": 0,
+  "planned": 179,
+  "retries": 0,
+  "skipped": 173,
+  "source_run": 53104580417,
+  "status": "Unhealthy",
+  "stopped": "consecutive_errors"
  },
  "last_digest": "2027-01-01",
  "last_run": "2027-01-01T07:05:56+00:00",
