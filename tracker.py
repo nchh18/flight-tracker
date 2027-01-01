@@ -45,13 +45,18 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from fast_flights import FlightQuery, FlightsNotFound, Passengers, create_query, get_flights
+from fast_flights import FlightQuery, Passengers, create_query
+
+from checks import (ANSWERED, Check, adjust_volume, current_quotes, read_checks,
+                    save_checks, scan_cap, scan_summary, summarize)
+from fare_source import SearchError, airline_excluded, fetch_results
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "config.toml"
 SECRETS_PATH = ROOT / "secrets.toml"
 DATA_DIR = ROOT / "data"
 PRICES_PATH = DATA_DIR / "prices.csv"
+CHECKS_PATH = DATA_DIR / "checks.csv"
 STATE_PATH = DATA_DIR / "state.json"
 LOG_PATH = DATA_DIR / "tracker.log"
 LOCK_PATH = DATA_DIR / ".lock"
@@ -204,19 +209,12 @@ def load_config(path: Path = CONFIG_PATH) -> dict:
         merged.update(region)
         merged["group_label"] = group.get("label", "")
         cfg["regions"][rk] = merged
-    names = [n for n in cfg["search"].get("exclude_airlines", []) if n.strip()]
-    cfg["_exclude_re"] = (
-        re.compile(r"\b(?:" + "|".join(re.escape(n.strip()) for n in names) + r")\b", re.IGNORECASE)
-        if names
-        else None
-    )
     return cfg
 
 
 def is_excluded(cfg: dict, airlines: str) -> bool:
     """True if any airline on the itinerary is on the exclude_airlines list."""
-    rx = cfg.get("_exclude_re")
-    return bool(rx and rx.search(airlines))
+    return airline_excluded(cfg, airlines)
 
 
 def load_history(path: Path = PRICES_PATH) -> list[Obs]:
@@ -304,23 +302,25 @@ def flights_url(query) -> str:
     return "https://www.google.com/travel/flights/search?" + urllib.parse.urlencode(query.params())
 
 
-def search_cheapest(cfg: dict, dest: str, depart: date, ret: date | None):
-    """Return (price, airlines, stops) of the cheapest result, or None if there are no flights.
+FILTERED = object()
 
-    For round trips, Google shows the total round-trip price on the outbound list.
-    Network or parsing problems raise, so the caller can spot rate-limiting.
-    """
-    try:
-        results = get_flights(build_query(cfg, dest, depart, ret))
-    except FlightsNotFound:
+
+def search_cheapest(cfg: dict, dest: str, depart: date, ret: date | None):
+    """A return quote includes the price for both directions but only outbound details."""
+    results = fetch_results(build_query(cfg, dest, depart, ret))
+    if not results:
         return None
-    priced = [
-        f for f in results
-        if isinstance(f.price, int) and f.price > 0 and not is_excluded(cfg, ", ".join(f.airlines))
-    ]
+    priced = [f for f in results if type(f.price) is int and f.price > 0]
     if not priced:
-        return None  # no flights, or only ones on excluded airlines
-    best = min(priced, key=lambda f: f.price)
+        raise SearchError("incomplete")
+    metadata = getattr(results, "metadata", None)
+    eligible = [f for f in priced if f.airlines and f.flights and
+                not airline_excluded(cfg, ", ".join(f.airlines), metadata=metadata)]
+    if not eligible:
+        if any(not f.airlines or not f.flights for f in priced):
+            raise SearchError("incomplete")
+        return FILTERED
+    best = min(eligible, key=lambda f: f.price)
     return best.price, ", ".join(best.airlines), max(len(best.flights) - 1, 0)
 
 
@@ -375,7 +375,8 @@ def plan_searches(
                 picks: list[tuple] = []
                 if n >= 2 and s.get("recheck_best", True) and (dest, trip) in best:
                     b = best[(dest, trip)]
-                    picks.append((b.depart, b.ret))
+                    if not b.ret or b.ret <= last:
+                        picks.append((b.depart, b.ret))
                 order = sorted(
                     weeks,
                     key=lambda w: (last_checked.get(week_key(dest, trip, weeks[w][0]), EPOCH), rng.random()),
@@ -383,70 +384,151 @@ def plan_searches(
                 for w in order:
                     if len(picks) >= n:
                         break
-                    dep = rng.choice(weeks[w])
-                    ret = dep + timedelta(days=rng.choice(lengths)) if trip == "rt" else None
+                    if trip == "rt":
+                        options = [(d, d + timedelta(days=nights)) for d in weeks[w] for nights in lengths
+                                   if (last - d).days >= nights]
+                        if not options:
+                            continue
+                        dep, ret = rng.choice(options)
+                    else:
+                        dep, ret = rng.choice(weeks[w]), None
                     if (dep, ret) not in picks:
                         picks.append((dep, ret))
                 plan.extend((region_key, dest, trip, dep, ret) for dep, ret in picks)
-    rng.shuffle(plan)  # if Google cuts us off midway, coverage is still spread out
+    rng.shuffle(plan)
     return plan
 
 
-def run_searches(cfg: dict, plan: list[tuple], now: datetime, search_fn=None, sleep=time.sleep):
-    """Run the planned searches. Returns (fares found, searches completed, errors, stopped early)."""
+def choose_batch(plan, recent, checks, limit):
+    """Guarantee rotation at reduced volume and reserve slots for recent lows."""
+    # Prefer a recent best quote on its own route. Rotate the other slots by
+    # least recent attempt, so failed routes do not monopolize a small scan.
+    attempts, routes = {}, {}
+    for c in checks:
+        if c.status != "skipped":
+            attempts[c.key] = c.checked_at
+            routes[c.dest, c.trip] = c.checked_at
+    best = {o.key for o in recent}
+    rechecks, explore = [], []
+    for item in plan:
+        _, dest, trip, dep, ret = item
+        key = f"{dest}|{trip}|{dep}|{ret or ''}"
+        if key in best:
+            rechecks.append((attempts.get(key, ""), item))
+        else:
+            explore.append((routes.get((dest, trip), ""), item))
+    # Ties remain shuffled by plan_searches. Interleave rechecks with
+    # exploration, rotating through one date per airport/trip each round.
+    groups = defaultdict(list)
+    for _, item in sorted(explore, key=lambda pair: pair[0]):
+        groups[item[1:3]].append(item)
+    fresh = [batch[i] for i in range(max(map(len, groups.values()), default=0))
+             for batch in groups.values() if i < len(batch)]
+    repeat = [x for _, x in sorted(rechecks, key=lambda pair: pair[0])]
+    selected = []
+    while (fresh or repeat) and len(selected) < limit:
+        want_repeat = len(selected) % 3 == 0
+        pool = repeat if repeat and (want_repeat or not fresh) else fresh
+        selected.append(pool.pop(0))
+    return selected
+
+
+def run_searches(cfg: dict, plan: list[tuple], now: datetime, search_fn=None,
+                 sleep=time.sleep, clock=time.monotonic):
+    """One final outcome per planned query, including any skipped tail."""
     search_fn = search_fn or search_cheapest
-    lo, hi = cfg["search"].get("delay_seconds", [2.0, 5.0])
-    found: list[Obs] = []
-    completed: list[tuple] = []  # (dest, trip, depart) for searches that got an answer
-    errors = consecutive = 0
+    settings = cfg["search"]
+    lo, hi = settings.get("delay_seconds", [2.0, 5.0])
+    retries = min(2, max(0, int(settings.get("max_retries", 1))))
+    backoff = min(30, max(1, float(settings.get("backoff_seconds", 5))))
+    # Reserve time to save the partial scan and deliver a status update.
+    deadline = clock() + 35 * 60
+    found, checks = [], []
+    stop_reason, consecutive = "", 0
     for i, (region, dest, trip, dep, ret) in enumerate(plan, 1):
+        key = (now.isoformat(), dest, trip, dep.isoformat(), ret.isoformat() if ret else "")
+        if not stop_reason and clock() >= deadline:
+            stop_reason = "time_budget"
+        if stop_reason:
+            checks.append(Check(*key, "skipped", stop_reason, 0))
+            continue
         if i > 1:
             sleep(random.uniform(lo, hi))
-        label = f"[{i}/{len(plan)}] {dest} {'RT' if ret else 'OW'} {dep}{' to ' + str(ret) if ret else ''}"
-        try:
-            result = search_fn(cfg, dest, dep, ret)
-        except Exception as e:  # network error, captcha page, layout change...
-            errors += 1
+        label = f"[{i}/{len(plan)}] {dest} {trip.upper()} {dep}{' to ' + str(ret) if ret else ''}"
+        for attempt in range(1, retries + 2):
+            try:
+                result = search_fn(cfg, dest, dep, ret)
+            except SearchError as exc:
+                if exc.retryable and attempt <= retries and clock() < deadline:
+                    log(f"{label}: retry {attempt} ({exc.kind})")
+                    sleep(backoff * 2 ** (attempt - 1))
+                    continue
+                issue, detail = exc.kind, str(exc)
+            except Exception as exc:
+                # Keep URLs, page bodies and credentials out of public Actions logs.
+                frame = traceback.extract_tb(exc.__traceback__)[-1]
+                issue, detail = "unexpected", f"{type(exc).__name__} at {frame.name}:{frame.lineno}"
+            else:
+                consecutive = 0
+                if result is None:
+                    status = "no_match"
+                elif result is FILTERED:
+                    status = "filtered"
+                else:
+                    price, airlines, stops = result
+                    found.append(Obs(now, region, dest, trip, dep, ret, int(price), airlines, int(stops)))
+                    status = "priced"
+                checks.append(Check(*key, status, attempts=attempt))
+                log(f"{label}: {status}" + (f" {price} | {airlines} | {stops} stop(s)" if status == "priced" else ""))
+                break
             consecutive += 1
-            log(f"{label}: ERROR {type(e).__name__}: {e}"[:300])
-            if consecutive >= MAX_CONSECUTIVE_ERRORS:
-                log("Too many errors in a row; Google may be rate-limiting. Stopping this run early.")
-                return found, completed, errors, True
-            continue
-        consecutive = 0
-        completed.append((dest, trip, dep))
-        if result is None:
-            log(f"{label}: no flights")
-            continue
-        price, airlines, stops = result
-        found.append(Obs(now, region, dest, trip, dep, ret, int(price), airlines, int(stops)))
-        log(f"{label}: {price} | {airlines} | {stops} stop(s)")
-    return found, completed, errors, False
-
-
-# ------------------------------------------------------------------ deal detection
+            checks.append(Check(*key, "error", issue, attempt))
+            log(f"{label}: ERROR {issue} ({detail})")
+            if issue in {"verification", "rate_limit", "blocked"}:
+                stop_reason = issue
+            elif consecutive >= MAX_CONSECUTIVE_ERRORS:
+                stop_reason = "consecutive_errors"
+            break
+    if stop_reason:
+        log(f"Stopped: {stop_reason}. Remaining searches were skipped.")
+    return found, checks, stop_reason
 
 
 def prepare_history(cfg: dict, history: list[Obs], state: dict) -> tuple[list[Obs], int]:
-    """Apply the current settings to saved fares.
-
-    Drops fares on airlines now excluded, and files each fare under the region
-    its airport belongs to today. If the airline list changed, forgets which
-    weeks were already searched, so weeks that only had excluded fares get
-    searched again soon.
-    """
+    """Filter views, never rewrite or discard disallowed historical observations."""
     airport_region = {a: rk for rk, r in cfg["regions"].items() for a in r["airports"]}
-    kept = []
+    kept, blocked, allowed = [], set(), set()
     for o in history:
         if is_excluded(cfg, o.airlines):
+            blocked.add((o.key, o.price))
             continue
+        allowed.add((o.key, o.price))
         o.region = airport_region.get(o.dest, o.region)
         kept.append(o)
+    alerts = state.get("alerted", {})
+    for key, price in blocked - allowed:
+        if alerts.get(key) == price:
+            del alerts[key]
     signature = "|".join(sorted(n.strip().lower() for n in cfg["search"].get("exclude_airlines", [])))
     if state.get("airline_filter") != signature:
         state["checked"] = {}
         state["airline_filter"] = signature
     return kept, len(history) - len(kept)
+
+
+def visible_history(cfg, raw, checks, now, today):
+    # Select the latest observation BEFORE filtering, so a disallowed newer
+    # quote never revives an earlier eligible price on the same dates.
+    visible, pending = current_quotes(raw, checks)
+    cutoff = now - timedelta(days=cfg.get("dashboard", {}).get("lookback_days", 7))
+
+    def eligible(o):
+        region = cfg["regions"].get(o.region)
+        return (region and o.dest in region["airports"] and o.trip in region_trips(region)
+                and o.depart > today and not is_excluded(cfg, o.airlines))
+
+    cfg["_unverified"] = [o for o in pending if o.checked_at >= cutoff and eligible(o)]
+    return [o for o in visible if eligible(o)]
 
 
 def baselines(history: list[Obs], now: datetime, days: int, min_samples: int) -> dict[tuple, float]:
@@ -537,12 +619,23 @@ def format_deals(cfg: dict, deals: list[Deal], today: date) -> str:
         kind = "Round trip" if o.ret else "One-way"
         blocks.append(
             f"🔥 <b>{esc(origin)} → {esc(place(cfg, o.dest))}</b>\n"
-            f"{kind} · {fmt_dates(o, today)}\n"
-            f"<b>{money(cfg, o.price)}</b> · {esc(o.airlines)} · {stops_text(o.stops)}\n"
+            f"{kind} · {_message_dates(o, today)}\n"
+            f"<b>{esc(money(cfg, o.price))}</b> · {esc(_flight_details(o))}\n"
             f"<i>{esc(' · '.join(d.reasons))}</i>\n"
             f"{link(cfg, o, 'Open in Google Flights')}"
         )
     return "\n\n".join(blocks)
+
+
+def _message_dates(o: Obs, today: date) -> str:
+    if o.ret and o.depart.year != o.ret.year:
+        return f"{o.depart:%d %b %Y} – {o.ret:%d %b %Y} ({(o.ret - o.depart).days}d)"
+    return fmt_dates(o, today)
+
+
+def _flight_details(o: Obs) -> str:
+    details = f"{o.airlines}, {stops_text(o.stops)}"
+    return f"Outbound {details} · return unverified" if o.ret else details
 
 
 def region_groups(cfg: dict) -> list[tuple[str, list[str]]]:
@@ -579,8 +672,8 @@ def format_digest(cfg: dict, history: list[Obs], now: datetime, today: date, bas
 
     def line(o: Obs, extra: str = "") -> str:
         return (
-            f"{link(cfg, o, money(cfg, o.price))} {esc(dest_label(cfg, o))} · {fmt_dates(o, today)} · "
-            f"{esc(o.airlines)}{extra}"
+            f"{link(cfg, o, money(cfg, o.price))} {esc(dest_label(cfg, o))} · {_message_dates(o, today)}{extra}\n"
+            f"{esc(_flight_details(o))} · {o.checked_at.astimezone(SGT):%d %b %H:%M} SGT"
         )
 
     s = cfg["search"]
@@ -610,10 +703,13 @@ def format_digest(cfg: dict, history: list[Obs], now: datetime, today: date, bas
         blocks.append("\n".join(lines))
 
     if len(blocks) == 1:
-        blocks.append("No fares in the last few days yet. They'll appear after the next few runs.")
+        blocks.append(f"No eligible quotes in the last {hours}h. Check scan coverage on the dashboard.")
     url = cfg.get("dashboard", {}).get("url", "").strip()
     if url:
-        blocks.append(f'<a href="{esc(url)}">Open the dashboard</a> for the top 3 fares per destination')
+        blocks.append(f'<a href="{esc(url)}">Open the dashboard</a> for fares and scan coverage')
+    if cfg.get("_health"):
+        status, coverage, _, _ = _scan_summary(cfg)
+        blocks.insert(1, f"<b>{esc(status)} scan</b> · {esc(coverage)}")
     blocks.append(f"<i>{esc(run_info)}</i>")
     return "\n\n".join(blocks)
 
@@ -646,6 +742,17 @@ body {
 .top { padding-top: 2.5rem; }
 h1 { font: 700 clamp(2.75rem, 9vw, 4.5rem)/0.95 var(--display); letter-spacing: -0.01em; margin: 0; }
 .updated { color: var(--muted); margin: .6rem 0 0; max-width: 40rem; }
+.scan { margin-top: 1rem; background: var(--surface); border-left: .3rem solid var(--muted);
+        border-radius: .35rem; padding: .8rem 1rem; overflow-wrap: anywhere; }
+.scan[data-status="Healthy"] { border-color: var(--deal); }
+.scan[data-status="Degraded"] { border-color: #d69126; }
+.scan[data-status="Unhealthy"] { border-color: #d2534e; }
+.scan p { margin: .2rem 0 0; }
+.scan .muted, .note { font-size: .9rem; }
+.note { color: var(--muted); margin: .5rem 0; }
+.pending { margin: 1rem 0; padding: .3rem .8rem; background: var(--surface); border-radius: .5rem; }
+.pending ul { padding-left: 1.25rem; font-size: .92rem; }
+.pending li + li { margin-top: .6rem; }
 nav { margin-top: 2rem; }
 .nav-title { font-weight: 600; margin: 0 0 .75rem; }
 .index { list-style: none; margin: 0; padding: 0; display: grid;
@@ -677,7 +784,7 @@ h3 { font-weight: 600; font-size: 1rem; color: var(--muted); margin: 1.25rem 0 0
 .price { font: 700 1.9rem/1 var(--display); color: var(--accent); }
 .deal { margin-top: .3rem; padding: .05rem .45rem; border-radius: .25rem; background: var(--deal-soft);
         color: var(--deal); font-size: .8rem; font-weight: 600; white-space: nowrap; }
-.age { margin-top: .25rem; color: var(--muted); font-size: .78rem; white-space: nowrap; }
+.age { margin-top: .25rem; color: var(--muted); font-size: .83rem; }
 .empty { color: var(--muted); margin: .75rem 0; }
 details { margin-top: .5rem; }
 summary { cursor: pointer; color: var(--accent); font-weight: 500; padding: .35rem 0; }
@@ -691,18 +798,63 @@ td a { color: var(--accent); font-weight: 600; }
 footer { margin: 3.5rem auto 2.5rem; color: var(--muted); font-size: .88rem; }
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: .25rem; }
 @media (max-width: 34rem) {
-  .fare { grid-template-columns: 3.6rem 1fr auto; gap: .7rem; }
+  .top, nav, main, footer { padding-inline: .9rem; }
+  .top { padding-top: 1.5rem; }
+  .index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .index, .info { overflow-wrap: anywhere; }
+  .fare { grid-template-columns: auto 1fr; gap: .5rem; }
+  .info { grid-row: 2; grid-column: 1 / -1; }
+  .cost { flex-flow: row wrap; justify-content: flex-end; gap: .2rem .4rem; }
+  .age { flex-basis: 100%; margin: 0; }
   .code { font-size: 1.55rem; }
   .price { font-size: 1.5rem; }
 }
 """
 
 
+def _sgt_stamp(t: datetime | str | None) -> str:
+    if not t:
+        return "unknown"
+    try:
+        value = datetime.fromisoformat(t) if isinstance(t, str) else t
+        if value.tzinfo is None:
+            value = value.replace(tzinfo=timezone.utc)
+        return value.astimezone(SGT).strftime("%d %b %Y %H:%M SGT")
+    except (ValueError, AttributeError):
+        return "unknown"
+
+
 def ago(now: datetime, t: datetime) -> str:
-    h = (now - t).total_seconds() / 3600
-    if h < 1:
-        return "just now"
-    return f"{int(h)}h ago" if h < 48 else f"{int(h // 24)}d ago"
+    """Use a fixed timestamp because generated dashboards can outlive a failed scan."""
+    return _sgt_stamp(t)
+
+
+def _scan_summary(cfg: dict) -> tuple[str, str, str, str]:
+    """Shared copy for HTML, Markdown and Telegram. Older snapshots omit some metrics."""
+    health = cfg.get("_health") or {}
+    status = health.get("status") or "Unknown"
+    counts = []
+    for name, label in (("planned", "planned"), ("attempted", "attempted"), ("completed", "answered"),
+                        ("found", "fares"), ("errors", "errors"), ("skipped", "skipped")):
+        if health.get(name) is not None:
+            counts.append(f"{health[name]} {label}")
+    if any(health.get(k) is None for k in ("planned", "attempted", "completed")):
+        counts.insert(0, "Coverage unknown")
+    times = " · ".join(f"{label} {_sgt_stamp(health.get(k))}" for k, label in (
+        ("last_attempt", "Last attempt"), ("last_success", "Last healthy scan"), ("last_fare", "Latest fare")
+    ))
+    problems = " · ".join(f"{k.replace('_', ' ')} × {n}" for k, n in (health.get("issues") or {}).items() if n)
+    return status, " · ".join(counts), times, problems
+
+
+def _failed_quotes(cfg: dict, today: date) -> list[str]:
+    """Historical prices only, never linked as available fares or included in rankings."""
+    rows = []
+    for o in sorted(cfg.get("_unverified") or [], key=lambda x: x.checked_at, reverse=True):
+        when, _ = long_dates(o, today)
+        rows.append(f"{place(cfg, o.dest)} · {TRIP_NAMES[o.trip]} · {when} · "
+                    f"last seen at {money(cfg, o.price)} on {_sgt_stamp(o.checked_at)}")
+    return rows
 
 
 def long_dates(o: Obs, today: date) -> tuple[str, str]:
@@ -756,7 +908,8 @@ def _index_groups(data: dict) -> list[tuple[str, list[tuple]]]:
     cheapest first within each group. Groups keep their config order."""
     grouped: dict[str, list[tuple]] = {}
     for r in data["regions"]:
-        g = next((g for g in r["groups"] if g["trip"] == "rt"), r["groups"][0])
+        priced = [g for g in r["groups"] if g["top"]]
+        g = next((g for g in priced if g["trip"] == "rt"), (priced or r["groups"])[0])
         grouped.setdefault(r["group"], []).append((r, g, g["top"][0] if g["top"] else None))
     for entries in grouped.values():
         entries.sort(key=lambda x: x[2].price if x[2] else float("inf"))
@@ -766,8 +919,17 @@ def _index_groups(data: dict) -> list[tuple[str, list[tuple]]]:
 def render_html(cfg: dict, data: dict, now: datetime, today: date, base: dict) -> str:
     s = cfg["search"]
     origin, days = esc(s["origin"]), data["lookback_days"]
-    local = now.astimezone(SGT)
     names = {**AIRPORT_NAMES, **cfg.get("names", {})}
+    status, coverage, times, problems = _scan_summary(cfg)
+    issue_line = f'<p class="muted">{esc(problems)}</p>' if problems else ""
+    failed = _failed_quotes(cfg, today)
+    pending = ""
+    if failed:
+        rows = "".join(f"<li>{esc(row)}</li>" for row in failed)
+        pending = (
+            f'<details class="pending"><summary>Failed rechecks · {len(failed)} unverified prices</summary>'
+            f'<p class="note">These older quotes are excluded from rankings.</p><ul>{rows}</ul></details>'
+        )
 
     def url(o: Obs) -> str:
         return esc(flights_url(build_query(cfg, o.dest, o.depart, o.ret)))
@@ -776,20 +938,28 @@ def render_html(cfg: dict, data: dict, now: datetime, today: date, base: dict) -
     nav = []
     for group_label, entries in index_groups:
         chips = []
+        missing = []
         for r, g, best in entries:
+            if not best:
+                missing.append(esc(r["label"]))
+                continue
             inner = (
-                f'<span class="chip-price">{money(cfg, best.price)}</span>'
+                f'<span class="chip-price">{esc(money(cfg, best.price))}</span>'
                 f'<span class="chip-kind">{TRIP_NAMES[g["trip"]].lower()}, {esc(names.get(best.dest, best.dest))}</span>'
-                if best
-                else '<span class="chip-kind">no fares yet</span>'
             )
             chips.append(f'<li><a href="#{esc(r["key"])}"><span class="chip-name">{esc(r["label"])}</span>{inner}</a></li>')
         if group_label and len(index_groups) > 1:
             nav.append(f'<p class="group-title">{esc(group_label)}</p>')
-        nav.append(f'<ul class="index">{"".join(chips)}</ul>')
+        if chips:
+            nav.append(f'<ul class="index">{"".join(chips)}</ul>')
+        if missing:
+            nav.append(f'<details><summary>Regions without an eligible quote ({len(missing)})</summary>'
+                       f'<p class="note">{", ".join(missing)}</p></details>')
 
     sections = []
     for r in data["regions"]:
+        if not any(g["top"] for g in r["groups"]):
+            continue
         parts = [f'<section id="{esc(r["key"])}"><h2>{esc(r["label"])}</h2>']
         multi = len(r["groups"]) > 1
         for g in r["groups"]:
@@ -797,10 +967,7 @@ def render_html(cfg: dict, data: dict, now: datetime, today: date, base: dict) -
             if multi:
                 parts.append(f"<h3>{kind}</h3>")
             if not g["top"]:
-                parts.append(
-                    f'<p class="empty">No {kind.lower()} fares seen in the last {days} days yet. '
-                    "They show up after the next few runs.</p>"
-                )
+                parts.append(f'<p class="empty">No eligible {kind.lower()} quote in the last {days} days.</p>')
                 continue
             rows = []
             for o in g["top"]:
@@ -812,23 +979,24 @@ def render_html(cfg: dict, data: dict, now: datetime, today: date, base: dict) -
                     f'<span class="info"><span class="city">{esc(names.get(o.dest, o.dest))}</span>'
                     f'<span class="when">{esc(when)}'
                     + (f'<span class="nights">{nights}</span>' if nights else "")
-                    + f'</span><span class="how">{esc(o.airlines)}, {stops_text(o.stops)}</span></span>'
-                    f'<span class="cost"><span class="price">{money(cfg, o.price)}</span>'
+                    + f'</span><span class="how">{esc(_flight_details(o))}</span></span>'
+                    f'<span class="cost"><span class="price">{esc(money(cfg, o.price))}</span>'
                     + (f'<span class="deal">{pct}% below typical</span>' if pct else "")
-                    + f'<span class="age">checked {ago(now, o.checked_at)}</span></span></a></li>'
+                    + f'<span class="age">Seen {ago(now, o.checked_at)}</span></span></a></li>'
                 )
             parts.append(f'<ol class="fares">{"".join(rows)}</ol>')
             if len(g["by_city"]) > 1:
                 trs = "".join(
                     f'<tr><td>{esc(names.get(o.dest, o.dest))} <span class="muted">{esc(o.dest)}</span></td>'
                     f"<td>{esc(long_dates(o, today)[0])}</td>"
-                    f'<td class="num"><a href="{url(o)}" target="_blank" rel="noopener">{money(cfg, o.price)}</a></td></tr>'
+                    f'<td>{_sgt_stamp(o.checked_at)}</td>'
+                    f'<td class="num"><a href="{url(o)}" target="_blank" rel="noopener">{esc(money(cfg, o.price))}</a></td></tr>'
                     for o in g["by_city"]
                 )
                 parts.append(
                     f'<details><summary>Cheapest in each city ({len(g["by_city"])})</summary>'
                     '<div class="table-wrap"><table><thead><tr><th scope="col">City</th>'
-                    '<th scope="col">Dates</th><th scope="col" class="num">Price</th></tr></thead>'
+                    '<th scope="col">Dates</th><th scope="col">Seen</th><th scope="col" class="num">Price</th></tr></thead>'
                     f"<tbody>{trs}</tbody></table></div></details>"
                 )
         parts.append("</section>")
@@ -849,14 +1017,23 @@ def render_html(cfg: dict, data: dict, now: datetime, today: date, base: dict) -
 <body>
 <header class="top">
 <h1>Departing {origin}</h1>
-<p class="updated">Updated {local:%a} {local.day} {local:%b %Y}, {local:%H:%M} Singapore time. Refreshes every 8 hours.</p>
+<p class="updated">Dashboard built {_sgt_stamp(now)}</p>
+<div class="scan" data-status="{esc(status)}" role="status">
+<strong>Scan health · {esc(status)}</strong>
+<p>{esc(coverage)}</p>{issue_line}
+<p class="muted">{esc(times)}</p>
+</div>
+{pending}
 </header>
 <nav aria-label="Regions, cheapest first">
-<p class="nav-title">Where it’s cheapest right now</p>
+<p class="nav-title">Lowest fares observed in the last {days} days</p>
+<p class="note">Return prices cover both directions. Airlines and stops describe only the outbound flight.
+Check the return leg and current price on Google Flights.</p>
 {"".join(nav)}
 </nav>
 <main>{"".join(sections)}</main>
-<footer><p>Fares from Google Flights for {s.get("adults", 1)} adult in {esc(s.get("cabin", "economy"))}, seen in the last {days} days. Tap a fare to open it. Budget airlines may not include bags, so confirm the price before booking.</p></footer>
+<footer><p>Google Flights · {s.get("adults", 1)} adult · {esc(s.get("cabin", "economy"))}.
+“Below typical” compares a fare with the median for that airport and trip type across different travel dates.</p></footer>
 </body>
 </html>
 """
@@ -864,8 +1041,8 @@ def render_html(cfg: dict, data: dict, now: datetime, today: date, base: dict) -
 
 def render_md(cfg: dict, data: dict, now: datetime, today: date, base: dict) -> str:
     s = cfg["search"]
-    local = now.astimezone(SGT)
     names = {**AIRPORT_NAMES, **cfg.get("names", {})}
+    status, coverage, times, problems = _scan_summary(cfg)
 
     def cell(text) -> str:
         return str(text).replace("|", "\\|")
@@ -876,45 +1053,63 @@ def render_md(cfg: dict, data: dict, now: datetime, today: date, base: dict) -> 
     out = [
         f"# Cheap fares from {s['origin']}",
         "",
-        f"Updated {local:%a} {local.day} {local:%b %Y}, {local:%H:%M} Singapore time. Refreshes every 8 hours. "
+        f"Dashboard built {_sgt_stamp(now)}",
+        "",
+        f"> **Scan health · {status}**<br>",
+        f"> {coverage}<br>",
+        *([f"> {problems}<br>"] if problems else []),
+        f"> {times}",
+        "",
         f"Fares for {s.get('adults', 1)} adult in {s.get('cabin', 'economy')}, seen in the last "
-        f"{data['lookback_days']} days. Click a price to open it in Google Flights.",
+        f"{data['lookback_days']} days. Return prices cover both directions. Airlines and stops describe only "
+        "the outbound flight. Check the return leg and current price on Google Flights.",
         "",
     ]
+    failed = _failed_quotes(cfg, today)
+    if failed:
+        out += [f"<details><summary>Failed rechecks · {len(failed)} unverified prices</summary>", "",
+                "These older quotes are excluded from rankings.", ""]
+        out += [f"- {esc(row)}" for row in failed]
+        out += ["", "</details>", ""]
     for group_label, entries in _index_groups(data):
-        out += [
-            f"**{group_label or 'Cheapest by destination'}:** "
-            + " · ".join(
-                f"[{r['label']}](#{r['label'].lower().replace(' ', '-')}) "
-                + (f"{money(cfg, best.price)} {TRIP_NAMES[g['trip']].lower()}" if best else "no fares yet")
-                for r, g, best in entries
-            ),
-            "",
-        ]
+        out += [f"**{group_label or 'Cheapest by destination'}**", ""]
+        missing = []
+        for r, g, best in entries:
+            if best:
+                out.append(f"- [{r['label']}](#{r['label'].lower().replace(' ', '-')}) "
+                           f"{money(cfg, best.price)} {TRIP_NAMES[g['trip']].lower()}")
+            else:
+                missing.append(r["label"])
+        out.append("")
+        if missing:
+            out += [f"<details><summary>Regions without an eligible quote ({len(missing)})</summary>", "",
+                    ", ".join(missing), "", "</details>", ""]
     for r in data["regions"]:
+        if not any(g["top"] for g in r["groups"]):
+            continue
         out += [f"## {r['label']}", ""]
         multi = len(r["groups"]) > 1
         for g in r["groups"]:
             if multi:
                 out += [f"### {TRIP_NAMES[g['trip']]}", ""]
             if not g["top"]:
-                out += [f"_No fares seen in the last {data['lookback_days']} days yet._", ""]
+                out += [f"_No eligible quote in the last {data['lookback_days']} days._", ""]
                 continue
-            out += ["| | Price | Destination | Dates | Airline | vs typical | Checked |", "|---|---|---|---|---|---|---|"]
-            for i, o in enumerate(g["top"], 1):
+            for o in g["top"]:
                 when, nights = long_dates(o, today)
                 pct = vs_typical(o, base)
-                out.append(
-                    f"| {i} | [**{money(cfg, o.price)}**]({url(o)}) | {cell(names.get(o.dest, o.dest))} ({o.dest}) | "
-                    f"{cell(when)}{f' ({nights})' if nights else ''} | {cell(o.airlines)}, {stops_text(o.stops)} | "
-                    f"{f'{pct}% below' if pct else ''} | {ago(now, o.checked_at)} |"
-                )
+                discount = f" · {pct}% below route median" if pct else ""
+                out += [
+                    f"- [**{money(cfg, o.price)}**]({url(o)}) · {cell(place(cfg, o.dest))}{discount}<br>",
+                    f"  {cell(when)}{f' ({nights})' if nights else ''}<br>",
+                    f"  {esc(_flight_details(o))} · Seen {ago(now, o.checked_at)}",
+                ]
             out.append("")
             if len(g["by_city"]) > 1:
-                out += ["<details><summary>Cheapest in each city</summary>", "", "| City | Dates | Price |", "|---|---|---|"]
+                out += ["<details><summary>Cheapest in each city</summary>", "", "| City | Dates | Seen | Price |", "|---|---|---|---|"]
                 out += [
                     f"| {cell(names.get(o.dest, o.dest))} ({o.dest}) | {cell(long_dates(o, today)[0])} | "
-                    f"[{money(cfg, o.price)}]({url(o)}) |"
+                    f"{_sgt_stamp(o.checked_at)} | [{money(cfg, o.price)}]({url(o)}) |"
                     for o in g["by_city"]
                 ]
                 out += ["", "</details>", ""]
@@ -1049,8 +1244,10 @@ def show_status() -> int:
     print(f"Last search run:  {state.get('last_run_summary', 'never')}")
     if last:
         due = datetime.fromisoformat(last) + timedelta(hours=gap)
-        when = "at the next hourly check" if due <= now else f"after {due.astimezone(SGT):%a %d %b %H:%M} SGT"
+        when = "at the next scheduled run" if due <= now else f"after {due.astimezone(SGT):%a %d %b %H:%M} SGT"
         print(f"Next search:      {when}")
+    print(f"Last healthy scan: {_sgt_stamp(state.get('health', {}).get('last_success'))}")
+    print(f"Next scan limit: {scan_cap(cfg.get('schedule', {}), state.get('volume', {}))}")
     print(f"Last daily summary: {state.get('last_digest', 'never')}")
     print(f"Fares in history: {len(load_history())}")
     print(f"Telegram set up:  {'yes' if get_secret('TELEGRAM_BOT_TOKEN') and get_secret('TELEGRAM_CHAT_ID') else 'no'}")
@@ -1068,9 +1265,35 @@ def run(args, now: datetime | None = None) -> int:
         release_lock()
 
 
+def initial_health(state, history):
+    """Do not infer successful collection from the old last_run field."""
+    health = dict(state.get("health", {}))
+    health.setdefault("last_attempt", state.get("last_run"))
+    health.setdefault("last_success", None)
+    if history:
+        health["last_fare"] = max(o.checked_at for o in history).isoformat()
+    health.setdefault("status", "Unknown")
+    return health
+
+
+def health_notice(health):
+    issues = ", ".join(f"{k.replace('_', ' ')} × {n}" for k, n in health["issues"].items())
+    if any(k in health["issues"] for k in ("verification", "rate_limit", "blocked")):
+        action = "The fare source restricted access. Searches paused until the next scan."
+    elif health["stopped"]:
+        action = "The scan ended early. The next scan will start at reduced volume."
+    elif health["status"] == "Unhealthy":
+        action = "The daily digest is paused. Check the source and recent logs."
+    else:
+        action = "Some searches were unavailable. Check the fare timestamps."
+    return "\n".join(filter(None, [
+        "⚠️ <b>Flight tracker</b>", esc(scan_summary(health)), esc(issues), action,
+    ]))
+
+
 def _run(args, now: datetime | None) -> int:
     cfg = load_config()
-    a = cfg["alerts"]
+    a, schedule = cfg["alerts"], cfg.get("schedule", {})
     now = now or datetime.now(timezone.utc).replace(microsecond=0)
     local = now.astimezone(SGT)
     today = local.date()
@@ -1078,10 +1301,9 @@ def _run(args, now: datetime | None) -> int:
 
     state = load_state()
     alerted = {k: v for k, v in state.get("alerted", {}).items() if date.fromisoformat(k.split("|")[2]) >= today}
-    checked = {k: v for k, v in state.get("checked", {}).items() if k.split("|")[2] >= this_week}
-    state["alerted"], state["checked"] = alerted, checked
-
-    gap = float(cfg.get("schedule", {}).get("min_hours_between_runs", 7))
+    state["alerted"] = alerted
+    state["checked"] = {k: v for k, v in state.get("checked", {}).items() if k.split("|")[2] >= this_week}
+    gap = float(schedule.get("min_hours_between_runs", 7))
     search_due = args.force or args.dry_run or hours_since(state.get("last_run"), now) >= gap
     digest_due = args.force_digest or (
         state.get("last_digest") != today.isoformat() and local.hour >= int(a.get("digest_hour_sgt", 8))
@@ -1090,10 +1312,13 @@ def _run(args, now: datetime | None) -> int:
         print(f"Nothing due yet (last search {hours_since(state.get('last_run'), now):.1f}h ago).")
         return 0
 
-    history, dropped = prepare_history(cfg, load_history(), state)
-    checked = state["checked"]  # may have been reset by prepare_history
+    raw = load_history()
+    history, dropped = prepare_history(cfg, raw, state)
+    checks = read_checks(CHECKS_PATH)
+    visible = visible_history(cfg, raw, checks, now, today)
+    health = cfg["_health"] = initial_health(state, history)
     if dropped:
-        log(f"Removed {dropped} saved fares on excluded airlines.")
+        log(f"Excluded {dropped} observations from rankings and medians. Raw history retained.")
     base = baselines(history, now, int(a.get("baseline_days", 30)), int(a.get("min_samples", 15)))
     telegram_ok = True
 
@@ -1103,54 +1328,73 @@ def _run(args, now: datetime | None) -> int:
             return send_message(text, args.dry_run)
         except Exception as e:
             telegram_ok = False
-            log(f"Could not send Telegram message: {e}")
+            log(f"Could not send Telegram message ({type(e).__name__}).")
             return False
 
-    all_failed = False
+    failed = False
     if search_due:
-        trim_log()
-        plan = plan_searches(cfg, history, checked, now, today, random.Random())
-        if args.limit:
-            plan = plan[: args.limit]
-        log(f"\n=== {local:%Y-%m-%d %H:%M} SGT · {len(plan)} searches planned · {len(history)} fares in history ===")
+        if not args.dry_run:
+            trim_log()
+        volume = state.setdefault("volume", {})
+        limit = args.limit or scan_cap(schedule, volume)
+        # Explicit no-matches are retired. A failed recheck still deserves
+        # another chance on a later run, but is never ranked or sent as a deal.
+        candidates = visible + cfg["_unverified"]
+        planner = {**cfg, "search": cfg["search"].copy()}
+        if limit < schedule.get("scan_sizes", [179])[-1]:
+            planner["search"]["days_ahead_max"] = min(
+                cfg["search"]["days_ahead_max"], schedule.get("recovery_horizon_days", 330))
+        plan = plan_searches(planner, candidates, state["checked"], now, today, random.Random())
+        plan = choose_batch(plan, candidates, checks, limit)
+        log(f"\n=== {local:%Y-%m-%d %H:%M} SGT · {len(plan)} searches planned · {len(raw)} fares in history ===")
         sleep = (lambda _s: None) if args.no_delay else time.sleep
-        found, completed, errors, stopped = run_searches(cfg, plan, now, sleep=sleep)
-        log(f"Done: {len(found)} fares found, {errors} errors" + (" (stopped early)" if stopped else ""))
-        history.extend(found)
-        for dest, trip, dep in completed:
-            checked[week_key(dest, trip, dep)] = now.isoformat()
+        found, batch, stopped = run_searches(cfg, plan, now, sleep=sleep)
+        health = state["health"] = cfg["_health"] = summarize(batch, stopped, now, health)
+        state["last_run"] = now.isoformat()
+        state["last_run_summary"] = f"{local:%a %d %b %H:%M} SGT · {scan_summary(health)}"
+        if not args.limit:
+            adjust_volume(schedule, volume, health)
+        log("Done: " + scan_summary(health))
+        if health["issues"]:
+            log(f"Final errors: {health['issues']}")
+        for c in batch:
+            if c.status in ANSWERED:
+                state["checked"][week_key(c.dest, c.trip, date.fromisoformat(c.depart))] = c.checked_at
+        checks.extend(batch)
+        raw.extend(found)
+        visible = visible_history(cfg, raw, checks, now, today)
+        failed = bool(stopped) or health["status"] == "Unhealthy"
+        if not args.dry_run:
+            keep = max(14, int(cfg.get("dashboard", {}).get("lookback_days", 7)),
+                       1 + int(a.get("digest_lookback_hours", 72)) // 24)
+            save_checks(CHECKS_PATH, checks, now, keep)
+            save_history(raw, now, int(a.get("history_days", 60)))
+            save_state(state)
+            write_dashboards(cfg, visible, now, today, base)
 
-        deals = find_deals(cfg, found, base, alerted)
-        if deals and notify(format_deals(cfg, deals, today)):
+        if health["status"] != "Healthy" and state.get("last_warning") != today.isoformat():
+            if notify(health_notice(health)):
+                state["last_warning"] = today.isoformat()
+        # Do not lose a new target hit merely because another query failed.
+        # On an interrupted/unhealthy scan disable all relative-price triggers.
+        deals = find_deals(cfg, found, {} if failed else base, alerted)
+        coverage = f"<i>Partial scan · {health['completed']}/{health['planned']} answered</i>\n\n" if failed else ""
+        if deals and notify(coverage + format_deals(cfg, deals, today)):
             for d in deals:
                 alerted[d.obs.key] = d.obs.price
 
-        all_failed = bool(plan) and not found and errors > 0
-        if (stopped or all_failed) and state.get("last_warning") != today.isoformat():
-            warning = (
-                f"⚠️ Flight tracker: Google stopped answering after {len(found)} fares ({errors} errors). "
-                "It'll try again next run. If this keeps happening, lower the samples "
-                "in config.toml or remove a few airports."
-            )
-            if notify(warning):
-                state["last_warning"] = today.isoformat()
-
-        state["last_run"] = now.isoformat()
-        state["last_run_summary"] = f"{local:%a %d %b %H:%M} SGT, {len(found)} fares found, {errors} errors"
-
-    if digest_due and history:
+    digest_fresh = hours_since(health.get("last_attempt"), now) < 24
+    if (digest_due and visible and digest_fresh and health["status"] in {"Healthy", "Degraded"}
+            and not health.get("stopped")):
         run_info = f"Last search: {state.get('last_run_summary', 'none yet')}"
-        if notify(format_digest(cfg, history, now, today, base, run_info)):
+        if notify(format_digest(cfg, visible, now, today, base, run_info)):
             state["last_digest"] = today.isoformat()
 
     if args.dry_run:
-        log("Dry run: nothing saved.")
+        log("Dry run: no prices, state or dashboards saved.")
     else:
-        if search_due:
-            save_history(history, now, int(a.get("history_days", 60)))
-            write_dashboards(cfg, history, now, today, base)
         save_state(state)
-    return 1 if (all_failed or not telegram_ok) else 0
+    return 1 if (failed or not telegram_ok) else 0
 
 
 def main() -> int:
@@ -1165,6 +1409,8 @@ def main() -> int:
     p.add_argument("--force-digest", action="store_true", help="send the daily summary now")
     p.add_argument("--dashboard", action="store_true", help="rebuild the dashboard from saved data and exit")
     args = p.parse_args()
+    if args.limit < 0:
+        p.error("--limit must be non-negative")
 
     if args.setup_telegram:
         return setup_telegram()
@@ -1173,10 +1419,15 @@ def main() -> int:
     if args.dashboard:
         cfg = load_config()
         now = datetime.now(timezone.utc).replace(microsecond=0)
-        history, _ = prepare_history(cfg, load_history(), {})
+        raw = load_history()
+        state = load_state()
+        history, _ = prepare_history(cfg, raw, state)
+        cfg["_health"] = initial_health(state, history)
+        today = now.astimezone(SGT).date()
+        visible = visible_history(cfg, raw, read_checks(CHECKS_PATH), now, today)
         a = cfg["alerts"]
         base = baselines(history, now, int(a.get("baseline_days", 30)), int(a.get("min_samples", 15)))
-        write_dashboards(cfg, history, now, now.astimezone(SGT).date(), base)
+        write_dashboards(cfg, visible, now, today, base)
         print(f"Dashboard written to {DASHBOARD_HTML.relative_to(ROOT)} and {DASHBOARD_MD.name}")
         return 0
     if args.test_telegram:
