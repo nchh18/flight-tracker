@@ -1,0 +1,46 @@
+name: Tracker regression tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      live_check:
+        description: "Try three real queries without saving results or sending Telegram messages"
+        type: boolean
+        default: false
+  push:
+    paths:
+      - '**.py'
+      - 'config.toml'
+      - 'requirements.txt'
+      - '.github/workflows/tests.yml'
+  pull_request:
+    paths:
+      - '**.py'
+      - 'config.toml'
+      - 'requirements.txt'
+      - '.github/workflows/tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python tracker.py --dashboard
+      - name: Check the live source without credentials
+        if: >-
+          (github.event_name == 'workflow_dispatch' && inputs.live_check) ||
+          (github.event_name == 'push' && github.ref != 'refs/heads/main' &&
+          contains(github.event.head_commit.message, '[live-check]'))
+        run: python tracker.py --dry-run --limit 3

@@ -7,6 +7,13 @@
 # than this many hours ago. Manual runs from the Actions tab always search.
 min_hours_between_runs = 4
 
+# Start cautiously. Two healthy runs move the tracker to the next size.
+# An unhealthy or interrupted scan returns it to the smallest size.
+scan_sizes = [6, 12, 24, 48, 96, 179]
+healthy_runs_to_expand = 2
+# Avoid searches beyond typical advance booking windows during recovery.
+recovery_horizon_days = 330
+
 [dashboard]
 top_n = 3              # fares shown per destination (and trip type)
 lookback_days = 7      # only show fares seen in the last N days
@@ -29,9 +36,9 @@ days_ahead_max = 365
 # Searches per airport per run, for each trip type a destination uses. When
 # this is 2 or more, one search re-checks the cheapest dates found recently and
 # the rest explore new dates. Groups and destinations can override it (Europe
-# uses 2, because it has many airports). With the settings below a run does
+# uses 2, because it has many airports). At full volume the plan has
 # 25 Asia-Pacific airports x 3 returns + 26 European airports x (2 one-way +
-# 2 return) = 179 searches, about 15 minutes.
+# 2 return) = 179 searches. Smaller scans rotate across these airports.
 one_way_samples = 3
 round_trip_samples = 3
 recheck_best = true
@@ -44,8 +51,8 @@ recheck_best = true
 hide_self_transfer = true
 
 # Never show itineraries that include any of these airlines (budget carriers).
-# A flight is skipped if any leg is on one of them. Remove a name to allow it,
-# or add one using the airline's name as Google Flights shows it.
+# Return searches expose the outbound itinerary only. Verify the return before
+# booking. Remove a name to allow it, or add a name as Google Flights shows it.
 exclude_airlines = [
   # Southeast Asia
   "Scoot", "AirAsia", "Jetstar", "VietJet", "Vietjet Air", "Cebu Pacific", "Lion Air",
@@ -62,6 +69,9 @@ exclude_airlines = [
 
 # Random pause between searches (seconds). Keeps the traffic polite.
 delay_seconds = [2.0, 5.0]
+# Retry only transient network/server failures. Never retry verification pages.
+max_retries = 1
+backoff_seconds = 5
 
 [alerts]
 # Alert when a fare is this % below the typical (median) price seen for that

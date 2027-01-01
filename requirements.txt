@@ -1,5 +1,7 @@
-fast-flights>=3.1.0,<4
-# fast-flights 3.1.0 imports this but doesn't declare it, so install it explicitly
-typing-extensions>=4.0
-# up-to-date HTTPS certificates for the Telegram connection
+# Includes upstream fixes #114 and #115 (absent from the PyPI 3.1.0 wheel).
+fast-flights @ https://github.com/AWeirdDev/flights/archive/7c105db4ed5f73fbadbf6b0e9f6bdfd71f352d97.zip
+primp==2.1.0
+selectolax==1.0.2
+protobuf==7.37.1
+typing-extensions==4.16.0
 certifi
