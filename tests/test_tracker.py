@@ -33,6 +33,11 @@ class TrackingTests(unittest.TestCase):
         log = patch.object(t, "log")
         self.log = log.start()
         self.addCleanup(log.stop)
+        # Unit tests must never touch live archives, encrypted trips or real settings.
+        for target in (patch.object(t, "open_watches", return_value=None),
+                       patch.object(t.research, "archive")):
+            target.start()
+            self.addCleanup(target.stop)
 
     def collect(self, items, results):
         self.fn = Mock(side_effect=results)

@@ -50,6 +50,10 @@ from fast_flights import FlightQuery, Passengers, create_query
 from checks import (ANSWERED, Check, adjust_volume, current_quotes, read_checks,
                     save_checks, scan_cap, scan_summary, summarize)
 from fare_source import SearchError, airline_excluded, fetch_results
+import private_trips
+import research
+import site_data
+import watch_key
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "config.toml"
@@ -88,6 +92,9 @@ AIRPORT_NAMES = {
     "DBV": "Dubrovnik", "LJU": "Ljubljana", "VIE": "Vienna", "PRG": "Prague", "BUD": "Budapest",
     "CPH": "Copenhagen", "ARN": "Stockholm", "HEL": "Helsinki", "KEF": "Reykjavik", "OSL": "Oslo",
     "LHR": "London", "IST": "Istanbul",
+    "DUS": "Düsseldorf", "CGN": "Cologne / Bonn", "STR": "Stuttgart", "BER": "Berlin",
+    "HAM": "Hamburg", "SXB": "Strasbourg", "ZRH": "Zurich", "BSL": "Basel",
+    "WAW": "Warsaw", "WRO": "Wrocław", "KRK": "Kraków", "SZG": "Salzburg",
     "LAX": "Los Angeles", "SFO": "San Francisco", "JFK": "New York", "SEA": "Seattle",
 }
 
@@ -224,8 +231,8 @@ def load_history(path: Path = PRICES_PATH) -> list[Obs]:
         return [Obs.from_row(r) for r in csv.DictReader(f)]
 
 
-def save_history(history: list[Obs], now: datetime, keep_days: int, path: Path = PRICES_PATH) -> None:
-    cutoff = now - timedelta(days=keep_days)
+def save_history(history: list[Obs], now: datetime, keep_days: int | None = None, path: Path = PRICES_PATH) -> None:
+    cutoff = research.cutoff(now) if keep_days is None else now - timedelta(days=keep_days)
     rows = sorted((o for o in history if o.checked_at >= cutoff), key=lambda o: o.checked_at)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
@@ -283,17 +290,19 @@ def get_secret(name: str) -> str:
 
 def build_query(cfg: dict, dest: str, depart: date, ret: date | None):
     s = cfg["search"]
+    dest, _, back = dest.partition("-")
     legs = [FlightQuery(date=depart.isoformat(), from_airport=s["origin"], to_airport=dest)]
     if ret:
-        legs.append(FlightQuery(date=ret.isoformat(), from_airport=dest, to_airport=s["origin"]))
+        legs.append(FlightQuery(date=ret.isoformat(), from_airport=back or dest, to_airport=s["origin"]))
     return create_query(
         flights=legs,
-        trip="round-trip" if ret else "one-way",
+        trip=("multi-city" if back and back != dest else "round-trip") if ret else "one-way",
         seat=s.get("cabin", "economy"),
         passengers=Passengers(adults=int(s.get("adults", 1))),
         currency=s.get("currency", "SGD"),
         language="en",
         max_stops=s.get("max_stops"),
+        checked_bags=int(s.get("checked_bags", 0)),
         hide_separate_and_self_transfer=bool(s.get("hide_self_transfer", True)),
     )
 
@@ -308,7 +317,13 @@ FILTERED = object()
 def search_cheapest(cfg: dict, dest: str, depart: date, ret: date | None):
     """A return quote includes the price for both directions but only outbound details."""
     results = fetch_results(build_query(cfg, dest, depart, ret))
+    def record(eligible=(), best=None):
+        if "_research" in cfg:
+            arrival, _, back = dest.partition("-")
+            cfg["_research"].append(research.capture(cfg, arrival, depart, ret, results,
+                                                      eligible, best, cfg["_when"], back or None))
     if not results:
+        record()
         return None
     priced = [f for f in results if type(f.price) is int and f.price > 0]
     if not priced:
@@ -316,11 +331,17 @@ def search_cheapest(cfg: dict, dest: str, depart: date, ret: date | None):
     metadata = getattr(results, "metadata", None)
     eligible = [f for f in priced if f.airlines and f.flights and
                 not airline_excluded(cfg, ", ".join(f.airlines), metadata=metadata)]
+    carrier = cfg["search"].get("airline", "").strip().casefold()
+    stops = cfg["search"].get("max_stops")
+    eligible = [f for f in eligible if carrier in ", ".join(f.airlines).casefold()
+                and (stops is None or len(f.flights) - 1 <= stops)]
     if not eligible:
         if any(not f.airlines or not f.flights for f in priced):
             raise SearchError("incomplete")
+        record()
         return FILTERED
     best = min(eligible, key=lambda f: f.price)
+    record(eligible, best)
     return best.price, ", ".join(best.airlines), max(len(best.flights) - 1, 0)
 
 
@@ -454,10 +475,16 @@ def run_searches(cfg: dict, plan: list[tuple], now: datetime, search_fn=None,
             continue
         if i > 1:
             sleep(random.uniform(lo, hi))
-        label = f"[{i}/{len(plan)}] {dest} {trip.upper()} {dep}{' to ' + str(ret) if ret else ''}"
+        private = region == "_private"
+        label = f"[{i}/{len(plan)}] " + ("watch" if private else
+                f"{dest} {trip.upper()} {dep}{' to ' + str(ret) if ret else ''}")
+        query_cfg = cfg
+        if private:
+            options = private_trips.settings(cfg["_watches"], (region, dest, trip, dep, ret))
+            query_cfg = {**cfg, "search": {**settings, **options}, "_research": cfg["_watch_records"]}
         for attempt in range(1, retries + 2):
             try:
-                result = search_fn(cfg, dest, dep, ret)
+                result = search_fn(query_cfg, dest, dep, ret)
             except SearchError as exc:
                 if exc.retryable and attempt <= retries and clock() < deadline:
                     log(f"{label}: retry {attempt} ({exc.kind})")
@@ -479,11 +506,11 @@ def run_searches(cfg: dict, plan: list[tuple], now: datetime, search_fn=None,
                     found.append(Obs(now, region, dest, trip, dep, ret, int(price), airlines, int(stops)))
                     status = "priced"
                 checks.append(Check(*key, status, attempts=attempt))
-                log(f"{label}: {status}" + (f" {price} | {airlines} | {stops} stop(s)" if status == "priced" else ""))
+                log(f"{label}: {status}" + (f" {price} | {airlines} | {stops} stop(s)" if status == "priced" and not private else ""))
                 break
             consecutive += 1
             checks.append(Check(*key, "error", issue, attempt))
-            log(f"{label}: ERROR {issue} ({detail})")
+            log(f"{label}: ERROR {issue}" + ("" if private else f" ({detail})"))
             if issue in {"verification", "rate_limit", "blocked"}:
                 stop_reason = issue
             elif consecutive >= MAX_CONSECUTIVE_ERRORS:
@@ -1150,7 +1177,9 @@ def write_dashboards(cfg: dict, history: list[Obs], now: datetime, today: date, 
     data = dashboard_data(cfg, history, now, today)
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
     (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")  # serve the page as-is on GitHub Pages
-    DASHBOARD_HTML.write_text(render_html(cfg, data, now, today, base), encoding="utf-8")
+    (DOCS_DIR / "classic.html").write_text(render_html(cfg, data, now, today, base), encoding="utf-8")
+    DASHBOARD_HTML.write_text(site_data.build(ROOT, cfg, cfg.get("_archive", history),
+                                             history, now, today, AIRPORT_NAMES), encoding="utf-8")
     DASHBOARD_MD.write_text(render_md(cfg, data, now, today, base), encoding="utf-8")
 
 
@@ -1321,6 +1350,26 @@ def health_notice(health):
     ]))
 
 
+def follow_up(plan, candidates, today, now, horizon):
+    """Rotate exact-date rechecks at different lags independently of price."""
+    if len(plan) < 6:
+        return plan
+    lag = (7, 14, 30)[now.hour // 8]
+    pool = [o for o in candidates if (now - o.checked_at).days == lag
+            and (o.ret or o.depart) <= today + timedelta(days=horizon)]
+    if pool:
+        o = random.choice(pool)
+        item = (o.region, o.dest, o.trip, o.depart, o.ret)
+        if item not in plan:
+            plan = [plan[0], item, *plan[1:-1]]
+    return plan
+
+
+def open_watches():
+    watch_key.configure(ROOT)
+    return private_trips.load(ROOT)
+
+
 def _run(args, now: datetime | None) -> int:
     cfg = load_config()
     a, schedule = cfg["alerts"], cfg.get("schedule", {})
@@ -1342,7 +1391,7 @@ def _run(args, now: datetime | None) -> int:
         print(f"Nothing due yet (last search {hours_since(state.get('last_run'), now):.1f}h ago).")
         return 0
 
-    raw = load_history()
+    raw = [o for o in load_history() if o.checked_at >= research.cutoff(now)]
     history, dropped = prepare_history(cfg, raw, state)
     checks = read_checks(CHECKS_PATH)
     visible = visible_history(cfg, raw, checks, now, today)
@@ -1361,7 +1410,7 @@ def _run(args, now: datetime | None) -> int:
             log(f"Could not send Telegram message ({type(e).__name__}).")
             return False
 
-    failed = False
+    failed = watch_error = False
     if search_due:
         if not args.dry_run:
             trim_log()
@@ -1376,10 +1425,31 @@ def _run(args, now: datetime | None) -> int:
                 cfg["search"]["days_ahead_max"], schedule.get("recovery_horizon_days", 330))
         plan = plan_searches(planner, candidates, state["checked"], now, today, random.Random())
         plan = choose_batch(plan, candidates, checks, limit)
+        plan = follow_up(plan, candidates, today, now, planner["search"]["days_ahead_max"])
+        watches, priority = None, []
+        if not args.dry_run:
+            try:
+                watches = open_watches()
+                # Keep every search inside the same rate, retry, and stop limits.
+                priority = private_trips.plan(watches, today, min(12, len(plan) // 3),
+                                              schedule.get("watch_horizon_days", 355))
+            except Exception:
+                watches = None
+                watch_error = True
+                log("Private schedule unavailable. Check the watch configuration.")
+        if priority:
+            plan = priority + plan[:-len(priority)]
+        cfg.update(_when=now, _research=[], _watches=watches, _watch_records=[])
         log(f"\n=== {local:%Y-%m-%d %H:%M} SGT · {len(plan)} searches planned · {len(raw)} fares in history ===")
         sleep = (lambda _s: None) if args.no_delay else time.sleep
         found, batch, stopped = run_searches(cfg, plan, now, sleep=sleep)
         health = state["health"] = cfg["_health"] = summarize(batch, stopped, now, health)
+        # Only aggregate health counts include private searches. Keep route keys,
+        # research, watch prices and alerts out of all other public channels.
+        watch_batch, batch = batch[:len(priority)], batch[len(priority):]
+        health["failed_dates"] = [c.key for c in batch if c.status == "error"][:6]
+        watch_found = [o for o in found if o.region == "_private"]
+        found = [o for o in found if o.region != "_private"]
         state["last_run"] = now.isoformat()
         state["last_run_summary"] = f"{local:%a %d %b %H:%M} SGT · {scan_summary(health)}"
         if not args.limit:
@@ -1392,14 +1462,25 @@ def _run(args, now: datetime | None) -> int:
                 state["checked"][week_key(c.dest, c.trip, date.fromisoformat(c.depart))] = c.checked_at
         checks.extend(batch)
         raw.extend(found)
+        history.extend(found)
         visible = visible_history(cfg, raw, checks, now, today)
         failed = bool(stopped) or health["status"] == "Unhealthy"
         if not args.dry_run:
             keep = max(14, int(cfg.get("dashboard", {}).get("lookback_days", 7)),
                        1 + int(a.get("digest_lookback_hours", 72)) // 24)
             save_checks(CHECKS_PATH, checks, now, keep)
-            save_history(raw, now, int(a.get("history_days", 60)))
+            save_history(raw, now)
             save_state(state)
+            if watches:
+                try:
+                    enabled = get_secret("TELEGRAM_BOT_TOKEN") and get_secret("TELEGRAM_CHAT_ID")
+                    private_trips.finish(watches, ROOT, watch_found, watch_batch, now,
+                                         notify if enabled else None, cfg["_watch_records"])
+                except Exception:
+                    watch_error = True
+                    log("Encrypted watch update failed. Previous snapshot preserved.")
+            research.archive(ROOT, cfg["_research"], now)
+            cfg["_archive"] = history
             write_dashboards(cfg, visible, now, today, base)
 
         if health["status"] != "Healthy" and state.get("last_warning") != today.isoformat():
@@ -1419,12 +1500,20 @@ def _run(args, now: datetime | None) -> int:
         run_info = f"Last search: {state.get('last_run_summary', 'none yet')}"
         if notify(format_digest(cfg, visible, now, today, base, run_info)):
             state["last_digest"] = today.isoformat()
+            if local.weekday() == 6 and a.get("weekly_top"):
+                picks = site_data.weekly(ROOT, cfg, history, visible, now, today)
+                if picks:
+                    lines = ["<b>Weekly picks · Singapore</b>", "Ranked by value and leave, assuming next-day arrival."]
+                    for o, score, percentile, leave in picks:
+                        lines.append(f"{link(cfg, o, o.dest)} · {fmt_dates(o, today)} · {money(cfg, o.price)}"
+                                     f" · {leave} leave days · {score}/100 · percentile {percentile}")
+                    notify("\n".join(lines))
 
     if args.dry_run:
         log("Dry run: no prices, state or dashboards saved.")
     else:
         save_state(state)
-    return 1 if (failed or not telegram_ok) else 0
+    return 1 if (failed or watch_error or not telegram_ok) else 0
 
 
 def main() -> int:
@@ -1438,10 +1527,25 @@ def main() -> int:
     p.add_argument("--no-delay", action="store_true", help="skip the pause between searches")
     p.add_argument("--force-digest", action="store_true", help="send the daily summary now")
     p.add_argument("--dashboard", action="store_true", help="rebuild the dashboard from saved data and exit")
+    p.add_argument("--initialize-watches", action="store_true", help="validate and publish the encrypted schedule only")
     args = p.parse_args()
     if args.limit < 0:
         p.error("--limit must be non-negative")
 
+    if args.initialize_watches:
+        try:
+            watches = open_watches()
+            if watches:
+                now = datetime.now(timezone.utc).replace(microsecond=0)
+                private_trips.plan(watches, now.astimezone(SGT).date(), 1, 355)
+                private_trips.finish(watches, ROOT, [], [], now, None, [])
+                print("Private watch settings validated and encrypted.")
+            else:
+                print("Public watch key ready for enrolment.")
+            return 0
+        except Exception:
+            print("Watch setup failed. Check the main branch configuration.")
+            return 1
     if args.setup_telegram:
         return setup_telegram()
     if args.status:
@@ -1449,9 +1553,10 @@ def main() -> int:
     if args.dashboard:
         cfg = load_config()
         now = datetime.now(timezone.utc).replace(microsecond=0)
-        raw = load_history()
+        raw = [o for o in load_history() if o.checked_at >= research.cutoff(now)]
         state = load_state()
         history, _ = prepare_history(cfg, raw, state)
+        cfg["_archive"] = history
         cfg["_health"] = initial_health(state, history)
         today = now.astimezone(SGT).date()
         visible = visible_history(cfg, raw, read_checks(CHECKS_PATH), now, today)
