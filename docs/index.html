@@ -2,126 +2,2184 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cheap fares from SIN</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102f34">
+<meta name="referrer" content="no-referrer">
+<title>Flightbook · Departures from Singapore</title>
 <style>
-:root {
-  --paper: #f2f4f8; --surface: #ffffff; --ink: #17223b; --muted: #5b6477; --line: #d9dee8;
-  --accent: #5b2e91; --accent-soft: #efe8f8; --deal: #16704e; --deal-soft: #e2f2ea;
-  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
-  --text: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
-  color-scheme: light;
+* {
+  box-sizing: border-box;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0f1420; --surface: #161d2c; --ink: #e6e9f1; --muted: #98a1b4; --line: #273146;
-    --accent: #c4a7f2; --accent-soft: #2a2242; --deal: #74d3a8; --deal-soft: #15302a;
-    color-scheme: dark;
+:root {
+  --ink: #133539;
+  --muted: #566d6e;
+  --line: #d8e2df;
+  --sea: #056558;
+  --lime: #def69e;
+  --bg: #f5f6f1;
+  --white: #fff;
+  --warn: #8f4718;
+  --paper: #edf2eb;
+  --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  font: 16px/1.48 var(--font);
+  background: var(--bg);
+  text-size-adjust: 100%;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+a {
+  color: var(--sea);
+  text-underline-offset: 3px;
+}
+button,
+input,
+select,
+textarea,
+.btn {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+}
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 11px;
+  padding: 11px 17px;
+  background: var(--ink);
+  color: white;
+  font-size: 0.89rem;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background 0.15s;
+  line-height: 1.35;
+  min-height: 43px;
+}
+button:hover,
+.btn:hover {
+  background: var(--sea);
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+.ghost,
+.alt {
+  background: transparent;
+  color: var(--ink);
+}
+.alt {
+  border-color: var(--line);
+  background: white;
+}
+.ghost:hover,
+.alt:hover {
+  background: #e6efea;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid #469c93;
+  outline-offset: 3px;
+}
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.bar,
+main {
+  width: min(1130px, 92%);
+  margin: auto;
+}
+.bar,
+nav,
+.row,
+.section,
+footer,
+.actions,
+.facts,
+.subline,
+.brand,
+.pill,
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bar,
+.row,
+.section,
+footer,
+.price-row {
+  justify-content: space-between;
+}
+.bar {
+  height: 78px;
+}
+.brand {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 760;
+  font-size: 1.42rem;
+  letter-spacing: -0.9px;
+  gap: 9px;
+}
+.brand svg {
+  width: 37px;
+  height: 37px;
+}
+nav a {
+  font-size: 0.93rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 10px 17px;
+  border-radius: 12px;
+  font-weight: 550;
+}
+nav a[aria-current="page"] {
+  background: #e2f0e9;
+  color: #07594e;
+  font-weight: 700;
+}
+nav a:hover {
+  color: var(--sea);
+}
+#settings svg {
+  width: 20px;
+  fill: white;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+main {
+  padding: 30px 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2rem, 4.1vw, 3.35rem);
+  font-weight: 620;
+}
+h2 {
+  font-size: 1.56rem;
+  font-weight: 650;
+}
+h3 {
+  font-size: 1.25rem;
+}
+p {
+  color: var(--muted);
+  max-width: 78ch;
+}
+small,
+.small,
+footer,
+.caption {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.eyebrow,
+.code {
+  font-size: 0.71rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--sea);
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  color: white;
+  background: #103c40;
+  padding: 38px 40px;
+  min-height: 231px;
+}
+.hero .eyebrow {
+  color: var(--lime);
+  margin-bottom: 16px;
+}
+.hero p {
+  margin-top: 12px;
+  color: #d1e4df;
+  max-width: 60%;
+}
+.hero h1 {
+  max-width: 75%;
+}
+.hero .art {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: -1;
+  width: 46%;
+  height: 100%;
+}
+.hero button {
+  background: var(--lime);
+  color: var(--ink);
+  margin-top: 22px;
+}
+.hero button:hover {
+  background: white;
+}
+.section {
+  margin: 30px 0 16px;
+  align-items: end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.section p,
+.panel p,
+.heading p {
+  margin-top: 7px;
+}
+.heading {
+  margin: 10px 0 25px;
+}
+.heading h1 {
+  margin: 6px 0 10px;
+}
+.health {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 4px;
+  margin-top: 14px;
+  padding: 13px 18px;
+  font-size: 0.86rem;
+  background: #e4efea;
+  border-radius: 13px;
+}
+.warn {
+  background: #fbebd5;
+  color: #784015;
+}
+.health a {
+  margin-left: auto;
+  color: inherit;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(318px, 100%), 1fr));
+  gap: 16px;
+}
+.card,
+.panel,
+.filters,
+.empty {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 18px;
+  padding: 22px;
+  min-width: 0;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+.card h3 {
+  font-size: 1.45rem;
+  overflow-wrap: anywhere;
+}
+.card .title {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.card .row {
+  align-items: flex-start;
+}
+.card .actions {
+  margin-top: auto;
+}
+.pill {
+  font-size: 0.77rem;
+  letter-spacing: 0.005em;
+  background: #e8f3ef;
+  color: #056052;
+  padding: 6px 10px;
+  border-radius: 50px;
+  font-weight: 650;
+  gap: 5px;
+  white-space: nowrap;
+}
+.pill.neutral {
+  background: #edf0ed;
+  color: var(--muted);
+}
+.pill.orange {
+  background: #fcecd5;
+  color: var(--warn);
+}
+.price {
+  font-size: 1.9rem;
+  font-weight: 670;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.price-row {
+  border-top: 1px dashed #cbdad5;
+  align-items: end;
+  padding-top: 14px;
+}
+.facts,
+.actions,
+.subline {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.facts span {
+  background: #f1f5f2;
+  padding: 5px 8px;
+  font-size: 0.8rem;
+  border-radius: 7px;
+}
+.accent {
+  color: var(--sea);
+  font-weight: 650;
+}
+.actions .ghost {
+  padding-inline: 8px;
+}
+.empty {
+  padding: 34px 24px;
+  text-align: center;
+  background: transparent;
+  border-style: dashed;
+}
+.empty p {
+  margin: 9px auto 16px;
+}
+.panel + .panel,
+.panel + .cards,
+.cards + .panel,
+.panel + .empty {
+  margin-top: 14px;
+}
+.panel .row {
+  flex-wrap: wrap;
+}
+.panel .row > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.routes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 28px;
+  margin-top: 12px;
+}
+.route {
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 17px 0;
+  font-size: 0.94rem;
+}
+.route p {
+  font-size: 0.83rem;
+  margin-top: 3px;
+}
+.route .btn {
+  flex-shrink: 0;
+}
+.filters,
+.edit {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 18px;
+  align-items: end;
+}
+.edit {
+  grid-template-columns: 1fr 1fr;
+  margin: 20px 0;
+  align-items: start;
+}
+label {
+  font-weight: 600;
+  font-size: 0.82rem;
+  display: flex;
+  gap: 6px;
+  flex-direction: column;
+}
+input,
+select,
+textarea {
+  display: block;
+  font-size: 16px;
+  max-width: 100%;
+  font-weight: 400;
+  width: 100%;
+  padding: 10px 11px;
+  min-height: 44px;
+  line-height: 1.3;
+  background: #f9faf7;
+  border: 1px solid #cddbd7;
+  border-radius: 9px;
+  box-sizing: border-box;
+}
+textarea {
+  resize: vertical;
+}
+.wide {
+  grid-column: 1/-1;
+}
+.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+.check input {
+  width: 18px;
+  min-height: 20px;
+  accent-color: var(--sea);
+}
+dialog {
+  border: 0;
+  padding: 26px;
+  border-radius: 20px;
+  color: var(--ink);
+  max-height: 90dvh;
+  width: min(610px, 95%);
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #071f24a6;
+}
+dialog .row {
+  margin-bottom: 12px;
+}
+dialog .actions {
+  margin-top: 18px;
+}
+dialog p {
+  font-size: 0.9rem;
+  margin: 10px 0;
+}
+dialog .close {
+  font-size: 1.5rem;
+  min-width: 43px;
+  padding: 2px;
+}
+details {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--ink);
+}
+#notice:not(:empty),
+.note {
+  background: #faf0db;
+  padding: 14px 17px;
+  border-radius: 13px;
+  margin-bottom: 16px;
+  color: #733e19;
+  font-size: 0.9rem;
+}
+.chart {
+  margin: 18px 0;
+}
+.chart svg {
+  width: 100%;
+  display: block;
+  max-height: 245px;
+}
+.chart text {
+  fill: var(--muted);
+  font: 14px var(--font);
+}
+.metrics {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin: 17px 0;
+}
+.metrics b {
+  display: block;
+  font-size: 1.34rem;
+}
+.scroll {
+  overflow: auto;
+  width: 100%;
+  margin-top: 16px;
+}
+table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+td,
+th {
+  padding: 11px 12px 11px 0;
+  border-top: 1px solid var(--line);
+  white-space: nowrap;
+}
+th {
+  color: var(--muted);
+  font-size: 0.77rem;
+}
+td:first-child {
+  font-variant-numeric: tabular-nums;
+}
+footer {
+  margin-top: 36px;
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
+}
+footer span {
+  text-align: right;
+}
+@media (max-width: 840px) {
+  .bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 12px 0;
+    gap: 6px;
+  }
+  nav {
+    width: 100%;
+    order: 3;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  nav a {
+    padding: 10px;
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .routes {
+    grid-template-columns: 1fr;
+  }
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero .art {
+    right: -8%;
+    width: 58%;
+  }
+  .hero {
+    padding: 27px;
+    min-height: 215px;
   }
 }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.5 var(--text);
-  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
-           env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+@media (max-width: 570px) {
+  .bar,
+  main {
+    width: 92%;
+  }
+  main {
+    padding: 18px 0;
+  }
+  .hero {
+    border-radius: 18px;
+    padding: 24px 21px 82px;
+  }
+  .hero .art {
+    height: 135px;
+    width: 235px;
+    right: -14px;
+  }
+  .hero p,
+  .hero h1 {
+    max-width: 100%;
+  }
+  .hero .eyebrow {
+    margin-bottom: 10px;
+  }
+  .hero p {
+    font-size: 0.9rem;
+  }
+  .hero button {
+    margin: 15px 0 -50px;
+  }
+  .brand {
+    font-size: 1.3rem;
+  }
+  #settings {
+    padding: 7px 2px;
+    font-size: 0.82rem;
+  }
+  nav a {
+    padding: 10px 2px;
+    font-size: 0.86rem;
+  }
+  .panel,
+  .card,
+  .filters,
+  dialog {
+    padding: 17px;
+  }
+  .card,
+  .panel,
+  .filters {
+    border-radius: 15px;
+  }
+  .section {
+    align-items: center;
+    margin-top: 24px;
+  }
+  h2 {
+    font-size: 1.32rem;
+  }
+  .section p {
+    font-size: 0.87rem;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .actions button,
+  .btn {
+    padding: 10px 13px;
+  }
+  .pill {
+    font-size: 0.72rem;
+  }
+  .filters,
+  .edit {
+    gap: 12px 9px;
+  }
+  .edit input,
+  .edit select,
+  .filters input,
+  .filters select {
+    padding: 9px 5px;
+  }
+  .price {
+    font-size: 1.7rem;
+  }
+  .health a {
+    margin-left: 0;
+  }
+  .route {
+    font-size: 0.87rem;
+  }
+  .route .btn {
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+  .metrics {
+    gap: 11px;
+  }
+  .metrics b {
+    font-size: 1.12rem;
+  }
+  .chart svg {
+    min-width: 420px;
+  }
+  .chart {
+    overflow: auto;
+  }
+  footer {
+    font-size: 0.76rem;
+  }
 }
-.top, nav, main, footer { max-width: 56rem; margin: 0 auto; padding: 0 1.25rem; }
-.top { padding-top: 2.5rem; }
-h1 { font: 700 clamp(2.75rem, 9vw, 4.5rem)/0.95 var(--display); letter-spacing: -0.01em; margin: 0; }
-.updated { color: var(--muted); margin: .6rem 0 0; max-width: 40rem; }
-.scan { margin-top: 1rem; background: var(--surface); border-left: .3rem solid var(--muted);
-        border-radius: .35rem; padding: .8rem 1rem; overflow-wrap: anywhere; }
-.scan[data-status="Healthy"] { border-color: var(--deal); }
-.scan[data-status="Degraded"] { border-color: #d69126; }
-.scan[data-status="Unhealthy"] { border-color: #d2534e; }
-.scan p { margin: .2rem 0 0; }
-.scan .muted, .note { font-size: .9rem; }
-.note { color: var(--muted); margin: .5rem 0; }
-.pending { margin: 1rem 0; padding: .3rem .8rem; background: var(--surface); border-radius: .5rem; }
-.pending ul { padding-left: 1.25rem; font-size: .92rem; }
-.pending li + li { margin-top: .6rem; }
-nav { margin-top: 2rem; }
-.nav-title { font-weight: 600; margin: 0 0 .75rem; }
-.index { list-style: none; margin: 0; padding: 0; display: grid;
-         grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem; }
-.index a { display: flex; flex-direction: column; height: 100%; padding: .6rem .75rem;
-           border: 1px solid var(--line); border-radius: .5rem; background: var(--surface);
-           color: inherit; text-decoration: none; }
-.index a:hover { border-color: var(--accent); }
-.chip-name { font-weight: 500; }
-.chip-price { font: 700 1.4rem/1.1 var(--display); color: var(--accent); margin-top: .1rem; }
-.chip-kind { font-size: .8rem; color: var(--muted); }
-.group-title { font-size: .9rem; color: var(--muted); margin: 1.1rem 0 .45rem; }
-.nav-title + .group-title { margin-top: 0; }
-section { margin-top: 3rem; scroll-margin-top: 1rem; }
-h2 { font: 700 2rem/1.1 var(--display); margin: 0; padding-bottom: .35rem; border-bottom: 3px solid var(--ink); }
-h3 { font-weight: 600; font-size: 1rem; color: var(--muted); margin: 1.25rem 0 0; }
-.fares { list-style: none; margin: 0; padding: 0; }
-.fares li + li { border-top: 1px solid var(--line); }
-.fare { display: grid; grid-template-columns: 6.25rem 1fr auto; gap: 1rem; align-items: center;
-        padding: .9rem .25rem; color: inherit; text-decoration: none; }
-.fare:hover .price { text-decoration: underline; text-underline-offset: .15em; }
-.code { font: 700 2.4rem/1 var(--display); }
-.info { display: flex; flex-direction: column; min-width: 0; }
-.city { font-weight: 600; }
-.when, .how { color: var(--muted); font-size: .92rem; }
-.nights { white-space: nowrap; margin-left: .35rem; padding: 0 .4rem; border-radius: .25rem;
-          background: var(--accent-soft); color: var(--ink); font-size: .8rem; }
-.cost { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
-.price { font: 700 1.9rem/1 var(--display); color: var(--accent); }
-.deal { margin-top: .3rem; padding: .05rem .45rem; border-radius: .25rem; background: var(--deal-soft);
-        color: var(--deal); font-size: .8rem; font-weight: 600; white-space: nowrap; }
-.age { margin-top: .25rem; color: var(--muted); font-size: .83rem; }
-.empty { color: var(--muted); margin: .75rem 0; }
-details { margin-top: .5rem; }
-summary { cursor: pointer; color: var(--accent); font-weight: 500; padding: .35rem 0; }
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-th { text-align: left; font-weight: 600; color: var(--muted); }
-th, td { padding: .45rem .75rem .45rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
-.num { text-align: right; padding-right: 0; }
-td a { color: var(--accent); font-weight: 600; }
-.muted { color: var(--muted); }
-footer { margin: 3.5rem auto 2.5rem; color: var(--muted); font-size: .88rem; }
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: .25rem; }
-@media (max-width: 34rem) {
-  .top, nav, main, footer { padding-inline: .9rem; }
-  .top { padding-top: 1.5rem; }
-  .index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .index, .info { overflow-wrap: anywhere; }
-  .fare { grid-template-columns: auto 1fr; gap: .5rem; }
-  .info { grid-row: 2; grid-column: 1 / -1; }
-  .cost { flex-flow: row wrap; justify-content: flex-end; gap: .2rem .4rem; }
-  .age { flex-basis: 100%; margin: 0; }
-  .code { font-size: 1.55rem; }
-  .price { font-size: 1.5rem; }
-}
+
 </style>
 </head>
 <body>
-<header class="top">
-<h1>Departing SIN</h1>
-<p class="updated">Dashboard built 01 Jan 2027 22:59 SGT</p>
-<div class="scan" data-status="Unhealthy" role="status">
-<strong>Scan health · Unhealthy</strong>
-<p>179 planned · 6 attempted · 0 answered · 0 fares · 6 errors · 173 skipped</p><p class="muted">Missing result fields (4) · Missing result scripts (2)</p><details class="pending"><summary>Check failed searches on Google Flights</summary><p class="note">Up to six searches from this scan. Prices are unconfirmed.</p><ul><li><a href="https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMTAtMTdqBRIDU0lOcgUSA0NIQxoaEgoyMDI3LTEwLTI3agUSA0NIQ3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&amp;hl=en&amp;tfu=EgQIABABIgA&amp;curr=SGD" target="_blank" rel="noopener">Christchurch (CHC) · Return · 17 Oct 2027 – 27 Oct 2027</a></li><li><a href="https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMDdqBRIDU0lOcgUSA0NER0IBAUgBiAEBmAEC&amp;hl=en&amp;tfu=EgQIABABIgA&amp;curr=SGD" target="_blank" rel="noopener">Paris (CDG) · One-way · 07 Sep 2027</a></li><li><a href="https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjgtMDEtMDFqBRIDU0lOcgUSA0RBRBoaEgoyMDI4LTAxLTA1agUSA0RBRHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&amp;hl=en&amp;tfu=EgQIABABIgA&amp;curr=SGD" target="_blank" rel="noopener">Da Nang (DAD) · Return · 01 Jan 2028 – 05 Jan 2028</a></li><li><a href="https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMTItMjJqBRIDU0lOcgUSA0NBThoaEgoyMDI3LTEyLTI3agUSA0NBTnIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&amp;hl=en&amp;tfu=EgQIABABIgA&amp;curr=SGD" target="_blank" rel="noopener">Guangzhou (CAN) · Return · 22 Dec 2027 – 27 Dec 2027</a></li><li><a href="https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDctMTZqBRIDU0lOcgUSA0xJUxoaEgoyMDI3LTA3LTI2agUSA0xJU3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&amp;hl=en&amp;tfu=EgQIABABIgA&amp;curr=SGD" target="_blank" rel="noopener">Lisbon (LIS) · Return · 16 Jul 2027 – 26 Jul 2027</a></li><li><a href="https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMjFqBRIDU0lOcgUSA01YUEIBAUgBiAEBmAEC&amp;hl=en&amp;tfu=EgQIABABIgA&amp;curr=SGD" target="_blank" rel="noopener">Milan (MXP) · One-way · 21 Sep 2027</a></li></ul></details>
-<p class="muted">Last attempt 01 Jan 2027 15:05 SGT · Last healthy scan unknown · Latest fare 31 Dec 2026 14:38 SGT</p>
-</div>
+<header><div class="bar">
+<a class="brand" href="#discover" aria-label="Flightbook home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#113b40"/><path d="M7 24 33 9 23 32 19 23 28 14 16 22Z" fill="#e3ff9c"/></svg>Flightbook</a>
+<nav id="nav" aria-label="Sections"></nav>
+<button id="settings" class="ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 18h20M2 12h20"/><circle cx="7" cy="6" r="2.3"/><circle cx="16" cy="12" r="2.3"/><circle cx="10" cy="18" r="2.3"/></svg>Preferences</button>
+</div></header>
+<main>
+<noscript>Open the <a href="classic.html">static fare list</a> or enable JavaScript for trip planning.</noscript>
+<div id="notice" role="status"></div>
+<section id="view"><h1>Preparing your flights…</h1></section>
+<footer>Singapore Changi · Economy · SGD <span>Flightbook V3 · <a href="classic.html">Classic view</a></span></footer>
+</main>
+<dialog id="dialog" aria-labelledby="modalTitle"></dialog>
+<script>
+let DATA = {"days":7,"regions":{"BKK":"Thailand","HKT":"Thailand","CNX":"Thailand","SGN":"Vietnam","HAN":"Vietnam","DAD":"Vietnam","HKG":"Hong Kong","TPE":"Taiwan","PEK":"China","PVG":"China","CAN":"China","SZX":"China","HND":"Japan","NRT":"Japan","KIX":"Japan","FUK":"Japan","CTS":"Japan","ICN":"Korea","PUS":"Korea","SYD":"Australia","MEL":"Australia","BNE":"Australia","PER":"Australia","AKL":"New Zealand","CHC":"New Zealand","LIS":"Portugal","OPO":"Portugal","MAD":"Spain","BCN":"Spain","CDG":"France","NCE":"France","DUB":"Ireland","AMS":"Netherlands","BRU":"Belgium","FRA":"Germany","MUC":"Germany","LUX":"Luxembourg","FCO":"Italy","MXP":"Italy","ATH":"Greece","ZAG":"Croatia","DBV":"Croatia","LJU":"Slovenia","VIE":"Austria","PRG":"Czechia","BUD":"Hungary","CPH":"Denmark","ARN":"Sweden","HEL":"Finland","KEF":"Iceland","OSL":"Norway"},"groups":{"BKK":"asia","HKT":"asia","CNX":"asia","SGN":"asia","HAN":"asia","DAD":"asia","HKG":"asia","TPE":"asia","PEK":"asia","PVG":"asia","CAN":"asia","SZX":"asia","HND":"asia","NRT":"asia","KIX":"asia","FUK":"asia","CTS":"asia","ICN":"asia","PUS":"asia","SYD":"asia","MEL":"asia","BNE":"asia","PER":"asia","AKL":"asia","CHC":"asia","LIS":"europe","OPO":"europe","MAD":"europe","BCN":"europe","CDG":"europe","NCE":"europe","DUB":"europe","AMS":"europe","BRU":"europe","FRA":"europe","MUC":"europe","LUX":"europe","FCO":"europe","MXP":"europe","ATH":"europe","ZAG":"europe","DBV":"europe","LJU":"europe","VIE":"europe","PRG":"europe","BUD":"europe","CPH":"europe","ARN":"europe","HEL":"europe","KEF":"europe","OSL":"europe"},"targets":{"BKK":[0,250],"HKT":[0,250],"CNX":[0,250],"SGN":[0,280],"HAN":[0,280],"DAD":[0,280],"HKG":[0,380],"TPE":[0,420],"PEK":[0,420],"PVG":[0,420],"CAN":[0,420],"SZX":[0,420],"HND":[0,650],"NRT":[0,650],"KIX":[0,650],"FUK":[0,650],"CTS":[0,650],"ICN":[0,600],"PUS":[0,600],"SYD":[0,650],"MEL":[0,650],"BNE":[0,650],"PER":[0,650],"AKL":[0,1000],"CHC":[0,1000],"LIS":[650,1050],"OPO":[650,1050],"MAD":[650,1050],"BCN":[650,1050],"CDG":[650,1050],"NCE":[650,1050],"DUB":[650,1050],"AMS":[650,1050],"BRU":[650,1050],"FRA":[650,1050],"MUC":[650,1050],"LUX":[650,1050],"FCO":[650,1050],"MXP":[650,1050],"ATH":[650,1050],"ZAG":[650,1050],"DBV":[650,1050],"LJU":[650,1050],"VIE":[650,1050],"PRG":[650,1050],"BUD":[650,1050],"CPH":[650,1050],"ARN":[650,1050],"HEL":[650,1050],"KEF":[650,1050],"OSL":[650,1050]},"fares":[{"at":"2026-12-31T06:38:10+00:00","dest":"FCO","trip":"ow","back":"","depart":"2027-05-01","ret":"","price":503,"airlines":"Gulf Air","stops":1,"party":1,"target":650,"duration":null,"nonstop_min":null,"takeoff":null,"landing":null,"via":[]},{"at":"2026-12-31T06:38:10+00:00","dest":"HKG","trip":"rt","back":"HKG","depart":"2027-03-16","ret":"2027-03-23","price":501,"airlines":"Singapore Airlines","stops":0,"party":1,"target":380,"duration":null,"nonstop_min":null,"takeoff":null,"landing":null,"via":[]},{"at":"2026-12-31T06:38:10+00:00","dest":"MAD","trip":"ow","back":"","depart":"2027-10-14","ret":"","price":1915,"airlines":"Etihad, Condor, Air Europa","stops":2,"party":1,"target":650,"duration":null,"nonstop_min":null,"takeoff":null,"landing":null,"via":[]},{"at":"2026-12-31T06:38:10+00:00","dest":"BUD","trip":"rt","back":"BUD","depart":"2027-10-05","ret":"2027-10-19","price":2042,"airlines":"Etihad, Condor","stops":2,"party":1,"target":1050,"duration":null,"nonstop_min":null,"takeoff":null,"landing":null,"via":[]}],"pending":[],"today":"2027-01-01","built":"2027-01-01T15:42:05+00:00","health":{"status":"Unhealthy","planned":179,"attempted":6,"completed":0,"found":0,"errors":6,"filtered":0,"no_match":0,"skipped":173,"stopped":"consecutive_errors","retries":0,"issues":{"legacy_index_error":4,"legacy_missing_script":2},"last_attempt":"2027-01-01T07:05:56+00:00","last_success":null,"last_fare":"2026-12-31T06:38:10+00:00"},"names":{"SIN":"Singapore","BKK":"Bangkok","DMK":"Bangkok Don Mueang","HKT":"Phuket","CNX":"Chiang Mai","SGN":"Ho Chi Minh City","HAN":"Hanoi","DAD":"Da Nang","HKG":"Hong Kong","TPE":"Taipei","PEK":"Beijing","PVG":"Shanghai","CAN":"Guangzhou","SZX":"Shenzhen","HND":"Tokyo Haneda","NRT":"Tokyo Narita","KIX":"Osaka","FUK":"Fukuoka","CTS":"Sapporo","ICN":"Seoul","PUS":"Busan","SYD":"Sydney","MEL":"Melbourne","BNE":"Brisbane","PER":"Perth","AKL":"Auckland","CHC":"Christchurch","LIS":"Lisbon","OPO":"Porto","MAD":"Madrid","BCN":"Barcelona","CDG":"Paris","NCE":"Nice","DUB":"Dublin","AMS":"Amsterdam","BRU":"Brussels","FRA":"Frankfurt","MUC":"Munich","LUX":"Luxembourg","FCO":"Rome","MXP":"Milan","ATH":"Athens","ZAG":"Zagreb","DBV":"Dubrovnik","LJU":"Ljubljana","VIE":"Vienna","PRG":"Prague","BUD":"Budapest","CPH":"Copenhagen","ARN":"Stockholm","HEL":"Helsinki","KEF":"Reykjavik","OSL":"Oslo","LHR":"London","IST":"Istanbul","DUS":"D\u00fcsseldorf","CGN":"Cologne / Bonn","STR":"Stuttgart","BER":"Berlin","HAM":"Hamburg","SXB":"Strasbourg","ZRH":"Zurich","BSL":"Basel","WAW":"Warsaw","WRO":"Wroc\u0142aw","KRK":"Krak\u00f3w","SZG":"Salzburg","LAX":"Los Angeles","SFO":"San Francisco","JFK":"New York","SEA":"Seattle"},"holidays":["2027-01-01","2027-02-06","2027-02-07","2027-02-08","2027-03-10","2027-03-26","2027-05-01","2027-05-17","2027-05-20","2027-08-09","2027-10-28","2027-12-25"],"archive":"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"};
+/* Flight tracker v3. All date-only arithmetic uses civil days, independent of
+   the phone's time zone. Only quote timestamps need converting to Singapore. */
+(() => {
+  'use strict';
+  const DAY = 86400000, SGT = 8 * 3600000, MIN_SAMPLE = 15;
+  const defaults = [30, 25, 20, 15, 10];
+  const bound = x => Math.max(0, Math.min(100, x));
+  const validNumber = x => x !== null && x !== '' && Number.isFinite(Number(x));
+  const round = x => Math.round(10 * x) / 10;
 
-</header>
-<nav aria-label="Regions, cheapest first">
-<p class="nav-title">Lowest fares observed in the last 7 days</p>
-<p class="note">Return prices cover both directions. Airlines and stops describe only the outbound flight.
-Check the return leg and current price on Google Flights.</p>
-<p class="group-title">Asia-Pacific</p><ul class="index"><li><a href="#hong_kong"><span class="chip-name">Hong Kong</span><span class="chip-price">S$501</span><span class="chip-kind">return, Hong Kong</span></a></li></ul><details><summary>Regions without an eligible quote (8)</summary><p class="note">Thailand, Vietnam, Taiwan, China, Japan, Korea, Australia, New Zealand</p></details><p class="group-title">Europe</p><ul class="index"><li><a href="#italy"><span class="chip-name">Italy</span><span class="chip-price">S$503</span><span class="chip-kind">one-way, Rome</span></a></li><li><a href="#spain"><span class="chip-name">Spain</span><span class="chip-price">S$1,915</span><span class="chip-kind">one-way, Madrid</span></a></li><li><a href="#hungary"><span class="chip-name">Hungary</span><span class="chip-price">S$2,042</span><span class="chip-kind">return, Budapest</span></a></li></ul><details><summary>Regions without an eligible quote (17)</summary><p class="note">Portugal, France, Ireland, Netherlands, Belgium, Germany, Luxembourg, Greece, Croatia, Slovenia, Austria, Czechia, Denmark, Sweden, Finland, Iceland, Norway</p></details>
-</nav>
-<main><section id="hong_kong"><h2>Hong Kong</h2><ol class="fares"><li><a class="fare" href="https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTZqBRIDU0lOcgUSA0hLRxoaEgoyMDI3LTAzLTIzagUSA0hLR3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&amp;hl=en&amp;tfu=EgQIABABIgA&amp;curr=SGD" target="_blank" rel="noopener"><span class="code">HKG</span><span class="info"><span class="city">Hong Kong</span><span class="when">Tue 16 Mar – Tue 23 Mar<span class="nights">7 nights</span></span><span class="how">Outbound Singapore Airlines, direct · return unverified</span></span><span class="cost"><span class="price">S$501</span><span class="age">Seen 31 Dec 2026 14:38 SGT</span></span></a></li></ol></section><section id="spain"><h2>Spain</h2><h3>One-way</h3><ol class="fares"><li><a class="fare" href="https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMTAtMTRqBRIDU0lOcgUSA01BREIBAUgBiAEBmAEC&amp;hl=en&amp;tfu=EgQIABABIgA&amp;curr=SGD" target="_blank" rel="noopener"><span class="code">MAD</span><span class="info"><span class="city">Madrid</span><span class="when">Thu 14 Oct</span><span class="how">Etihad, Condor, Air Europa, 2 stops</span></span><span class="cost"><span class="price">S$1,915</span><span class="age">Seen 31 Dec 2026 14:38 SGT</span></span></a></li></ol><h3>Return</h3><p class="empty">No eligible return quote in the last 7 days.</p></section><section id="italy"><h2>Italy</h2><h3>One-way</h3><ol class="fares"><li><a class="fare" href="https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMDFqBRIDU0lOcgUSA0ZDT0IBAUgBiAEBmAEC&amp;hl=en&amp;tfu=EgQIABABIgA&amp;curr=SGD" target="_blank" rel="noopener"><span class="code">FCO</span><span class="info"><span class="city">Rome</span><span class="when">Sat 1 May</span><span class="how">Gulf Air, 1 stop</span></span><span class="cost"><span class="price">S$503</span><span class="age">Seen 31 Dec 2026 14:38 SGT</span></span></a></li></ol><h3>Return</h3><p class="empty">No eligible return quote in the last 7 days.</p></section><section id="hungary"><h2>Hungary</h2><h3>One-way</h3><p class="empty">No eligible one-way quote in the last 7 days.</p><h3>Return</h3><ol class="fares"><li><a class="fare" href="https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMTAtMDVqBRIDU0lOcgUSA0JVRBoaEgoyMDI3LTEwLTE5agUSA0JVRHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&amp;hl=en&amp;tfu=EgQIABABIgA&amp;curr=SGD" target="_blank" rel="noopener"><span class="code">BUD</span><span class="info"><span class="city">Budapest</span><span class="when">Tue 5 Oct – Tue 19 Oct<span class="nights">14 nights</span></span><span class="how">Outbound Etihad, Condor, 2 stops · return unverified</span></span><span class="cost"><span class="price">S$2,042</span><span class="age">Seen 31 Dec 2026 14:38 SGT</span></span></a></li></ol></section></main>
-<footer><p>Google Flights · 1 adult · economy.
-“Below typical” compares a fare with the median for that airport and trip type across different travel dates.</p></footer>
-</body>
-</html>
+  function day(iso) {
+    if (typeof iso !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+    const ms = Date.parse(iso + 'T00:00:00Z');
+    return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === iso ? ms / DAY : null;
+  }
+  const weekday = d => (d + 4) % 7; // 1970-01-01 was Thursday
+  const working = d => weekday(d) > 0 && weekday(d) < 6;
+  const lag = prefs => Number(prefs.homeLag) === 1 ? 1 : 0;
+
+  // Singapore weekdays, minus supplied public and observed holidays. A return
+  // flight date refers to takeoff abroad, so an overnight flight may cost a day.
+  function leave(depart, ret, prefs = {}) {
+    const first = day(depart), last = day(ret);
+    if (first === null || last === null || last < first) return null;
+    const end = last + lag(prefs);
+    const weeks = Math.floor((end - first + 1) / 7);
+    let days = 5 * weeks;
+    for (let d = first + 7 * weeks; d <= end; d++) if (working(d)) days++;
+    for (const h of new Set(prefs.holidays || [])) {
+      if (typeof h !== 'string' || h < depart || (h > ret && !lag(prefs))) continue;
+      const d = day(h);
+      if (d !== null && d >= first && d <= end && working(d)) days--;
+    }
+    return days;
+  }
+
+  function conflict(depart, ret, prefs = {}) {
+    const first = day(depart), last = day(ret || depart);
+    if (first === null || last === null || last < first) return false;
+    const end = last + (ret ? lag(prefs) : 0);
+    const buffer = Math.max(0, Math.floor(Number(prefs.buffer) || 0));
+    return (prefs.blocked || []).some(range => {
+      const start = day(range.start), finish = day(range.end || range.start);
+      return start !== null && finish !== null && finish >= start &&
+        end >= start - buffer && first <= finish;
+    });
+  }
+
+  // Use a leap-year calendar to line up the same month and day across years.
+  function observation(f) {
+    const dep = day(f.depart), ret = day(f.ret), ow = f.trip === 'ow';
+    const at = Date.parse(f.at);
+    if (dep === null || !Number.isFinite(at) || !f.dest || !f.trip ||
+        !validNumber(f.price) || Number(f.price) <= 0 ||
+        !validNumber(f.stops) || !Number.isInteger(+f.stops) || +f.stops < 0 ||
+        (!ow && (ret === null || ret < dep)) || (ow && f.ret) ||
+        (f.trip === 'multi' && !f.back)) return null;
+    const lead = dep - Math.floor((at + SGT) / DAY);
+    if (lead < 0) return null;
+    const route = [f.origin || 'SIN', f.dest, f.trip, ow ? '' : f.back || f.dest,
+      +f.party || 1, f.cabin || 'economy', f.currency || 'SGD', +f.stops].join('|');
+    const season = day('2000-' + f.depart.slice(5));
+    return {route, at, lead, season, nights: ow ? 0 : ret - dep, dates: dep + '/' + ret,
+      price: +f.price, carrier: String(f.airlines || '').trim().toLowerCase()};
+  }
+
+  function prepare(history = []) {
+    if (history && history.groups instanceof Map) return history;
+    const groups = new Map();
+    for (const fare of history || []) {
+      const o = observation(fare);
+      if (!o) continue;
+      if (!groups.has(o.route)) groups.set(o.route, []);
+      groups.get(o.route).push(o);
+    }
+    return {groups};
+  }
+
+  function benchmark(fare, history) {
+    const insufficient = {median: null, percentile: null, n: 0, tier: 'Insufficient history',
+      basis: 'Need 15 other travel dates with comparable quotes'};
+    const current = observation(fare);
+    if (!current) return insufficient;
+    const pool = prepare(history).groups.get(current.route) || [];
+    const exact = new Map(), close = new Map(), nearby = new Map();
+    function include(group, o) {
+      const previous = group.get(o.dates);
+      if (!previous || o.at > previous.at) group.set(o.dates, o);
+    }
+    for (const other of pool) {
+      // No future observations, no copies of the same trip and no extra
+      // influence from dates rechecked more often by the discovery process.
+      if (other.at >= current.at || other.dates === current.dates) continue;
+      const diff = Math.abs(other.season - current.season);
+      const season = Math.min(diff, 366 - diff);
+      const lead = Math.abs(other.lead - current.lead);
+      const length = Math.abs(other.nights - current.nights);
+      if (season > 45 || lead > 60 || length > 2) continue;
+      include(nearby, other);
+      if (season > 30 || lead > 30 || length > 1) continue;
+      include(close, other);
+      if (current.carrier && current.carrier === other.carrier && length === 0) include(exact, other);
+    }
+    const sample = exact.size >= MIN_SAMPLE ? exact : close.size >= MIN_SAMPLE ? close : nearby;
+    const n = sample.size;
+    const basis = 'Same route and stops · ' + (sample === exact
+      ? 'same carrier and trip length · season and booking lead ±30 days'
+      : sample === close ? 'season and booking lead ±30 days · length ±1 night'
+        : 'season ±45 days · booking lead ±60 days · length ±2 nights');
+    if (n < MIN_SAMPLE) return {...insufficient, n, basis: basis + ' · minimum 15 other dates'};
+    const prices = Array.from(sample.values(), o => o.price).sort((a, b) => a - b);
+    const median = (prices[Math.floor((n - 1) / 2)] + prices[Math.floor(n / 2)]) / 2;
+    // Midrank avoids calling a fare exceptional when every quote is identical.
+    let below = 0, ties = 0;
+    for (const p of prices) {
+      if (p < current.price) below++;
+      else if (p === current.price) ties++;
+    }
+    const percentile = round(100 * (below + ties / 2) / n);
+    const tier = percentile <= 5 ? 'Exceptional' : percentile <= 15 ? 'Very good' :
+      percentile <= 30 ? 'Good' : percentile <= 70 ? 'Typical' : 'Expensive';
+    return {median, percentile, n, tier, basis};
+  }
+
+  function assess(fare, history = [], prefs = {}) {
+    const stats = benchmark(fare, history);
+    const dep = day(fare.depart), end = day(fare.ret);
+    const nights = dep !== null && end !== null && end >= dep ? end - dep : null;
+    const days = leave(fare.depart, fare.ret, prefs);
+    const blocked = conflict(fare.depart, fare.ret, prefs);
+    const target = +prefs.budget > 0 ? +prefs.budget : +fare.target;
+    const hasPrice = validNumber(fare.price) && +fare.price > 0;
+    const favorites = prefs.favorites || [];
+    // A direct flight scores 100 before duration adjustment. Each stop costs
+    // 25 points. With known elapsed time, duration supplies 30% of convenience.
+    let convenience = null;
+    if (validNumber(fare.stops) && +fare.stops >= 0) {
+      convenience = bound(100 - 25 * +fare.stops);
+      if (validNumber(fare.duration) && +fare.duration > 0) {
+        const speed = bound(100 - 4 * Math.max(0, +fare.duration / 60 - 8));
+        convenience = round(0.7 * convenience + 0.3 * speed);
+      }
+    }
+    const factors = {
+      history: stats.percentile === null ? null : round(100 - stats.percentile),
+      leave: days === null ? null : round(100 * (1 - days / (nights + 1 + lag(prefs)))),
+      // 50 at budget, 100 at half budget and 0 at 1.5 times budget.
+      affordability: hasPrice && target > 0 ? round(bound(150 - 100 * +fare.price / target)) : null,
+      convenience,
+      preference: favorites.length ? (favorites.includes(fare.dest) || favorites.includes(fare.back) ? 100 : 0) : null
+    };
+    let total = 0, weight = 0;
+    Object.values(factors).forEach((value, index) => {
+      const supplied = prefs.weights?.[index];
+      const w = validNumber(supplied) ? Math.max(0, Number(supplied)) : defaults[index];
+      if (value === null || w === 0) return;
+      total += value * w;
+      weight += w;
+    });
+    const invalid = dep === null || (fare.trip !== 'ow' && nights === null) || (fare.trip === 'ow' && fare.ret);
+    const score = weight && !invalid && !blocked && hasPrice ? Math.round(total / weight) : null;
+    return {...stats, score, factors, weight, leave: days, nights, blocked};
+  }
+
+  globalThis.Rank = Object.freeze({assess, prepare, leave, conflict, minSample: MIN_SAMPLE});
+})();
+
+;
+/* Flight searches from Singapore. All calendar arithmetic is date-only. */
+(() => {
+  "use strict";
+  const DAY = 86400000;
+  function day(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return NaN;
+    const stamp = Date.parse(value + "T00:00:00Z");
+    return Number.isFinite(stamp) && iso(stamp / DAY) === value ? stamp / DAY : NaN;
+  }
+  function iso(serial) {
+    return new Date(serial * DAY).toISOString().slice(0, 10);
+  }
+  function code(value) {
+    const airport = String(value || "").trim().toUpperCase();
+    return /^[A-Z]{3}$/.test(airport) && airport !== "SIN" ? airport : "";
+  }
+  function airports(trip) {
+    return Array.isArray(trip.airports) ? [...new Set(trip.airports.map(code).filter(Boolean))] : [];
+  }
+  function integer(value, fallback) {
+    return value == null || value === "" ? fallback : Number(value);
+  }
+  const oneWay = trip => (trip.type || trip.trip) === "ow";
+  const validParty = n => Number.isInteger(n) && n >= 1 && n <= 9;
+  const validFilters = (stops, bags) => Number.isInteger(stops) && stops >= -1 && stops <= 127 &&
+    Number.isInteger(bags) && bags >= 0 && bags <= 127;
+
+  // Match the pinned fast_flights/pb/flights.proto wire format. All variable
+  // fields here are short ASCII dates, IATA codes or bounded single-byte ints.
+  function link(fare, prefs = {}) {
+    const dest = code(fare.dest), back = fare.back ? code(fare.back) : dest;
+    const ow = fare.trip === "ow" || (!fare.trip && !fare.ret);
+    const party = integer(fare.party, 1);
+    const stops = integer(prefs.maxStops ?? fare.maxStops, -1);
+    const bags = integer(prefs.bags ?? fare.bags, 0);
+    if (!dest || !Number.isFinite(day(fare.depart)) ||
+        (!ow && (!back || !(day(fare.ret) > day(fare.depart)))) ||
+        (fare.trip === "multi" && dest === back) ||
+        !validParty(party) || !validFilters(stops, bags)) return "";
+    const bytes = text => Array.from(text, c => c.charCodeAt(0));
+    const field = (tag, data) => [tag, data.length, ...data];
+    const airport = name => field(18, bytes(name));
+    const leg = (from, to, date) => field(26, [
+      ...field(18, bytes(date)), ...(stops < 0 ? [] : [40, stops]),
+      ...field(106, airport(from)), ...field(114, airport(to))
+    ]);
+    const info = [
+      ...leg("SIN", dest, fare.depart), ...(ow ? [] : leg(back, "SIN", fare.ret)),
+      ...field(66, Array(party).fill(1)), 72, 1, // Adults, economy
+      ...(bags ? field(106, [16, 0, 24, bags]) : []),
+      136, 1, 1, // Hide separate tickets and self-transfers
+      152, 1, ow ? 2 : back === dest ? 1 : 3
+    ];
+    const params = new URLSearchParams({
+      tfs: btoa(String.fromCharCode(...info)), hl: "en", tfu: "EgQIABABIgA", curr: "SGD"
+    });
+    return "https://www.google.com/travel/flights/search?" + params;
+  }
+
+  // Keep above-target quotes for history. A price target is an alert rule.
+  function matches(fare, trip, prefs = {}) {
+    const allowed = airports(trip), dest = code(fare.dest);
+    const back = fare.back ? code(fare.back) : dest;
+    const dep = day(fare.depart), ret = day(fare.ret);
+    const ow = fare.trip === "ow";
+    if (oneWay(trip) !== ow || (ow && fare.ret) || !allowed.includes(dest) ||
+        !(dep >= day(trip.start) && dep <= day(trip.end || trip.start)) ||
+        integer(fare.party, 1) !== integer(trip.party, 1)) return false;
+    if (!ow) {
+      const nights = ret - dep, lag = integer(prefs.homeLag ?? trip.homeLag, 0);
+      if (!allowed.includes(back) || (back !== dest && !trip.openJaw) ||
+          (fare.trip === "multi" && dest === back) ||
+          !(nights > 0 && nights >= integer(trip.min, 1) && nights <= integer(trip.max, Infinity)) ||
+          (trip.returnBy && !(ret + lag <= day(trip.returnBy)))) return false;
+    }
+    const max = integer(trip.maxStops, -1);
+    if (max >= 0 && !(integer(fare.stops, NaN) >= 0 && Number(fare.stops) <= max)) return false;
+    if (integer(trip.bags, 0) > integer(fare.bags, 0)) return false;
+    const carrier = String(trip.airline || "").trim().toLowerCase();
+    return !carrier || String(fare.airlines || "").toLowerCase().includes(carrier);
+  }
+
+  function suggest(trip, prefs = {}, todayISO, limit = 8) {
+    const codes = airports(trip), ow = oneWay(trip);
+    const first = Math.max(day(trip.start), day(todayISO)), last = day(trip.end || trip.start);
+    const min = ow ? 0 : integer(trip.min, 1), max = ow ? 0 : integer(trip.max, min);
+    const lag = integer(prefs.homeLag ?? trip.homeLag, 0);
+    const deadline = !ow && trip.returnBy ? day(trip.returnBy) - lag : Infinity;
+    const party = integer(trip.party, 1), maxStops = integer(trip.maxStops, -1), bags = integer(trip.bags, 0);
+    if (!codes.length || !(first <= last) || !(first + min <= deadline) ||
+        !validParty(party) || !validFilters(maxStops, bags) ||
+        !Number.isInteger(min) || !Number.isInteger(max) || (!ow && min < 1) ||
+        max < min || !Number.isInteger(limit) || limit < 1) return [];
+    // Corrupt stored form values must not cause runaway calendar/pair enumeration.
+    const end = Math.min(last, deadline - min);
+    if (end + max > day("9999-12-31") || (end - first + 1) * (max - min + 1) > 200000 ||
+        (!ow && trip.openJaw && codes.length ** 2 > 200000)) return [];
+
+    // Only evaluate a date pair once even for many possible airport pairs.
+    const windows = [];
+    for (let d = first; d <= end; d++) {
+      const depart = iso(d);
+      for (let n = min; n <= Math.min(max, deadline - d); n++) {
+        const ret = ow ? "" : iso(d + n);
+        if (globalThis.Rank.conflict(depart, ret, prefs)) continue;
+        const leave = ow ? null : globalThis.Rank.leave(depart, ret, prefs);
+        // Rank efficient holidays. If two choices need the same leave,
+        // favour the one that gives a longer break.
+        const cost = ow ? 0 : leave / (n + 1) + leave * 0.01;
+        windows.push({depart, ret, leave, nights: n, d, cost, repeats: 0});
+      }
+    }
+    if (!windows.length) return [];
+
+    // The first airport anchors the first round trip and first open jaw.
+    // Then favour untried airports in priority order, avoiding duplicate
+    // date/route pairs even if only one window works.
+    const routes = codes.map(dest => ({dest, back: ow ? "" : dest, trip: ow ? "ow" : "rt"}));
+    if (!ow && trip.openJaw) {
+      for (const dest of codes) for (const back of codes) {
+        if (dest !== back) routes.push({dest, back, trip: "multi"});
+      }
+    }
+    const picks = [], visits = new Map(), assigned = new Map();
+    const uses = c => visits.get(c) || 0;
+    while (picks.length < limit) {
+      const preferMulti = picks.length % 2 === 1;
+      let bestRoute = null, bestCost = Infinity;
+      for (const route of routes) {
+        const count = assigned.get(route)?.size || 0;
+        if (count === windows.length) continue;
+        const multi = route.trip === "multi";
+        const anchor = multi && picks.length === 1 && route.dest === codes[0];
+        const cost = (preferMulti === multi ? 0 : 1000) + count * 4 +
+          (uses(route.dest) + uses(route.back || route.dest)) / 2 - (anchor ? 1 : 0);
+        if (cost < bestCost) { bestRoute = route; bestCost = cost; }
+      }
+      if (!bestRoute) break;
+      const used = assigned.get(bestRoute) || new Set();
+      let best = null, score = Infinity;
+      for (const window of windows) {
+        if (used.has(window)) continue;
+        let distance = 7;
+        for (const pick of picks) distance = Math.min(distance, Math.abs(pick.d - window.d));
+        const cost = window.cost + window.repeats + (7 - distance) * 0.025;
+        if (cost < score) { best = window; score = cost; }
+      }
+      if (!best) break;
+      best.repeats++;
+      used.add(best);
+      assigned.set(bestRoute, used);
+      for (const c of new Set([bestRoute.dest, bestRoute.back])) {
+        if (c) visits.set(c, uses(c) + 1);
+      }
+      const {depart, ret, leave, nights, d} = best;
+      picks.push({...bestRoute, depart, ret, leave, nights, d, party, maxStops, bags});
+    }
+    return picks.map(({d, ...fare}) => fare);
+  }
+
+  globalThis.Planner = {link, suggest, matches};
+})();
+
+;
+/* Reads private_trips.py archives in memory. A backup includes the key.
+   Base64url only encodes it for transport and does not provide secrecy. */
+(() => {
+  "use strict";
+  const DAY = 86400000, SGT = 8 * 3600000;
+  const invalid = () => { throw new Error("Invalid private watch settings."); };
+  function check(value) { if (!value) invalid(); }
+  function fields(value, allowed) {
+    check(value && Object.getPrototypeOf(value) === Object.prototype &&
+      Object.keys(value).every(key => allowed.includes(key)));
+  }
+  function list(items, max, test) {
+    check(Array.isArray(items) && items.length <= max);
+    for (const item of items) test(item);
+  }
+  const whole = (n, lo, hi) => check(Number.isInteger(n) && n >= lo && n <= hi);
+  const code = s => check(typeof s === "string" && /^[A-Z]{3}$/.test(s) && s !== "SIN");
+  function day(s) {
+    check(typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && !s.startsWith("0000"));
+    const ms = Date.parse(s + "T00:00:00Z");
+    check(Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === s);
+    return ms / DAY;
+  }
+  function validateTrip(t) {
+    fields(t, ["name", "airports", "start", "end", "min", "max", "returnBy", "party",
+      "maxStops", "bags", "openJaw", "budget", "airline"]);
+    for (const k of ["name", "airline"]) {
+      if (k in t) check(typeof t[k] === "string" && t[k].length <= 200);
+    }
+    list(t.airports, 100, code);
+    check(t.airports.length > 0);
+    whole(day(t.end) - day(t.start), 0, 3650);
+    whole(t.min, 1, 365);
+    whole(t.max, t.min, 365);
+    if ("returnBy" in t && t.returnBy !== "") check(day(t.returnBy) >= day(t.start) + t.min);
+    if ("party" in t) whole(t.party, 1, 9);
+    if ("maxStops" in t) whole(t.maxStops, -1, 127);
+    if ("bags" in t) whole(t.bags, 0, 127);
+    if ("budget" in t) whole(t.budget, 0, 1e8);
+    if ("openJaw" in t) check(typeof t.openJaw === "boolean");
+  }
+  function validate(config) {
+    fields(config, ["key", "trips", "prefs"]);
+    keyBytes(config.key);
+    list(config.trips, 100, validateTrip);
+    const p = config.prefs;
+    fields(p, ["homeLag", "holidays", "favorites", "blocked", "buffer", "weights"]);
+    if ("homeLag" in p) whole(p.homeLag, 0, 7);
+    if ("buffer" in p) whole(p.buffer, 0, 365);
+    if ("holidays" in p) list(p.holidays, 1000, day);
+    if ("favorites" in p) list(p.favorites, 100, code);
+    if ("blocked" in p) list(p.blocked, 365, b => {
+      fields(b, ["start", "end"]);
+      const first = day(b.start);
+      if ("end" in b && b.end !== "") check(day(b.end) >= first);
+    });
+    if ("weights" in p) {
+      list(p.weights, 5, n => whole(n, 0, 100));
+      check(p.weights.length === 5);
+    }
+    return config;
+  }
+
+  function encode(bytes) {
+    let binary = "";
+    for (const b of bytes) binary += String.fromCharCode(b);
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function decode(s) {
+    check(typeof s === "string" && s.length <= 500000 && /^[\w-]+$/.test(s));
+    const bytes = Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+    check(encode(bytes) === s);
+    return bytes;
+  }
+  function keyBytes(s) {
+    check(typeof s === "string" && s.length === 43);
+    return decode(s);
+  }
+  const parse = bytes => JSON.parse(new TextDecoder("utf-8", {fatal: true}).decode(bytes));
+  function pack(config) {
+    const token = encode(new TextEncoder().encode(JSON.stringify(validate(config))));
+    check(token.length <= 500000);
+    return token;
+  }
+  function unpack(token) {
+    // Never let a JSON parsing error echo fragments of a private backup.
+    try { return validate(parse(decode(token))); } catch { invalid(); }
+  }
+
+  function route(row) {
+    // History and checks use AAA-BBB. Research can store AAA with return_from BBB.
+    const [dest, second] = row.dest.split("-");
+    const ret = row.return || row.ret || "";
+    const back = ret ? second || row.return_from || dest : "";
+    const trip = !back ? "ow" : back === dest ? "rt" : "multi";
+    const key = [row.watch, dest, back, row.depart, ret].join("|");
+    return {key, dest, back, ret, trip};
+  }
+  function details(record, party) {
+    const chosen = record?.options[0], parts = chosen?.segments || [];
+    const via = [];
+    for (let i = 1; i < parts.length; i++) {
+      const stop = parts[i - 1].to;
+      if (stop) via.push(stop);
+      if (parts[i].from && parts[i].from !== stop) via.push(parts[i].from);
+    }
+    return {
+      duration: chosen?.duration ?? null, via, takeoff: parts[0]?.departure ?? null,
+      landing: parts[parts.length - 1]?.arrival ?? null,
+      nonstop_min: record?.nonstop_min > 0 ? record.nonstop_min / party : null
+    };
+  }
+  function read(state, today, days) {
+    const {trips, prefs, updated_at, checks} = state;
+    const samples = new Map(), latest = new Map(), history = [];
+    for (const r of state.research || []) {
+      const price = r.options?.[0]?.price;
+      if (price > 0) samples.set([route(r).key, Date.parse(r.observed_at), price].join("|"), r);
+    }
+    for (const row of state.history) {
+      const {key, dest, back, ret, trip} = route(row);
+      const {checked_at: at, depart, watch, airlines, stops, price: total} = row;
+      const t = trips[watch], party = row.party ?? t.party ?? 1;
+      const ms = Date.parse(at);
+      check(Number.isFinite(ms) && Number.isInteger(total) && total > 0);
+      whole(party, 1, 9);
+      const sample = samples.get([key, ms, total].join("|"));
+      const fare = {
+        at, dest, back, trip, depart, ret, watch, party, airlines, stops, total,
+        price: total / party, bags: row.bags ?? t.bags ?? 0,
+        maxStops: t.maxStops ?? -1, target: t.budget ?? 0, ...details(sample, party)
+      };
+      history.push(fare);
+      const age = today - Math.floor((ms + SGT) / DAY);
+      if (age >= 0 && age <= days && day(depart) > today &&
+          (!latest.has(key) || ms >= latest.get(key).ms)) latest.set(key, {ms, fare});
+    }
+    for (const c of checks) {
+      if (c.status === "skipped" || c.status === "priced") continue;
+      const key = route(c).key;
+      if (latest.has(key) && Date.parse(c.checked_at) > latest.get(key).ms) latest.delete(key);
+    }
+    const fares = Array.from(latest.values(), row => row.fare);
+    return {trips, prefs, history, fares, updated_at, checks};
+  }
+  async function archive() {
+    const options = {
+      cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer", redirect: "error",
+      signal: AbortSignal.timeout(10000)
+    };
+    // Bot commits may update main without triggering a GitHub Pages rebuild.
+    // Only this deployment reads main directly. Never send configuration.
+    if (globalThis.location?.hostname === "nchh18.github.io") {
+      const raw = "https://raw.githubusercontent.com/nchh18/flight-tracker/main/docs/watches.bin";
+      try {
+        const response = await fetch(raw, options);
+        if (response.ok) return await response.arrayBuffer();
+      } catch { /* Network failure. Try the deployed archive. */ }
+    }
+    const response = await fetch("./watches.bin", options);
+    if (!response.ok) throw new Error();
+    return response.arrayBuffer();
+  }
+  async function open(keyBase64url, todayISO, days = 7) {
+    const today = day(todayISO);
+    whole(days, 0, 3660);
+    const bytes = keyBytes(keyBase64url);
+    try {
+      const key = await crypto.subtle.importKey("raw", bytes, "AES-GCM", false, ["decrypt"]);
+      const data = new Uint8Array(await archive());
+      check(data.length > 28);
+      const clear = await crypto.subtle.decrypt({name: "AES-GCM", iv: data.subarray(0, 12)},
+        key, data.subarray(12));
+      const state = parse(clear);
+      validate({key: keyBase64url, trips: state.trips, prefs: state.prefs});
+      return read(state, today, days);
+    } catch {
+      throw new Error("Private watch archive unavailable or could not be opened.");
+    }
+  }
+  globalThis.Vault = Object.freeze({open, pack, unpack});
+})();
+
+;
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id),
+    DAY = 86400000,
+    now = Date.now();
+  const pages = { discover: "Discover", trips: "My trips", explore: "Explore", history: "History" };
+  const esc = (v = "") =>
+    String(v ?? "").replace(
+      /[&<>"']/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+    );
+  const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
+  const today = iso(now + 28800000);
+  const date = (s, year = false) =>
+    s
+      ? new Date(s).toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "short",
+          year: year ? "numeric" : undefined,
+          timeZone: "UTC",
+        })
+      : "";
+  const stamp = (s) =>
+    s
+      ? new Date(s).toLocaleString("en-SG", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+          timeZone: "Asia/Singapore",
+        }) + " SGT"
+      : "No successful scan";
+  const cash = (n) => "S$" + (+n).toLocaleString("en-SG", { maximumFractionDigits: 2 });
+  const code = (a) => DATA.names[a] || a;
+  const route = (f) => f.dest + (f.trip === "multi" ? " → " + f.back : "");
+  const city = (f) => code(f.dest) + (f.trip === "multi" ? " / " + code(f.back) : "");
+  const kind = (f) => ({ ow: "One way", rt: "Return", multi: "Open jaw" })[f.trip];
+  const dates = (f) =>
+    date(f.depart, f.depart.slice(0, 4) !== (f.ret || today).slice(0, 4)) +
+    (f.ret ? " – " + date(f.ret, true) : "");
+  const stop = (f) => (!f.stops ? "Nonstop" : f.stops + (f.stops === 1 ? " stop" : " stops"));
+  const time = (n) => (n ? Math.floor(n / 60) + "h " + (n % 60) + "m" : "");
+  const unique = (a) => Array.from(new Set(a));
+  const codes = (str) =>
+    unique(
+      str
+        .toUpperCase()
+        .split(/[,\s]+/)
+        .filter(Boolean),
+    );
+  const prefix = "flightbook.v3.";
+  function read(k, d) {
+    try {
+      return JSON.parse(localStorage.getItem(prefix + k)) ?? d;
+    } catch {
+      return d;
+    }
+  }
+  function warn(s) {
+    $("notice").textContent = s;
+  }
+  function save(k, v) {
+    try {
+      localStorage.setItem(prefix + k, JSON.stringify(v));
+    } catch {
+      warn("Browser storage is unavailable. Your changes will only last for this visit.");
+    }
+  }
+  const defaults = {
+    homeLag: 1,
+    blocked: [],
+    favorites: [],
+    buffer: 0,
+    weights: [30, 25, 20, 15, 10],
+    extra: [],
+    budget: 0,
+  };
+  let prefs = { ...defaults, ...read("prefs", {}) },
+    local = read("trips", []),
+    owner = read("owner", null);
+  let current = Object.hasOwn(pages, location.hash.slice(1)) ? location.hash.slice(1) : "discover";
+  let vault = null,
+    archive = [],
+    index,
+    live = [],
+    selected = null;
+  let filters = {},
+    hist = {},
+    count = 18,
+    rowsCount = 15;
+  function options() {
+    return { ...prefs, holidays: unique([...DATA.holidays, ...prefs.extra]) };
+  }
+  function link(f, p) {
+    return `<a class="btn" href="${esc(Planner.link(f, p))}" target="_blank" rel="noopener noreferrer">Check fare ↗</a>`;
+  }
+  function button(label, action, value = "", style = "alt") {
+    return `<button class="${style}" data-action="${action}" data-value="${esc(value)}">${esc(label)}</button>`;
+  }
+  function heading(k, title, sub) {
+    return `<div class="heading"><div class="eyebrow">${esc(k)}</div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>`;
+  }
+  function section(title, sub = "", right = "") {
+    return `<div class="section"><div><h2>${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ""}</div>${right}</div>`;
+  }
+  function empty(title, sub, action = "") {
+    return `<div class="empty"><h3>${esc(title)}</h3><p>${esc(sub)}</p>${action}</div>`;
+  }
+  function field(name, label, value = "", type = "text", extra = "", wide = false) {
+    return `<label class="${wide ? "wide" : ""}">${esc(label)}<input type="${type}" name="${name}" value="${esc(value)}" ${extra}></label>`;
+  }
+  function select(name, label, opts, v, wide = false) {
+    return `<label class="${wide ? "wide" : ""}">${esc(label)}<select name="${name}">${opts.map(([id, l]) => `<option value="${esc(id)}" ${String(id) === String(v) ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>`;
+  }
+  function check(name, label, v) {
+    return `<label class="check wide"><input type="checkbox" name="${name}" ${v ? "checked" : ""}>${esc(label)}</label>`;
+  }
+  function identity(f) {
+    return [f.dest, f.back, f.trip, f.party, f.bags || 0].join("|");
+  }
+  function exact(f) {
+    return [identity(f), f.depart, f.ret].join("|");
+  }
+  function shareRoute(f) {
+    return archive.filter((o) => identity(o) === identity(f));
+  }
+  function assess(f, t) {
+    return Rank.assess(f, index, { ...options(), budget: t?.budget || prefs.budget });
+  }
+  function newest(a, b) {
+    return Date.parse(b.at) - Date.parse(a.at);
+  }
+  function best(a, b) {
+    return (b.r.score ?? -1) - (a.r.score ?? -1) || a.f.price - b.f.price;
+  }
+  function rate(fares, t) {
+    return fares
+      .map((f) => ({ f, r: assess(f, t) }))
+      .filter((x) => !x.r.blocked)
+      .sort(best);
+  }
+  function currentFares() {
+    return [...DATA.fares, ...(vault?.fares || [])].filter(
+      (f) => f.depart > today && Date.parse(f.at) >= now - DATA.days * DAY,
+    );
+  }
+  const art = `<svg class="art" viewBox="0 0 475 270" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<circle cx="313" cy="126" r="85" fill="#f8cb82"/><path d="M-5 235Q153 32 378 64" fill="none" stroke="#d8e7c4" stroke-width="1.6" stroke-dasharray="5 7"/>
+<path d="m365 57 20-1-16-24 9 1 26 24 24 1q17 4 0 9h-24l-26 24-9 1 16-25-20-1-9 7-5-1 7-10-7-12 6 1Z" fill="#f5f8ee" transform="rotate(-12 395 60)"/>
+<path d="m0 248 124-70 25 7 50-36 20 9 67-37 18 10 77-35 54 29 40-18v163H0" fill="#48847a"/>
+<path d="m0 270 146-66 60-12 76 2 69-27 46-6 78-41v150" fill="#28665e"/>
+<path fill="#174a49" d="M90 270v-28h22v-17h23v-28h13v-15h9v32h21v-45h17v-21h7v-9h3v-24h2v24h6v10h6v67h12v-40h17v-12h9v29h15v-66h6v-7h5V97h3v23h7v7h6v88h11v-28h13v-14h14v-28h2v28h10v13h15v-52l19-7v84h13v-27h16v9h11v-30h20v38h15v-24h27v93Z"/>
+<path stroke="#76a590" stroke-width="2" stroke-dasharray="3 7" d="M282 139v59m8-59v59m-88-37v52m8-52v52m163-65v62m6-62v62"/>
+<path fill="#103c40" d="M0 270q101-18 178-22 108-38 190-21 70 10 115-4v47Z"/><path fill="none" stroke="#8cb2a1" d="M325 270q62-34 150-23M197 270q144-31 278-13"/></svg>`;
+  function hero(label, title, description, action = "") {
+    return `<div class="hero">${art}<div class="eyebrow">${esc(label)}</div><h1>${esc(title)}</h1><p>${esc(description)}</p>${action}</div>`;
+  }
+  function health() {
+    const h = DATA.health,
+      late = !h.last_attempt || now - Date.parse(h.last_attempt) > 16 * 3600000;
+    const why =
+      {
+        verification: "Google requested verification",
+        rate_limit: "Source rate limit",
+        consecutive_errors: "Repeated search errors",
+        time_budget: "Scan time reached",
+      }[h.stopped] || "";
+    return `<div class="health ${h.status === "Healthy" && !late ? "" : "warn"}"><b>${esc(late ? "Scan overdue" : h.status || "Awaiting scan")}</b> <span>${esc(why || "Last scan")} · ${h.completed || 0}/${h.planned || 0} answered · ${stamp(h.last_attempt)}</span> <a href="#status" data-action="status">Scan details</a></div>`;
+  }
+  function modal(title, body) {
+    const d = $("dialog");
+    d.innerHTML = `<div class="row"><h2 id="modalTitle">${esc(title)}</h2><button class="ghost close" data-action="close" aria-label="Close">×</button></div>${body}`;
+    if (!d.open) d.showModal();
+    d.scrollTop = 0;
+  }
+  function status() {
+    const h = DATA.health;
+    modal(
+      "Scan details",
+      `<p>Last healthy scan · ${stamp(h.last_success)}<br>Last fare in a scheduled scan · ${stamp(h.last_fare)}</p>
+ <p>${h.found || 0} priced · ${h.no_match || 0} unavailable · ${h.filtered || 0} filtered · ${h.errors || 0} failed · ${h.skipped || 0} skipped</p>
+ <p>${esc(
+   Object.entries(h.issues || {})
+     .map(([name, n]) => name.replaceAll("_", " ") + " × " + n)
+     .join(", "),
+ )}</p>
+ <p>Scans are scheduled for 00:17, 08:17 and 16:17 Singapore time. A verification challenge stops the scan. Older quotes remain visible for up to ${DATA.days} days unless a newer check fails or withdraws them.</p>
+ ${
+   DATA.pending.length
+     ? "<h3>Failed rechecks</h3>" +
+       DATA.pending
+         .slice(0, 10)
+         .map((f) => `<div class="route"><div>${esc(city(f))}<p>${dates(f)}</p></div>${link(f)}</div>`)
+         .join("")
+     : ""
+ }
+ <p>Published ${stamp(DATA.built)} · <a href="https://github.com/nchh18/flight-tracker/actions" target="_blank" rel="noreferrer">Run history ↗</a></p>`,
+    );
+  }
+  function card({ f, r }, t) {
+    const prior = archive.find((o) => exact(o) === exact(f) && Date.parse(o.at) < Date.parse(f.at));
+    const delta = prior ? f.price - prior.price : null;
+    const reached = (t?.budget || prefs.budget || f.target) >= f.price;
+    const id = live.indexOf(f);
+    const score = r.score === null ? "Unranked" : r.score + "/100";
+    return `<article class="card"><div class="row"><div class="title"><span class="code">${esc(route(f))} · ${kind(f)}</span><h3>${esc(city(f))}</h3></div><span class="pill ${r.percentile == null ? "neutral" : ""}">${score} fit</span></div>
+ <div><b>${dates(f)}</b><p class="small">${esc(f.airlines)} · ${stop(f)}${f.duration ? " · " + time(f.duration) : ""}</p></div>
+ <div class="facts">${r.leave != null ? `<span>${r.nights} nights</span><span>${r.leave} leave days</span>` : ""}${reached ? '<span class="accent">Within target</span>' : ""}${r.percentile != null ? `<span>${r.tier}</span>` : ""}</div>
+ <div><div class="price-row"><div><div class="price">${cash(f.price)}</div><small>${f.party > 1 ? cash(f.total) + " for " + f.party : "1 adult"}</small></div>${prior ? `<b class="${delta < 0 ? "accent" : ""}">${delta === 0 ? "Unchanged" : (delta < 0 ? "↓ " : "↑ ") + cash(Math.abs(delta))}</b>` : ""}</div>
+ <small>Seen ${stamp(f.at)}${prior && (prior.airlines !== f.airlines || prior.stops !== f.stops) ? " · Itinerary changed" : ""}</small></div>
+ <div class="actions">${link(f, t)}${button("Details", "details", id)}${button("History", "plot", id, "ghost")}</div></article>`;
+  }
+  function cards(rows, t) {
+    return `<div class="cards">${rows.map((x) => card(x, t)).join("")}</div>`;
+  }
+  function detail(f) {
+    const r = assess(f),
+      rows = shareRoute(f)
+        .filter((x) => exact(f) === exact(x))
+        .sort(newest);
+    const previous = rows.find((o) => Date.parse(o.at) < Date.parse(f.at));
+    modal(
+      city(f),
+      `<div class="eyebrow">${kind(f)} · ${esc(route(f))}</div>
+ <p>${dates(f)} · ${esc(f.airlines)} · ${stop(f)}${f.via?.length ? " via " + esc(f.via.join(", ")) : ""}</p>
+ <div class="price">${cash(f.price)} per adult</div>
+ <p>${f.total ? cash(f.total) + " quoted for " + f.party + " adults. " : ""}Confirm the final total, baggage and return details on Google Flights. Airline and duration details cover the outbound only.</p>
+ ${f.takeoff ? `<p>Local times · ${esc(f.takeoff.replace("T", " "))} → ${esc((f.landing || "").replace("T", " "))} · ${time(f.duration)}</p>` : ""}
+ ${previous ? `<p>Previous quote for these dates · ${cash(previous.price)} on ${stamp(previous.at)} · ${esc(previous.airlines)}, ${stop(previous)}</p>` : ""}
+ <h3>${r.score === null ? "No score" : r.score + "/100 fit"} · ${r.tier}</h3>
+ <p>${r.percentile == null ? "Too little history to rate the price." : `Price percentile ${r.percentile} · typical ${cash(r.median)}. Lower percentiles indicate cheaper fares.`} ${r.n} comparable dates. ${esc(r.basis)}.</p>
+ <div class="facts">${Object.entries(r.factors)
+   .map(([k, v]) => `<span>${k} · ${v ?? "–"}</span>`)
+   .join("")}</div>
+ <p>Fit uses the available factors and your weights. Missing measures are left out. The score compares observed fares.</p>
+ <div class="actions">${link(f)}${button("Save these dates", "pin", live.indexOf(f))}</div>`,
+    );
+  }
+  function discover() {
+    const rated = rate(live),
+      seen = new Set(),
+      top = rated
+        .filter(({ f }) => {
+          if (seen.has(f.dest)) return false;
+          seen.add(f.dest);
+          return true;
+        })
+        .slice(0, 6);
+    const watchCount = (owner?.trips || []).length + local.length;
+    return (
+      hero(
+        "SIN   /   Singapore Changi",
+        "Where to next?",
+        `${rated.length} recent fares across ${seen.size} destinations. Ranked for your budget, travel time and leave.`,
+        button(watchCount ? "View my trips" : "Plan a trip", watchCount ? "trips" : "new", "", ""),
+      ) +
+      health() +
+      section(
+        "Top picks",
+        "Prices per adult, including both flights for returns.",
+        button("All fares →", "explore"),
+      ) +
+      (top.length
+        ? cards(top)
+        : empty(
+            "No recent matches",
+            "You can still compare dates and open a search for your trip.",
+            button("Plan a trip", "new"),
+          )) +
+      `<details><summary>How the ranking works</summary><p>Fit weighs historical price, leave efficiency, budget, stops and duration, and preferred airports. A price rating needs 15 earlier comparable departure and return combinations. A high fit score alone does not mean a fare is unusually cheap. Edit your weights in Preferences.</p></details>`
+    );
+  }
+
+  function tripList() {
+    return [...(owner?.trips || []), ...local];
+  }
+  function tripView() {
+    const all = tripList(),
+      synced = owner?.trips.length || 0;
+    if (!all.length)
+      return (
+        hero(
+          "Personal watchlist",
+          "My trips",
+          "Save exact dates or search a flexible window from Singapore.",
+          button("Add a trip", "new", "", ""),
+        ) +
+        health() +
+        section("Plan your first trip") +
+        empty(
+          "Start with a destination",
+          "Choose a date range, length, airports and target price. You can use a different airport on the way home.",
+          button("Create trip", "new"),
+        )
+      );
+    const i = Math.min(selected || 0, all.length - 1),
+      t = all[i],
+      isSynced = i < synced;
+    const hits = rate(
+      live.filter((f) => Planner.matches(f, t, options())),
+      t,
+    );
+    const ideas = Planner.suggest(t, options(), today, 8),
+      logs = (vault?.checks || []).filter((c) => c.watch === i && c.status !== "skipped");
+    const focus = t.airports.slice(0, 5).map(code).join(" · ");
+    const statusLine = logs.length
+      ? `Last check · ${stamp(logs.at(-1).checked_at)} · ${logs.length} searches · ${logs.filter((c) => c.status === "priced").length} priced`
+      : "Awaiting the first scheduled check";
+    const long = t.end !== t.start,
+      n = t.min === t.max ? t.min : t.min + "–" + t.max;
+    const multi = t.openJaw && t.airports.length > 1;
+    return (
+      `<div class="row" style="margin-bottom:15px"><div class="actions">${all.map((o, j) => button(o.name, "trip", j, j === i ? "" : "alt")).join("")}</div>${button("+ Trip", "new", "", "ghost")}</div>` +
+      hero(
+        isSynced ? (vault ? "Private · Scheduled" : "Private · Saved") : "This browser · Saved trip",
+        t.name,
+        `Depart ${date(t.start, !long || t.start.slice(0, 4) !== t.end.slice(0, 4))}${long ? " – " + date(t.end, true) : ""} · ${t.type === "ow" ? "One way" : n + " nights"} · ${t.party} adult${t.party > 1 ? "s" : ""}`,
+        button(isSynced ? "Customise a copy" : "Edit trip", "edit", i, ""),
+      ) +
+      health() +
+      section(
+        "Your watch",
+        isSynced
+          ? vault
+            ? statusLine
+            : "The private schedule could not be refreshed."
+          : "Saved here. Use Schedule to enable background checks.",
+        isSynced ? button("Disconnect", "unlink") : button("Remove", "remove", i),
+      ) +
+      `<div class="panel"><div class="row"><div><div class="eyebrow">${t.budget ? "Target · " + cash(t.budget) + " per adult" : "No price ceiling"}</div><div class="price">${t.budget ? cash(t.budget * t.party) + " total" : "Any fare"}</div></div><span class="pill">${multi ? "Return + open jaw" : t.type === "ow" ? "One way" : "Return"}</span></div>
+ <p>${esc(focus)}${t.airports.length > 5 ? " + " + (t.airports.length - 5) + " more" : ""}</p>
+ <details><summary>Airports and travel rules</summary><p>${esc(t.airports.map((a) => code(a) + " (" + a + ")").join(" · "))}</p>
+ <p>${t.maxStops < 0 ? "Any stops" : t.maxStops === 0 ? "Nonstop" : "Up to " + t.maxStops + " stops"} · ${t.bags ? t.bags + " checked bags requested" : "No bag filter"} · ${esc(t.airline || "Eligible airlines")}${t.returnBy ? " · Home by " + date(t.returnBy, true) : ""}. Separate tickets are hidden. Verify the return carrier and baggage. Ground transfers between cities are extra.</p>
+ ${isSynced ? "<p>Priority slots rotate through routes and dates. The return flight must be within 355 days. New lows and target hits can trigger a Telegram alert.</p>" : ""}
+ </details></div>` +
+      section(
+        "Matching fares",
+        `${hits.length} recent matches for ${t.party} adult${t.party > 1 ? "s" : ""}.`,
+      ) +
+      (hits.length
+        ? cards(hits.slice(0, 9), t)
+        : empty(
+            "No confirmed fare yet",
+            "The trip is still saved. Dates below can be checked directly as seats become available.",
+          )) +
+      section(
+        "Dates to try",
+        "Lowest estimated leave first, with a mix of gateways. These are searches without confirmed prices.",
+      ) +
+      `<div class="panel"><p class="small">${prefs.homeLag ? "Assumes arrival home the day after the return flight." : "Assumes arrival home on the return flight date."} Leave follows Monday to Friday and Singapore’s 2027 holidays. Add other days off in Preferences.</p>
+ <div class="routes">${ideas.map((f) => `<div class="route"><div><b>${esc(city(f))}</b><p>${dates(f)}</p><p>${esc(route(f))} · ${f.ret ? f.nights + " nights · " + f.leave + " leave days" : "One way"}</p></div>${link(f, t)}</div>`).join("") || "<p>No available dates. Check the trip window and blocked dates.</p>"}</div></div>
+ <div class="section"><p>Local edits stay on this browser until you update the private schedule.</p>${button("Schedule", "schedule")}</div>`
+    );
+  }
+  function tripEditor(i, f) {
+    const t = Number.isInteger(i)
+      ? tripList()[i]
+      : f
+        ? {
+            name: city(f),
+            airports: unique([f.dest, f.back].filter(Boolean)),
+            start: f.depart,
+            end: f.depart,
+            min: Math.max(1, (Date.parse(f.ret) - Date.parse(f.depart)) / DAY) || 1,
+            max: (Date.parse(f.ret) - Date.parse(f.depart)) / DAY || 1,
+            party: f.party,
+            openJaw: f.trip === "multi",
+            budget: Math.round(f.price),
+            type: f.trip === "ow" ? "ow" : "rt",
+          }
+        : {};
+    const editIndex = i - (owner?.trips.length || 0);
+    modal(
+      editIndex >= 0 ? "Edit saved trip" : "Save a trip",
+      `<p>Enter airports in order of preference. For exact dates use the same first and last departure and a fixed number of nights.</p>
+ <form id="tripForm" data-edit="${editIndex}" class="edit">
+ ${field("name", "Trip name", t.name, "text", 'required maxlength="70" placeholder="My next trip"', true)}
+ ${field("airports", "Airport codes, separated by commas", t.airports?.join(", "), "text", 'required maxlength="250" list="codes" placeholder="HND, NRT, KIX"', true)}
+ <datalist id="codes">${Object.keys(DATA.names)
+   .filter((a) => a !== "SIN")
+   .map((a) => `<option value="${esc(a)}">${esc(code(a))}</option>`)
+   .join("")}</datalist>
+ ${select(
+   "type",
+   "Ticket",
+   [
+     ["rt", "Return"],
+     ["ow", "One way"],
+   ],
+   t.type || "rt",
+ )}
+ ${field("party", "Adults", t.party || 1, "number", 'min="1" max="9" required')}
+ ${field("start", "First departure", t.start, "date", "required")}
+ ${field("end", "Last departure", t.end, "date", 'placeholder="Same date"')}
+ ${field("min", "Min nights", t.min ?? 7, "number", 'min="1" max="120" required')}
+ ${field("max", "Max nights", t.max ?? 10, "number", 'min="1" max="120" required')}
+ ${field("returnBy", "Home by (optional)", t.returnBy, "date")}
+ ${field("budget", "Target S$ per adult", t.budget, "number", 'min="0" max="100000"')}
+ ${select(
+   "maxStops",
+   "Maximum stops",
+   [
+     [-1, "Any"],
+     [0, "Nonstop"],
+     [1, "1 stop"],
+     [2, "2 stops"],
+   ],
+   t.maxStops ?? -1,
+ )}
+ ${field("bags", "Checked bags", t.bags || 0, "number", 'min="0" max="9" required')}
+ ${field("airline", "Outbound airline (optional)", t.airline, "text", 'maxlength="80"', true)}
+ ${check("openJaw", "Allow a different return airport", t.openJaw)}
+ <p class="wide">This saves the trip on this device. For Telegram alerts use Schedule after saving. One-way watches are local only.</p>
+ <div class="wide" role="alert"></div><button class="wide">Save trip</button></form>`,
+    );
+  }
+  function prefEditor() {
+    modal(
+      "Your preferences",
+      `<p>Changes affect your rankings and date suggestions on this browser.</p><form id="prefForm" class="edit">
+ ${field("favorites", "Favourite airports", prefs.favorites.join(", "), "text", 'placeholder="ICN, KIX"', true)}
+ ${field("budget", "Budget S$ per adult", prefs.budget || "", "number", 'min="0" placeholder="Route target"')}
+ ${select(
+   "homeLag",
+   "Return arrival",
+   [
+     [0, "Same day"],
+     [1, "Next day"],
+   ],
+   prefs.homeLag,
+ )}
+ ${field("extra", "Other days off, YYYY-MM-DD", prefs.extra.join(", "), "text", 'placeholder="Separate dates with commas"', true)}
+ <label class="wide">Exams, projects and other blocked dates<textarea name="blocked" rows="3" placeholder="YYYY-MM-DD to YYYY-MM-DD, one range per line">${esc(prefs.blocked.map((b) => b.start + " to " + b.end).join("\n"))}</textarea></label>
+ ${field("blockStart", "Block from", "", "date")}
+ ${field("blockEnd", "Block until", "", "date")}
+ <div class="wide actions">${button("Add blocked dates", "block")}</div>
+ <p class="wide">Add exams and deadlines here. You can change or remove any line before saving.</p>
+ ${field("buffer", "Study days before each block", prefs.buffer, "number", 'min="0" max="90"', true)}
+ <h3 class="wide">Ranking weights</h3>
+ ${["Price history", "Leave efficiency", "Budget", "Convenience", "Favourite airports"].map((l, i) => field("w" + i, l, prefs.weights[i], "number", 'min="0" max="100" required')).join("")}
+ <p class="wide">Use 0 to ignore a factor. Available weights are rescaled to 100.</p>
+ <div class="wide" role="alert"></div><button class="wide">Apply preferences</button></form>`,
+    );
+  }
+  function validDay(s) {
+    return /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s)) && iso(Date.parse(s)) === s;
+  }
+  function schedule() {
+    const config = owner || {
+      key:
+        read("newKey", "") ||
+        btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
+          .replaceAll("+", "-")
+          .replaceAll("/", "_")
+          .slice(0, 43),
+    };
+    const { homeLag, holidays, blocked, buffer, favorites, weights } = options();
+    const choice = tripList()
+      .filter((t) => t.type !== "ow")
+      .map(({ type, ...t }) => t);
+    modal(
+      "Private schedule",
+      `<p>Scheduled trips are checked by GitHub Actions. Local changes need to be saved to the repository’s private <b>TRACKER_TRIPS</b> Actions secret. Keep this value private. It includes your watch key.</p>
+ <p>Include each return trip you want to track. Unchecked trips will be removed from future checks when the secret is updated. One-way trips stay local.</p>
+ <form class="edit" id="scheduleForm">${choice.map((t, i) => check("t" + i, t.name, true)).join("")}</form>
+ <div class="actions">${button("Copy secret value", "copy")}<a class="btn alt" rel="noreferrer" href="https://github.com/nchh18/flight-tracker/settings/secrets/actions" target="_blank">GitHub settings ↗</a></div>
+ <p role="status" id="copyStatus"></p>`,
+    );
+    $("dialog").querySelector('[data-action="copy"]').onclick = async () => {
+      try {
+        const trips = choice.filter((_, i) => $("scheduleForm").elements["t" + i].checked);
+        const updated = {
+          key: config.key,
+          trips,
+          prefs: { homeLag, holidays, blocked, buffer, favorites, weights },
+        };
+        Vault.pack(updated);
+        await navigator.clipboard.writeText(JSON.stringify(updated));
+        save("newKey", updated.key);
+        $("copyStatus").textContent =
+          "Copied. Set TRACKER_TRIPS in GitHub, then refresh here after the next scan. Your saved settings are unchanged until that succeeds.";
+      } catch {
+        $("copyStatus").textContent = "Could not copy. Check the trip settings and clipboard access.";
+      }
+    };
+  }
+  function explore() {
+    const opts = unique(live.map((f) => f.depart.slice(0, 7))).sort();
+    const c = filters;
+    const results = rate(
+      live.filter(
+        (f) =>
+          (!c.search ||
+            [city(f), route(f), f.airlines, DATA.regions[f.dest]]
+              .join(" ")
+              .toLowerCase()
+              .includes(c.search.toLowerCase())) &&
+          (!c.region || c.region === DATA.groups[f.dest]) &&
+          (!c.trip || c.trip === f.trip) &&
+          (!c.month || f.depart.startsWith(c.month)) &&
+          (!c.price || f.price <= +c.price) &&
+          (c.stops == null || c.stops === "" || f.stops <= +c.stops) &&
+          (!c.hours || (f.duration && f.duration <= c.hours * 60)) &&
+          (!c.min || (f.ret && (Date.parse(f.ret) - Date.parse(f.depart)) / DAY >= c.min)) &&
+          (!c.max || (f.ret && (Date.parse(f.ret) - Date.parse(f.depart)) / DAY <= c.max)),
+      ),
+    ).filter(({ r }) => c.leave == null || c.leave === "" || (r.leave != null && r.leave <= +c.leave));
+    if (c.sort === "price") results.sort((a, b) => a.f.price - b.f.price);
+    if (c.sort === "recent") results.sort((a, b) => newest(a.f, b.f));
+    if (c.sort === "leave") results.sort((a, b) => (a.r.leave ?? 999) - (b.r.leave ?? 999));
+    const any = ["", "Any"];
+    return (
+      heading(
+        "Browse · Singapore",
+        "Explore fares",
+        "Filter recent quotes or create a new trip to check other dates.",
+      ) +
+      `<form class="filters" id="filters">${field("search", "City, airport or airline", c.search)}
+ ${select("region", "Region", [any, ["asia", "Asia-Pacific"], ["europe", "Europe"]], c.region)}
+ ${select("trip", "Ticket", [any, ["rt", "Return"], ["multi", "Open jaw"], ["ow", "One way"]], c.trip)}
+ ${select("month", "Departing", [any, ...opts.map((m) => [m, m])], c.month)}
+ ${field("price", "Max S$ per adult", c.price, "number", 'min="1"')}
+ ${select("stops", "Max stops", [any, [0, "Nonstop"], [1, "1 stop"], [2, "2 stops"]], c.stops)}
+ ${field("hours", "Max hours outbound", c.hours, "number", 'min="1"')}
+ ${field("leave", "Max leave days", c.leave, "number", 'min="0"')}
+ ${field("min", "Min nights", c.min, "number", 'min="1"')}
+ ${field("max", "Max nights", c.max, "number", 'min="1"')}
+ ${select(
+   "sort",
+   "Sort by",
+   [
+     ["rank", "Best fit"],
+     ["price", "Cheapest"],
+     ["leave", "Least leave"],
+     ["recent", "Latest"],
+   ],
+   c.sort,
+ )}
+ <button>Apply filters</button></form>` +
+      section(
+        results.length + " results",
+        "Only unblocked dates are shown.",
+        button("Clear filters", "reset"),
+      ) +
+      (results.length
+        ? cards(results.slice(0, count))
+        : empty(
+            "No fares match",
+            "Try a wider search or save your own dates.",
+            button("Plan a trip", "new"),
+          )) +
+      (results.length > count ? button("More fares", "more") : "")
+    );
+  }
+
+  function chart(rows) {
+    const dates = new Map();
+    for (const f of rows) {
+      const d = iso(Date.parse(f.at) + 28800000);
+      dates.set(d, Math.min(f.price, dates.get(d) ?? Infinity));
+    }
+    if (dates.size < 2)
+      return "<p>A trend needs at least two days of observations. Individual quotes are listed below.</p>";
+    const points = [...dates].reverse(),
+      first = Date.parse(points[0][0]),
+      last = Date.parse(points.at(-1)[0]);
+    const values = points.map((x) => x[1]),
+      low = Math.min(...values),
+      high = Math.max(...values);
+    const x = (d) => 83 + ((Date.parse(d) - first) / (last - first)) * 604;
+    const y = (n) => 22 + ((high - n) / Math.max(high - low, 1)) * 145;
+    const path = points.map(([d, v]) => x(d) + "," + y(v)).join(" ");
+    return `<div class="chart"><svg viewBox="0 0 710 210" role="img" aria-label="Daily low from ${cash(values[0])} to ${cash(values.at(-1))}">
+ ${unique([high, (high + low) / 2, low])
+   .map(
+     (n) =>
+       `<path stroke="#d5e2da" stroke-dasharray="5 5" d="M83 ${y(n)}H688"/><text x="0" y="${y(n) + 4}">${cash(Math.round(n))}</text>`,
+   )
+   .join("")}
+ <polygon points="83,171 ${path} 687,171" fill="#2c99821b"/><polyline points="${path}" fill="none" stroke="#0b7768" stroke-width="3" stroke-linejoin="round"/>
+ ${points.map(([d, v]) => `<circle cx="${x(d)}" cy="${y(v)}" r="${dates.size < 60 ? 4 : 2}" fill="#0b7768"><title>${date(d, true)} · ${cash(v)}</title></circle>`).join("")}
+ <text x="83" y="201">${date(points[0][0], true)}</text><text text-anchor="end" x="688" y="201">${date(points.at(-1)[0], true)}</text></svg></div>`;
+  }
+  function historyView() {
+    const groups = new Map(archive.map((f) => [identity(f), f]));
+    const head = heading(
+      "Two-year archive",
+      "Price history",
+      "Each observation is a past quote. Prices are per adult. Excluded airlines stay out of comparisons.",
+    );
+    if (!groups.size) return head + empty("No history available", "Try reloading in a current browser.");
+    const f = groups.get(hist.route) || groups.get(identity(live[0] || {})) || groups.values().next().value;
+    const scope = shareRoute(f),
+      pairs = new Map(scope.map((o) => [exact(o), dates(o)]));
+    const rows = scope.filter(
+      (o) =>
+        (!hist.dates || hist.dates === exact(o)) &&
+        (!hist.span || Date.parse(o.at) >= now - hist.span * DAY),
+    );
+    const form = `<form class="filters" id="historyForm">${select(
+      "route",
+      "Route and passengers",
+      [...groups]
+        .map(([k, v]) => [k, `${route(v)} · ${kind(v)} · ${v.party} pax${v.bags ? " + bags" : ""}`])
+        .sort((a, b) => a[1].localeCompare(b[1])),
+      identity(f),
+    )}
+ ${select("dates", "Travel dates", [["", "All travel dates"], ...[...pairs]], hist.dates)}
+ ${select(
+   "span",
+   "Observed within",
+   [
+     ["", "Two years"],
+     [365, "One year"],
+     [90, "90 days"],
+     [30, "30 days"],
+     [7, "7 days"],
+   ],
+   hist.span,
+ )}
+ <button>Show history</button></form>`;
+    if (!rows.length) return head + form + empty("No observations", "Try a wider window.");
+    const sorted = rows.map((f) => f.price).sort((a, b) => a - b),
+      mid = Math.floor(rows.length / 2);
+    const median = (sorted[mid] + sorted[Math.floor((rows.length - 1) / 2)]) / 2;
+    return (
+      head +
+      form +
+      `<div class="panel"><h2>${esc(city(f))}</h2><p>Daily lowest observed price · ${hist.dates ? "Exact travel dates" : "Different departure dates may be included"}</p>
+ <div class="metrics">${[
+   ["Lowest", cash(sorted[0])],
+   ["Median", cash(median)],
+   ["Most recent", cash(rows[0].price)],
+   ["Quotes", rows.length],
+ ]
+   .map(([l, v]) => `<small>${l}<b>${v}</b></small>`)
+   .join("")}</div>
+ ${chart(rows)}<p class="small">First record in view · ${stamp(rows.at(-1).at)}. Lines join available observations across gaps.</p>
+ <div class="scroll"><table><thead><tr><th>Checked in Singapore</th><th>Travel dates</th><th>Per adult</th><th>Outbound airlines</th><th>Stops</th></tr></thead>
+ <tbody>${rows
+   .slice(0, rowsCount)
+   .map(
+     (o) =>
+       `<tr><td>${stamp(o.at)}</td><td>${dates(o)}</td><td><b>${cash(o.price)}</b></td><td>${esc(o.airlines)}</td><td>${stop(o)}</td></tr>`,
+   )
+   .join("")}</tbody></table></div>${rows.length > rowsCount ? button("Show more", "older") : ""}</div>`
+    );
+  }
+  function render() {
+    $("nav").innerHTML = Object.entries(pages)
+      .map(([k, l]) => `<a href="#${k}" ${current === k ? 'aria-current="page"' : ""}>${l}</a>`)
+      .join("");
+    $("view").innerHTML = { discover, trips: tripView, explore, history: historyView }[current]();
+  }
+  function navigate(page) {
+    current = page;
+    if (location.hash !== "#" + page) history.pushState(null, "", "#" + page);
+    render();
+    window.scrollTo(0, 0);
+  }
+  function saveDialog(form, data) {
+    const fail = (s) => {
+      form.querySelector('[role="alert"]').textContent = s;
+    };
+    if (form.id === "tripForm") {
+      const t = {
+        ...data,
+        airports: codes(data.airports),
+        name: data.name.trim(),
+        end: data.end || data.start,
+        openJaw: data.openJaw === "on",
+      };
+      for (const k of ["party", "maxStops", "budget", "min", "max", "bags"]) t[k] = +data[k];
+      if (!t.name || !t.airports.length || t.airports.some((a) => !/^[A-Z]{3}$/.test(a) || a === "SIN"))
+        return fail("Enter a name and valid three-letter airport codes outside Singapore.");
+      if (t.type === "ow") {
+        t.openJaw = false;
+        t.returnBy = "";
+        t.min = t.max = 1;
+      }
+      if (
+        t.start > t.end ||
+        t.end <= today ||
+        Date.parse(t.end) - Date.parse(t.start) > DAY * 730 ||
+        t.min > t.max
+      )
+        return fail(
+          "Check the date range and trip length. The last departure must be in the future and within two years of the first.",
+        );
+      if (t.returnBy && Date.parse(t.returnBy) < Date.parse(t.start) + (t.min + prefs.homeLag) * DAY)
+        return fail("The home deadline is too early.");
+      const i = +form.dataset.edit;
+      if (i >= 0) local[i] = t;
+      else local.push(t);
+      save("trips", local);
+      selected = (owner?.trips.length || 0) + (i >= 0 ? i : local.length - 1);
+      $("dialog").close();
+      navigate("trips");
+    } else if (form.id === "prefForm") {
+      const blocked = data.blocked
+        .split(/\n/)
+        .map((x) => x.trim())
+        .filter(Boolean)
+        .map((x) => {
+          const [start, end = start, ...rest] = x.split(/\s+to\s+/);
+          return { start, end: rest.length ? "invalid" : end };
+        });
+      const extra = data.extra.split(/[,\s]+/).filter(Boolean),
+        favorites = codes(data.favorites);
+      if (
+        blocked.some((b) => !validDay(b.start) || !validDay(b.end) || b.start > b.end) ||
+        extra.some((d) => !validDay(d))
+      )
+        return fail("Use YYYY-MM-DD or YYYY-MM-DD to YYYY-MM-DD.");
+      if (favorites.some((a) => !/^[A-Z]{3}$/.test(a) || a === "SIN"))
+        return fail("Enter three-letter destination codes.");
+      const weights = defaults.weights.map((_, i) => +data["w" + i]);
+      if (!weights.some(Boolean)) return fail("At least one ranking weight must be positive.");
+      prefs = {
+        blocked,
+        extra,
+        favorites,
+        weights,
+        homeLag: +data.homeLag,
+        buffer: +data.buffer,
+        budget: +data.budget,
+      };
+      save("prefs", prefs);
+      $("dialog").close();
+      render();
+    }
+  }
+  document.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const form = e.target,
+      data = Object.fromEntries(new FormData(form));
+    if (form.id === "filters") {
+      filters = data;
+      count = 18;
+      render();
+    } else if (form.id === "historyForm") {
+      hist = data;
+      rowsCount = 15;
+      render();
+    } else saveDialog(form, data);
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target.form?.id === "historyForm" && e.target.name === "route") {
+      hist = { route: e.target.value, span: e.target.form.elements.span.value };
+      rowsCount = 15;
+      render();
+    }
+  });
+  $("settings").onclick = prefEditor;
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-action]");
+    if (!el) return;
+    e.preventDefault();
+    const action = el.dataset.action,
+      i = +el.dataset.value,
+      d = $("dialog");
+    switch (action) {
+      case "close":
+        d.close();
+        break;
+      case "status":
+        status();
+        break;
+      case "new":
+        tripEditor();
+        break;
+      case "edit":
+        tripEditor(i);
+        break;
+      case "pin":
+        tripEditor(undefined, live[i]);
+        break;
+      case "trip":
+        selected = i;
+        render();
+        break;
+      case "trips":
+      case "explore":
+        navigate(action);
+        break;
+      case "more":
+        count += 18;
+        render();
+        break;
+      case "older":
+        rowsCount += 50;
+        render();
+        break;
+      case "reset":
+        filters = {};
+        render();
+        break;
+      case "block": {
+        const {blocked, blockStart, blockEnd} = $("prefForm").elements;
+        const start = blockStart.value, end = blockEnd.value || start;
+        if (!start || end < start) {
+          $("prefForm").querySelector('[role="alert"]').textContent = "Choose a valid block start and end.";
+          break;
+        }
+        blocked.value = unique([...blocked.value.split("\n"), start + " to " + end].filter(Boolean)).join("\n");
+        blockStart.value = blockEnd.value = "";
+        $("prefForm").querySelector('[role="alert"]').textContent = "";
+        break;
+      }
+      case "plot":
+        hist = { route: identity(live[i]), dates: exact(live[i]) };
+        rowsCount = 15;
+        navigate("history");
+        break;
+      case "details":
+        detail(live[i]);
+        break;
+      case "remove":
+        modal(
+          "Remove saved trip?",
+          `<p>This removes the local copy from this browser.</p>${button("Remove", "delete", i)}`,
+        );
+        break;
+      case "delete":
+        local.splice(i - (owner?.trips.length || 0), 1);
+        save("trips", local);
+        d.close();
+        selected = 0;
+        render();
+        break;
+      case "unlink":
+        modal(
+          "Disconnect this device?",
+          `<p>Your scheduled searches keep running. You’ll need the private link to reconnect.</p>${button("Disconnect device", "disconnect")}`,
+        );
+        break;
+      case "disconnect":
+        save("owner", null);
+        save("newKey", null);
+        save("prefs", defaults);
+        location.reload();
+        break;
+      case "schedule":
+        schedule();
+        break;
+    }
+  });
+  window.addEventListener("hashchange", () => {
+    const page = location.hash.slice(1);
+    if (page.startsWith("watch=")) {
+      location.reload();
+      return;
+    }
+    current = Object.hasOwn(pages, page) ? page : "discover";
+    render();
+    window.scrollTo(0, 0);
+  });
+  async function startup() {
+    const token = location.hash.startsWith("#watch=") ? location.hash.slice(7) : "";
+    if (token) {
+      current = "trips";
+      history.replaceState(null, "", "#trips");
+    }
+    const key = token || read("newKey", "") || owner?.key;
+    let offline = false;
+    const fetchData = async () => {
+      if (location.hostname !== "nchh18.github.io") return;
+      try {
+        const res = await fetch(
+          "https://raw.githubusercontent.com/nchh18/flight-tracker/main/docs/current.json",
+          {
+            cache: "no-store",
+            credentials: "omit",
+            referrerPolicy: "no-referrer",
+            signal: AbortSignal.timeout(6000),
+          },
+        );
+        if (!res.ok) throw Error();
+        const next = await res.json();
+        if (Date.parse(next.built) > Date.parse(DATA.built)) DATA = next;
+      } catch {
+        offline = true;
+      }
+    };
+    const open = async () => {
+      if (!key) return;
+      try {
+        vault = await Vault.open(key, today, DATA.days);
+        const first = owner?.key !== key;
+        owner = { key, trips: vault.trips };
+        save("owner", owner);
+        save("newKey", null);
+        if (first && !read("prefs", null)) {
+          prefs = {
+            ...defaults,
+            ...vault.prefs,
+            extra: (vault.prefs.holidays || []).filter((h) => !DATA.holidays.includes(h)),
+          };
+          save("prefs", prefs);
+        }
+      } catch {
+        warn("Could not refresh private trips. Check the private link or try again later.");
+      }
+    };
+    await Promise.all([fetchData(), open()]);
+    if (offline && !$("notice").textContent)
+      warn("Using the published snapshot. Check the scan time before relying on a fare.");
+    try {
+      const arr = Uint8Array.from(atob(DATA.archive), (c) => c.charCodeAt(0));
+      const bytes = new Blob([arr]).stream().pipeThrough(new DecompressionStream("gzip"));
+      const past = await new Response(bytes).json();
+      archive = past.map(([at, dest, depart, ret, price, airlines, stops]) => ({
+        at,
+        dest,
+        depart,
+        ret,
+        price,
+        airlines,
+        stops,
+        trip: ret ? "rt" : "ow",
+        back: ret ? dest : "",
+        party: 1,
+      }));
+    } catch {
+      warn(
+        "Price history requires a current browser with gzip support. Recent quotes are still available.",
+      );
+    }
+    archive.push(...(vault?.history || []));
+    archive.sort(newest);
+    index = Rank.prepare(archive);
+    live = currentFares();
+    render();
+  }
+  startup().catch(() => {
+    warn("Could not load the dashboard. Try reloading or use the classic view.");
+    $("view").textContent = "";
+  });
+})();
+
+</script>
+</body></html>
