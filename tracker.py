@@ -843,8 +843,26 @@ def _scan_summary(cfg: dict) -> tuple[str, str, str, str]:
     times = " · ".join(f"{label} {_sgt_stamp(health.get(k))}" for k, label in (
         ("last_attempt", "Last attempt"), ("last_success", "Last healthy scan"), ("last_fare", "Latest fare")
     ))
-    problems = " · ".join(f"{k.replace('_', ' ')} × {n}" for k, n in (health.get("issues") or {}).items() if n)
+    labels = {"verification": "Google requested verification or restricted access",
+              "rate_limit": "Google requested fewer searches",
+              "incomplete": "Incomplete price data", "parse": "Unrecognised response",
+              "legacy_index_error": "Missing result fields", "legacy_missing_script": "Missing result scripts"}
+    problems = " · ".join(f"{labels.get(k, k.replace('_', ' '))} ({n})"
+                         for k, n in (health.get("issues") or {}).items() if n)
     return status, " · ".join(counts), times, problems
+
+
+def manual_checks(cfg, today):
+    """Make failed searches reproducible without treating them as priced quotes."""
+    for key in cfg.get("_health", {}).get("failed_dates", []):
+        dest, trip, dep, ret = key.split("|")
+        depart = date.fromisoformat(dep)
+        if depart <= today:
+            continue
+        end = date.fromisoformat(ret) if ret else None
+        dates = f"{depart:%d %b %Y}" + (f" – {end:%d %b %Y}" if end else "")
+        label = f"{place(cfg, dest)} · {TRIP_NAMES[trip]} · {dates}"
+        yield label, flights_url(build_query(cfg, dest, depart, end))
 
 
 def _failed_quotes(cfg: dict, today: date) -> list[str]:
@@ -922,6 +940,12 @@ def render_html(cfg: dict, data: dict, now: datetime, today: date, base: dict) -
     names = {**AIRPORT_NAMES, **cfg.get("names", {})}
     status, coverage, times, problems = _scan_summary(cfg)
     issue_line = f'<p class="muted">{esc(problems)}</p>' if problems else ""
+    manual = "".join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(label)}</a></li>'
+                     for label, u in manual_checks(cfg, today))
+    if manual:
+        issue_line += (f'<details class="pending"><summary>Check failed searches on Google Flights</summary>'
+                       f'<p class="note">Up to six searches from this scan. Prices are unconfirmed.</p>'
+                       f'<ul>{manual}</ul></details>')
     failed = _failed_quotes(cfg, today)
     pending = ""
     if failed:
@@ -1065,6 +1089,12 @@ def render_md(cfg: dict, data: dict, now: datetime, today: date, base: dict) -> 
         "the outbound flight. Check the return leg and current price on Google Flights.",
         "",
     ]
+    manual = list(manual_checks(cfg, today))
+    if manual:
+        out += ["<details><summary>Check failed searches on Google Flights</summary>", "",
+                "Up to six searches from this scan. Prices are unconfirmed.", ""]
+        out += [f"- [{cell(label)}]({href})" for label, href in manual]
+        out += ["", "</details>", ""]
     failed = _failed_quotes(cfg, today)
     if failed:
         out += [f"<details><summary>Failed rechecks · {len(failed)} unverified prices</summary>", "",

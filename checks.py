@@ -93,6 +93,7 @@ def summarize(checks, stopped, now, previous):
         "skipped": counts["skipped"], "stopped": stopped,
         "retries": sum(max(0, c.attempts - 1) for c in checks),
         "issues": dict(Counter(c.issue for c in checks if c.status == "error")),
+        "failed_dates": [c.key for c in checks if c.status == "error"][:6],
         "last_attempt": stamp,
         "last_success": stamp if status == "Healthy" else previous.get("last_success"),
         "last_fare": stamp if counts["priced"] else previous.get("last_fare"),

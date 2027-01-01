@@ -39,6 +39,7 @@ A valid answer includes a fare, an explicit empty result or all priced results f
 - `data/prices.csv` keeps observed fares for 60 days. Changes to airline preferences affect rankings and comparisons without deleting history.
 - `data/checks.csv` records all planned lookups, including skipped dates, retry counts and final error categories. It is created on the first new scan and keeps at least 14 days. Earlier scans did not record individual outcomes.
 - A completed no-match or filtered check retires that quote immediately. A failed recheck moves a recent quote to a separate unverified list, outside the digest and rankings. A skipped search leaves the previous result alone.
+- **Check failed searches on Google Flights** reopens up to six failed date combinations in your browser. Each link is a search with no confirmed price.
 - The original 30-day median needs 15 distinct date combinations per airport and trip type. It compares different dates. One-way prices appear in the index when there is no eligible return quote.
 
 ## Setup (about 15 minutes)

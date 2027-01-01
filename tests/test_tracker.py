@@ -90,6 +90,18 @@ class TrackingTests(unittest.TestCase):
         _, batch, _ = self.collect([SEOUL], [t.SearchError("network")] * 3)
         self.assertEqual((self.fn.call_count, batch[0].status), (2, "error"))
 
+    def test_manual_links_cover_actual_failures_only(self):
+        _, batch, stopped = self.collect([SEOUL, PHUKET, ROME], [QUOTE, t.SearchError("verification")])
+        self.cfg["_health"] = summarize(batch, stopped, NOW, {})
+        links = list(t.manual_checks(self.cfg, TODAY))
+        self.assertEqual(len(links), 1)
+        label, url = links[0]
+        self.assertIn("Phuket", label)
+        self.assertIn("09 Apr 2027", label)
+        self.assertTrue(url.startswith("https://www.google.com/travel/flights/search?"))
+        self.assertIn("curr=SGD", url)
+        self.assertEqual(list(t.manual_checks(self.cfg, date(2027, 4, 3))), [])
+
     def test_repeated_errors_record_all_skips_and_preserve_success_time(self):
         found, batch, reason = self.collect([SEOUL] * 12, [QUOTE] + [t.SearchError("parse")] * 6)
         self.assertEqual((len(found), self.fn.call_count), (1, 7))
