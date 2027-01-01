@@ -14,6 +14,14 @@ const config = {key, trips: [trip], prefs: {
   homeLag: 1, favorites: ["AAA"], holidays: ["2031-04-02"],
   blocked: [{start: "2031-04-03", end: "2031-04-04"}], buffer: 0
 }};
+test("local travel links are validated independently and cannot inject owner credentials", () => {
+  const encode = t => Buffer.from(JSON.stringify(t)).toString("base64url");
+  assert.deepEqual(Vault.unpackPlan(encode(trip)), {...trip,type:"rt"});
+  for (const invalid of [{...trip, key}, {...trip, airports:["SIN"]}, {...trip, min:40},
+                         {...trip, party:0}, {...trip, name:""}, {...trip, end:"2040-03-01"}]) {
+    assert.throws(() => Vault.unpackPlan(encode(invalid)));
+  }
+});
 const today = "2031-03-15", at = "2031-03-13T21:00:00+00:00";
 const later = "2031-03-14T00:00:00+00:00";
 const row = {watch: 0, dest: "AAA-BBB", trip: "rt", checked_at: at, depart: "2031-03-20",
