@@ -9,12 +9,18 @@ on:
         default: false
   push:
     paths:
+      - 'web/**'
+      - '**.js'
+      - 'data/watches.sealed'
       - '**.py'
       - 'config.toml'
       - 'requirements.txt'
       - '.github/workflows/tests.yml'
   pull_request:
     paths:
+      - 'web/**'
+      - '**.js'
+      - 'data/watches.sealed'
       - '**.py'
       - 'config.toml'
       - 'requirements.txt'
@@ -37,6 +43,7 @@ jobs:
           cache: pip
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
+      - run: node --test tests/*.test.js
       - run: python tracker.py --dashboard
       - name: Check the live source without credentials
         if: >-

@@ -5,3 +5,6 @@ selectolax==1.0.2
 protobuf==7.37.1
 typing-extensions==4.16.0
 certifi
+tzdata
+cryptography>=46,<52
+PyNaCl==1.6.2

@@ -1,6 +1,27 @@
-# SIN cheap flight tracker · v1.2
+# Flightbook · Singapore flight tracker V3
 
-A free tracker that checks Google Flights fares out of Singapore every 8 hours on GitHub's servers, so your laptop can stay off. It keeps a dashboard of the 3 cheapest fares for each destination and messages you on Telegram when it spots a deal.
+The [mobile dashboard](https://nchh18.github.io/flight-tracker/) compares Google Flights quotes from Singapore. Scans run every eight hours on GitHub Actions. No laptop is required.
+
+## Using the dashboard
+
+- **Discover** ranks recent quotes. Personal fit combines history (30%), Singapore leave efficiency (25%), budget (20%), outbound convenience (15%) and favourite airports (10%). Missing factors drop out and the remaining weights rescale. Historical percentiles require 15 earlier, distinct travel-date pairs for the same route, party, cabin and stop count, within similar travel seasons, booking lead times and trip lengths. Lower percentiles are cheaper. The optional Sunday Telegram shortlist uses default weights and only adequately sampled public returns.
+- **My trips** accepts exact dates or a flexible departure window, a range of nights, different arrival and departure airports, a home deadline, passenger count, target, bag request, carrier and stop limit. Search suggestions optimise leave without claiming a price. Check airport transfers separately. Prices for a party are divided by passenger count for display. Confirm taxes, bags, totals and both legs before booking.
+- **Explore** filters current fares. **History** compares the same dates or a whole route and shows observed daily lows. Historical prices are not evidence of availability.
+- **Preferences** lets you adjust weights, enter favourite airports, block exams and projects, allow study time, and select same-day or overnight arrival. Leave counts weekdays including departure and arrival less [2027 Singapore holidays](https://www.mom.gov.sg/newsroom/press-releases/2026/0618-public-holidays-for-2027). Enter employer days off or later holidays manually.
+
+### Private watches
+
+Saving a trip stores it in the current browser. **Schedule** prepares a private `TRACKER_TRIPS` Actions secret for unattended return searches. Copy it only into the repository's Actions secrets. A new secret overrides the sealed schedule. Keep the same archive key when editing an existing schedule. An owner link ending in `#watch=<archive-key>` opens the encrypted results on another trusted device. Anyone with the link can read the archive. The page removes the fragment and stores the key in local browser storage. Disconnect to forget it. Use only trusted devices and a trusted GitHub Pages origin.
+
+For deployment without a new secret, the trusted main-branch job publishes a public recipient key in `data/watch.pub`. The job derives a separate recipient key with HKDF from `TRACKER_WATCH_SECRET` if configured, otherwise the existing high-entropy bot token. Only the runner needs that secret. `watch_key.seal(root, config)` locally seals the JSON settings to the public key with libsodium. Commit only `data/watches.sealed` and the encrypted snapshot. Repository write access governs schedule changes. After rotating the runner secret, regenerate the recipient key and reseal the settings with the original archive key, or set the private Actions secret directly. Access to the runner secret can expose past sealed configurations.
+
+At most a third of a batch, capped at 12, goes to priority watches. Their return flights must be within 355 days. Private prices, checks and detailed observations are in `docs/watches.bin` under AES-GCM. Public logs include only status and aggregate counts for those rows. The dashboard reads current data from main when bot commits have not refreshed Pages. Telegram receives private target hits and new lows through the configured chat. Verify the chat is private before activating watches.
+
+### Research data for V4
+
+The two-year rolling archive starts with existing observations. No missing history is invented. Monthly JSON Lines files contain public query outcomes, lead time, length, search constraints, fare distribution, nonstop price, and up to three outbound options including segments, local times, durations, layovers and emissions when available. One discovery slot rotates through 7-, 14- and 30-day repeat observations where possible. Errors do not establish availability. There is no trained forecast yet. Retention applies to current files. Git history can retain older versions, including ciphertext.
+
+Run `python -m unittest discover -s tests` and `node --test tests/*.test.js`, then `python tracker.py --dashboard` to rebuild the production files from `web/`. The main-branch job builds the site using the public discovery history. Keep local experiments separate. The classic HTML and Markdown summaries remain available.
 
 **Destinations:**
 
@@ -13,7 +34,7 @@ Departures start two weeks ahead. During recovery the last flight must fall with
 
 **What you get:**
 
-- **Dashboard.** It shows the 3 cheapest fares per destination, the cheapest fare in each city, and how each compares with the usual price. Tap a fare to open it in Google Flights.
+- **Classic dashboard.** It shows the 3 cheapest fares per destination, the cheapest fare in each city, and how each compares with the usual price. Tap a fare to open it in Google Flights.
 - **Telegram alerts.** You get one when a fare is at least 25% below what that route usually costs, or under a target price you set. You also get a short daily summary.
 
 ## How it works
@@ -36,7 +57,7 @@ A valid answer includes a fare, an explicit empty result or all priced results f
 
 ### v1.2 · Quote history and display
 
-- `data/prices.csv` keeps observed fares for 60 days. Changes to airline preferences affect rankings and comparisons without deleting history.
+- `data/prices.csv` keeps observed fares for two calendar years. Changes to airline preferences affect rankings and comparisons without deleting history.
 - `data/checks.csv` records all planned lookups, including skipped dates, retry counts and final error categories. It is created on the first new scan and keeps at least 14 days. Earlier scans did not record individual outcomes.
 - A completed no-match or filtered check retires that quote immediately. A failed recheck moves a recent quote to a separate unverified list, outside the digest and rankings. A skipped search leaves the previous result alone.
 - **Check failed searches on Google Flights** reopens up to six failed date combinations in your browser. Each link is a search with no confirmed price.

@@ -13,6 +13,8 @@ scan_sizes = [6, 12, 24, 48, 96, 179]
 healthy_runs_to_expand = 2
 # Avoid searches beyond typical advance booking windows during recovery.
 recovery_horizon_days = 330
+# For watchlists, include early inventory as it opens. This also caps the return leg.
+watch_horizon_days = 355
 
 [dashboard]
 top_n = 3              # fares shown per destination (and trip type)
@@ -89,8 +91,9 @@ max_alerts_per_run = 8
 digest_hour_sgt = 8
 digest_lookback_hours = 72
 
-# How long to keep price history (days).
-history_days = 60
+# Prices and detailed fare samples use a rolling two-calendar-year window.
+# The Sunday shortlist requires sufficient comparable returns.
+weekly_top = true
 
 # ---------------------------------------------------------------------------
 # Groups hold shared settings for their destinations; a destination's own
