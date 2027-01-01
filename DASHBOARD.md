@@ -1,6 +1,6 @@
 # Cheap fares from SIN
 
-Dashboard built 01 Jan 2027 23:42 SGT
+Dashboard built 01 Jan 2027 23:47 SGT
 
 > **Scan health · Unhealthy**<br>
 > 179 planned · 6 attempted · 0 answered · 0 fares · 6 errors · 173 skipped<br>
