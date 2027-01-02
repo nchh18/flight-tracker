@@ -59,8 +59,27 @@ def _is_verification(page, url: str) -> bool:
     return False
 
 
-def _normalise_optional_data(script: str) -> str | None:
-    """Adapt two optional fields only after the pinned parser fails.
+def _supply_empty_directory(payload: list) -> bool:
+    """parse_js:60 reads this search-wide index before inspecting the fares."""
+    block = payload[7] if len(payload) > 7 else None
+    if block is not None and not isinstance(block, list):
+        return False
+    block = block or []
+    directory = block[1] if len(block) > 1 else None
+    if directory is not None and (not isinstance(directory, list) or len(directory) >= 2):
+        return False
+    if len(payload) < 4 or not any(group and group[0] for group in payload[2:4]):
+        # An incomplete response must never retire an existing quote.
+        raise SearchError("parse", f"No usable fare groups or directory ({len(payload)} fields).")
+    payload.extend([None] * (8 - len(payload)))
+    block.extend([None] * (2 - len(block)))
+    payload[7] = block
+    block[1] = [directory[0] if directory else [], []]
+    return True
+
+
+def _normalise_optional_data(script: str) -> tuple[str, bool] | None:
+    """Adapt optional fields only after the pinned parser fails.
 
     Never drop an itinerary or infer prices, flight details or the carrier
     directory. The same parser must still accept the entire result.
@@ -80,6 +99,7 @@ def _normalise_optional_data(script: str) -> str | None:
         return None
     # parse_js splits on the last comma, which can be inside sideChannel.
     changed = "," in tail[1:]
+    directory_missing = script.lstrip().startswith("AF_initDataCallback(") and _supply_empty_directory(payload)
     for section in payload[2:4]:
         if not section:
             continue
@@ -96,8 +116,9 @@ def _normalise_optional_data(script: str) -> str | None:
                 extras = extras or []
                 flight[22] = extras + [None] * (9 - len(extras))
                 changed = True
-    if changed:
-        return "data:" + json.dumps(payload, separators=(",", ":"), allow_nan=False) + ",sideChannel:{}"
+    if changed or directory_missing:
+        adapted = "data:" + json.dumps(payload, separators=(",", ":"), allow_nan=False) + ",sideChannel:{}"
+        return adapted, directory_missing
     return None
 
 
@@ -108,6 +129,7 @@ def _parse_script(script: str):
         raise SearchError("parse", "Fare script has no data marker.")
     if script.lstrip().startswith("AF_initDataCallback(") and not script.rstrip().endswith(("});", "})")):
         raise SearchError("parse", "Truncated fare callback.")
+    directory_missing = False
     try:
         results = parse_js(script)
     except (IndexError, TypeError, json.JSONDecodeError):
@@ -115,12 +137,13 @@ def _parse_script(script: str):
         normalised = _normalise_optional_data(script)
         if normalised is None:
             raise
-        script = normalised
+        script, directory_missing = normalised
         results = parse_js(script)
-        print("Parsed fare callback after normalising optional metadata locally.")
-    if not results and not _explicitly_empty(script):
+        if not directory_missing:
+            print("Parsed fare callback after normalising optional metadata locally.")
+    if not results and (directory_missing or not _explicitly_empty(script)):
         raise SearchError("incomplete")
-    return results
+    return results, directory_missing
 
 
 def _explicitly_empty(script: str) -> bool:
@@ -130,7 +153,7 @@ def _explicitly_empty(script: str) -> bool:
     return any(group and group[0] == [] for group in payload[2:4])
 
 
-def _read_response(response):
+def _read_response(response, query):
     status = response.status_code
     if status == 429:
         raise SearchError("rate_limit")
@@ -152,7 +175,7 @@ def _read_response(response):
     if data is None:
         raise SearchError("parse", "Expected fare data script is missing.")
 
-    results = _parse_script(data.text())
+    results, directory_missing = _parse_script(data.text())
     if not results:
         return results
     priced = [fare for fare in results if type(fare.price) is int and fare.price > 0]
@@ -165,6 +188,17 @@ def _read_response(response):
             raise SearchError("incomplete", "Missing flight segments or carrier names.")
         if any(not isinstance(name, str) or not name.strip() for name in fare.airlines):
             raise SearchError("incomplete", "Missing carrier name.")
+        if directory_missing:
+            leg = query.flight_data[0]
+            if (fare.flights[0].from_airport.code != leg.from_airport.airport
+                    or fare.flights[-1].to_airport.code != leg.to_airport.airport
+                    or fare.flights[0].departure.date != tuple(map(int, leg.date.split("-")))):
+                raise SearchError("incomplete", "Cannot confirm route and departure without directory.")
+            if any(len(name) < 3 or re.fullmatch(r"[a-z0-9]{2}\d{1,4}", name)
+                   for name in map(_key, fare.airlines)):
+                raise SearchError("incomplete", "Cannot confirm carrier names without directory.")
+    if directory_missing:
+        print("Validated priced itineraries without the optional carrier directory.")
     return results
 
 
@@ -191,7 +225,7 @@ def fetch_results(query):
         timeout = isinstance(exc, (TimeoutError, PrimpTimeoutError)) or re.search(r"timed?\s*out", str(exc), re.I)
         raise SearchError("timeout" if timeout else "network") from None
     try:
-        return _read_response(response)
+        return _read_response(response, query)
     except SearchError:
         raise
     except FlightsNotFound:
@@ -255,6 +289,8 @@ def airline_excluded(cfg: dict, airlines: str, *, metadata=None) -> bool:
         return True
     if metadata is None:
         return False
+    if not metadata.airlines and any(len(_key(n)) == 2 for n in cfg["search"]["exclude_airlines"]):
+        raise SearchError("incomplete", "Missing carrier directory for code exclusions.")
     actual = {_key(name) for name in names}
     return any(
         _key(entry.name) in actual and matcher.fullmatch(_fold(entry.code))

@@ -1,12 +1,15 @@
 """Offline checks using the installed fast-flights parser and synthetic data."""
 
+from datetime import date
 import json
 import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import primp
+from fast_flights.parser import parse_js
 
+import tracker
 from fare_source import SearchError, airline_excluded, fetch_results
 
 
@@ -63,6 +66,51 @@ class SourceTests(unittest.TestCase):
         for best, other in (([[itinerary(500)]], None), (None, [[itinerary(500)]])):
             with self.subTest(best=bool(best)):
                 self.assertEqual(self.search(page(best, other))[0].price, 500)
+
+    def short_page(self, best, other=None, tail=()):
+        body = page(best, other)
+        head, data = body.split("data:", 1)
+        raw, suffix = data.split(", sideChannel:", 1)
+        return head + "data:" + json.dumps(json.loads(raw)[:4] + list(tail)) + ", sideChannel:" + suffix
+
+    def test_optional_directory_index_error_preserves_both_groups_and_filters(self):
+        cfg = tracker.load_config()
+        self.query = tracker.build_query(cfg, "ICN", date(2027, 4, 2), None)
+        row = itinerary(450, "Singapore Airlines")
+        row[0].pop()  # optional emissions are absent as well
+        for tail in ([], [None] * 3 + [[]], [None] * 3 + [[None, []]]):
+            with self.subTest(tail=tail):
+                body = self.short_page([[itinerary(110, "Scoot")]], [[row]], tail)
+                with self.assertRaises(IndexError):
+                    parse_js(body)
+                self.get.reset_mock()
+                fares = self.search(body)
+                self.get.assert_called_once()
+                self.assertEqual([f.price for f in fares], [110, 450])
+                self.assertEqual(fares.metadata.airlines, [])
+                with patch("tracker.fetch_results", return_value=fares):
+                    best = tracker.search_cheapest(cfg, "ICN", date(2027, 4, 2), None)
+                    self.assertEqual(best, (450, "Singapore Airlines", 0))
+                    code_cfg = {"search": {**cfg["search"], "exclude_airlines": ["XY"]}}
+                    with self.assertRaises(SearchError):
+                        tracker.search_cheapest(code_cfg, "ICN", date(2027, 4, 2), None)
+
+    def test_missing_directory_never_retires_a_quote_or_hides_a_challenge(self):
+        for group in (None, [None], [[]]):
+            self.check_error("parse", body=self.short_page(group))
+        body = self.short_page([[itinerary(430)]])
+        self.check_error("verification", body="<title>Verifying...</title>" + body)
+        self.check_error("parse", body=body.replace("sideChannel: {}});", "sideChannel: {"))
+        self.check_error("incomplete", body=self.short_page([[itinerary(None)]]))
+
+    def test_missing_directory_requires_matching_route_date_and_named_carrier(self):
+        self.query = tracker.build_query(tracker.load_config(), "ICN", date(2027, 4, 2), None)
+        for index, value in ((3, "BKK"), (6, "KIX"), (20, [2027, 4, 3])):
+            row = itinerary(510)
+            row[0][2][0][index] = value
+            self.check_error("incomplete", body=self.short_page([[row]]))
+        for name in ("", "XY", "TR123"):
+            self.check_error("incomplete", body=self.short_page([[itinerary(230, name)]]))
 
     def test_missing_emissions_do_not_discard_prices_or_carrier_directory(self):
         for extras, expected in ((None, None), ([], None), ([None] * 7 + [321], 321), ("omitted", None)):
