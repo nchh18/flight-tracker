@@ -1,11 +1,11 @@
 # Cheap fares from SIN
 
-Dashboard built 02 Jan 2027 00:45 SGT
+Dashboard built 02 Jan 2027 14:37 SGT
 
 > **Scan health · Unhealthy**<br>
-> 6 planned · 2 attempted · 0 answered · 0 fares · 2 errors · 4 skipped<br>
-> Unrecognised response (1) · Google requested verification or restricted access (1)<br>
-> Last attempt 02 Jan 2027 00:45 SGT · Last healthy scan unknown · Latest fare 31 Dec 2026 14:38 SGT
+> 6 planned · 3 attempted · 0 answered · 0 fares · 3 errors · 3 skipped<br>
+> Unrecognised response (2) · Google requested verification or restricted access (1)<br>
+> Last attempt 02 Jan 2027 14:37 SGT · Last healthy scan unknown · Latest fare 31 Dec 2026 14:38 SGT
 
 Fares for 1 adult in economy, seen in the last 7 days. Return prices cover both directions. Airlines and stops describe only the outbound flight. Check the return leg and current price on Google Flights.
 
@@ -13,8 +13,9 @@ Fares for 1 adult in economy, seen in the last 7 days. Return prices cover both 
 
 Up to six searches from this scan. Prices are unconfirmed.
 
-- [Seoul (ICN) · Return · 20 Sep 2027 – 27 Sep 2027](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDktMjBqBRIDU0lOcgUSA0lDThoaEgoyMDI3LTA5LTI3agUSA0lDTnIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&tfu=EgQIABABIgA&curr=SGD)
-- [Fukuoka (FUK) · Return · 30 May 2027 – 06 Jun 2027](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDUtMzBqBRIDU0lOcgUSA0ZVSxoaEgoyMDI3LTA2LTA2agUSA0ZVS3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&tfu=EgQIABABIgA&curr=SGD)
+- [Auckland (AKL) · Return · 26 Mar 2027 – 05 Apr 2027](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMjZqBRIDU0lOcgUSA0FLTBoaEgoyMDI3LTA0LTA1agUSA0FLTHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&tfu=EgQIABABIgA&curr=SGD)
+- [Oslo (OSL) · One-way · 27 Nov 2027](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMTEtMjdqBRIDU0lOcgUSA09TTEIBAUgBiAEBmAEC&hl=en&tfu=EgQIABABIgA&curr=SGD)
+- [Hong Kong (HKG) · Return · 15 Aug 2027 – 19 Aug 2027](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMTVqBRIDU0lOcgUSA0hLRxoaEgoyMDI3LTA4LTE5agUSA0hLR3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&tfu=EgQIABABIgA&curr=SGD)
 
 </details>
 
