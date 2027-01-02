@@ -50,6 +50,7 @@ from fast_flights import FlightQuery, Passengers, create_query
 from checks import (ANSWERED, Check, adjust_volume, current_quotes, read_checks,
                     save_checks, scan_cap, scan_summary, summarize)
 from fare_source import SearchError, airline_excluded, fetch_results
+import backup_scan
 import private_trips
 import research
 import site_data
@@ -1342,15 +1343,21 @@ def initial_health(state, history):
 def health_notice(health):
     issues = ", ".join(f"{k.replace('_', ' ')} × {n}" for k, n in health["issues"].items())
     if any(k in health["issues"] for k in ("verification", "rate_limit", "blocked")):
-        action = "The fare source restricted access. Searches paused until the next scan."
+        action = "Google restricted access. Google searches paused until the next scan."
     elif health["stopped"]:
         action = "The scan ended early. The next scan will start at reduced volume."
     elif health["status"] == "Unhealthy":
         action = "The daily digest is paused. Check the source and recent logs."
     else:
         action = "Some searches were unavailable. Check the fare timestamps."
+    backup = health.get("backup")
+    note = ""
+    if backup:
+        note = (f"WhentoFly · {backup['requests']} requests · {backup['fresh']} fresh offers · "
+                f"{backup['cached']} withheld · {backup['errors']} errors"
+                + (" · limited" if backup["limited"] else ""))
     return "\n".join(filter(None, [
-        "⚠️ <b>Flight tracker</b>", esc(scan_summary(health)), esc(issues), action,
+        "⚠️ <b>Flight tracker</b>", esc(scan_summary(health)), esc(issues), action, note,
     ]))
 
 
@@ -1414,7 +1421,7 @@ def _run(args, now: datetime | None) -> int:
             log(f"Could not send Telegram message ({type(e).__name__}).")
             return False
 
-    failed = watch_error = False
+    failed = watch_error = backup_error = False
     if search_due:
         if not args.dry_run:
             trim_log()
@@ -1483,6 +1490,11 @@ def _run(args, now: datetime | None) -> int:
                 except Exception:
                     watch_error = True
                     log("Encrypted watch update failed. Previous snapshot preserved.")
+            if backup_scan.due(cfg, args, health):
+                enabled = get_secret("TELEGRAM_BOT_TOKEN") and get_secret("TELEGRAM_CHAT_ID")
+                backup_error = not backup_scan.run(
+                    cfg, ROOT, plan[len(priority):], batch, state,
+                    notify if enabled else None, save_state, sleep, log)
             research.archive(ROOT, cfg["_research"], now)
             cfg["_archive"] = history
             write_dashboards(cfg, visible, now, today, base)
@@ -1493,6 +1505,9 @@ def _run(args, now: datetime | None) -> int:
         # Do not lose a new target hit merely because another query failed.
         # On an interrupted/unhealthy scan disable all relative-price triggers.
         deals = find_deals(cfg, found, {} if failed else base, alerted)
+        if health.get("backup"):
+            remaining = int(a.get("max_alerts_per_run", 8)) - health["backup"]["sent"]
+            deals = deals[:max(0, remaining)]
         coverage = f"<i>Partial scan · {health['completed']}/{health['planned']} answered</i>\n\n" if failed else ""
         if deals and notify(coverage + format_deals(cfg, deals, today)):
             for d in deals:
@@ -1524,7 +1539,7 @@ def _run(args, now: datetime | None) -> int:
         log("Dry run: no prices, state or dashboards saved.")
     else:
         save_state(state)
-    return 1 if (failed or watch_error or not telegram_ok) else 0
+    return 1 if (failed or watch_error or backup_error or not telegram_ok) else 0
 
 
 def main() -> int:

@@ -64,6 +64,29 @@ class SiteDataTests(unittest.TestCase):
         self.assertIn("2027-02-08", data["holidays"])
         self.assertEqual(data["today"], "2027-01-01")
 
+    def test_backup_exposes_only_counts_and_never_changes_primary_health_or_history(self):
+        counts = dict(requests=3, fresh=2, cached=5, filtered=4, errors=1, sent=1, limited=1)
+        self.cfg["_health"].update(status="Unhealthy", completed=0, found=0, stopped="verification",
+                                   backup={**counts, "price": 599, "book_url": "private link",
+                                           "routes": ["private airport"], "raw": {"target": 400}})
+        html, data = self.render([], [])
+        self.assertNotIn("private", html)
+        self.assertEqual(data["health"], {"status": "Unhealthy", "completed": 0, "found": 0,
+                                          "stopped": "verification", "backup": counts})
+        self.assertEqual(data["fares"], [])
+        self.assertEqual(json.loads(gzip.decompress(base64.b64decode(data["archive"]))), [])
+
+    def test_backup_malformed_counts_and_legacy_snapshots(self):
+        self.cfg["_health"] = {"backup": {"requests": 0, "errors": 2, "fresh": "private",
+                                          "cached": -1, "filtered": ["private"], "sent": True, "limited": 2}}
+        html, data = self.render([], [])
+        self.assertNotIn("private", html)
+        self.assertEqual(data["health"], {"backup": {"requests": 0, "errors": 2}})
+        for health in (None, {}, {"backup": {}}, {"backup": "private"}, {"backup": {"sent": 1.2}}):
+            with self.subTest(health=health):
+                self.cfg["_health"] = health
+                self.assertEqual(self.render([], [])[1]["health"], {})
+
     def test_history_is_complete_while_only_recent_future_offers_appear(self):
         old = replace(self.fare, checked_at=self.now - timedelta(days=500), price=599)
         today = replace(self.fare, depart=self.today)
