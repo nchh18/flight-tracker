@@ -1195,10 +1195,13 @@ def telegram_api(method: str, payload: dict | None = None) -> dict:
     )
     try:
         with urllib.request.urlopen(req, timeout=30, context=SSL_CTX) as r:
-            return json.loads(r.read())
+            response = json.loads(r.read())
     except urllib.error.HTTPError as e:
-        detail = e.read().decode(errors="replace")
-        raise RuntimeError(f"Telegram {method} failed ({e.code}): {detail}") from None
+        raise RuntimeError(f"Telegram {method} failed (HTTP {e.code}).") from None
+    # A successful HTTP exchange alone must not advance alert or digest state.
+    if not isinstance(response, dict) or response.get("ok") is not True:
+        raise RuntimeError(f"Telegram did not acknowledge {method}.")
+    return response
 
 
 def visible_len(text: str) -> int:
@@ -1237,6 +1240,7 @@ def send_message(text: str, dry_run: bool = False) -> bool:
             "sendMessage",
             {"chat_id": chat, "text": chunk, "parse_mode": "HTML", "link_preview_options": {"is_disabled": True}},
         )
+    log("Telegram API accepted all message chunks.")
     return True
 
 
@@ -1497,6 +1501,8 @@ def _run(args, now: datetime | None) -> int:
     digest_fresh = hours_since(health.get("last_attempt"), now) < 24
     if (digest_due and visible and digest_fresh and health["status"] in {"Healthy", "Degraded"}
             and not health.get("stopped")):
+        if not search_due:
+            print("Digest only. No fare search due.")
         run_info = f"Last search: {state.get('last_run_summary', 'none yet')}"
         if notify(format_digest(cfg, visible, now, today, base, run_info)):
             state["last_digest"] = today.isoformat()
@@ -1508,6 +1514,11 @@ def _run(args, now: datetime | None) -> int:
                         lines.append(f"{link(cfg, o, o.dest)} · {fmt_dates(o, today)} · {money(cfg, o.price)}"
                                      f" · {leave} leave days · {score}/100 · percentile {percentile}")
                     notify("\n".join(lines))
+    elif not search_due:
+        # A delayed schedule can land inside the minimum gap after a failed
+        # scan. An outstanding but ineligible digest is still a no-op.
+        print(f"Nothing due yet (last search {hours_since(state.get('last_run'), now):.1f}h ago, digest paused).")
+        return 0
 
     if args.dry_run:
         log("Dry run: no prices, state or dashboards saved.")

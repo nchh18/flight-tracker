@@ -27,7 +27,8 @@ def page(best=None, other=None):
     payload = [None] * 8
     payload[2], payload[3] = best, other
     payload[7] = [None, [[], [["XY", "Example Airways"], ["UO", "Hong Kong Express"]]]]
-    return f'<script class="ds:1">data:{json.dumps(payload)},ignored</script>'
+    return ('<script class="ds:1">AF_initDataCallback({key:"ds:1",data:'
+            + json.dumps(payload) + ', sideChannel: {}});</script>')
 
 
 class SourceTests(unittest.TestCase):
@@ -63,6 +64,60 @@ class SourceTests(unittest.TestCase):
             with self.subTest(best=bool(best)):
                 self.assertEqual(self.search(page(best, other))[0].price, 500)
 
+    def test_missing_emissions_do_not_discard_prices_or_carrier_directory(self):
+        for extras, expected in ((None, None), ([], None), ([None] * 7 + [321], 321), ("omitted", None)):
+            with self.subTest(extras=extras):
+                self.get.reset_mock()
+                row = itinerary(450)
+                if extras == "omitted":
+                    row[0].pop()
+                else:
+                    row[0][22] = extras
+                other = itinerary(None)
+                other[0][22] = None
+                fares = self.search(page([[other, itinerary(520)]], [[row]]))
+                self.get.assert_called_once()
+                self.assertEqual([f.price for f in fares], [None, 520, 450])
+                self.assertEqual(fares[1].carbon.emission, 100)
+                self.assertEqual(fares[2].carbon.emission, expected)
+                self.assertIsNone(fares[2].carbon.typical_on_route)
+                self.assertTrue(airline_excluded(config("XY"), "Example Airways", metadata=fares.metadata))
+
+    def test_callback_with_side_channel_containing_commas(self):
+        for group, expected in (([[itinerary(450)]], [450]), ([[]], [])):
+            body = page(group).replace("sideChannel: {}", 'sideChannel: {"a":1,"b":[2,3]}')
+            self.assertEqual([f.price for f in self.search(body)], expected)
+            self.check_error("parse", body=body.replace("[2,3]", "[2,"))
+
+    def test_no_recovery_from_truncated_or_error_responses(self):
+        row = itinerary(450)
+        row[0][22] = None
+        for group in ([[row]], [[itinerary(450)]], [[]]):
+            self.check_error("parse", body=page(group).replace("sideChannel: {}});", "sideChannel: {"))
+            self.check_error("incomplete", body=page(group).replace("sideChannel: {}", "errorHasStatus:true"))
+
+    def test_missing_emissions_never_mask_invalid_essential_fields(self):
+        row = itinerary(450)
+        row[0][22] = None
+        row[0][1] = []
+        self.check_error("incomplete", body=page([[row]]))
+        row[0][1] = ["Example Airways"]
+        row[0][2] = []
+        self.check_error("incomplete", body=page([[row]]))
+        row = itinerary(None)
+        row[0][22] = None
+        self.check_error("incomplete", body=page([[row]]))
+
+    def test_safe_parser_diagnostics_distinguish_json_and_schema(self):
+        for body, stage in (('<script class="ds:1">data:PRIVATE,ignored</script>', "JSON"),
+                            ('<script class="ds:1">data:["PRIVATE"],ignored</script>', "parse_js:")):
+            with self.assertRaises(SearchError) as failure:
+                self.search(body)
+            self.assertEqual(failure.exception.kind, "parse")
+            self.assertIn(stage, str(failure.exception))
+            self.assertNotIn("PRIVATE", str(failure.exception))
+            self.assertFalse(failure.exception.retryable)
+
     def test_only_explicit_empty_group_is_a_no_match(self):
         self.assertEqual(self.search(page([[]], None)), [])
         self.assertEqual(self.search(page(None, [[]])), [])
@@ -90,6 +145,13 @@ class SourceTests(unittest.TestCase):
                 self.check_error("verification", body=body)
         self.check_error("verification", url="https://www.google.com/sorry/index?PRIVATE", status=403)
         self.check_error("verification", url="https://consent.google.com/m?PRIVATE")
+
+    def test_visible_verification_takes_precedence_over_embedded_fare_data(self):
+        body = page([[itinerary(450)]])
+        message = "Our systems have detected unusual traffic from your computer network."
+        self.check_error("verification", body=body + "<p>" + message + "</p>")
+        self.get.assert_called_once()
+        self.assertEqual(self.search(body + "<script>" + message + "</script>")[0].price, 450)
 
     def test_status_and_body_classification(self):
         self.check_error("rate_limit", status=429, body="PRIVATE")

@@ -188,6 +188,59 @@ class TrackingTests(unittest.TestCase):
             for mock in (telegram, checks, history, state, dashboard):
                 mock.assert_not_called()
 
+    def test_schedule_inside_gap_distinguishes_paused_digest_from_digest_only(self):
+        scheduled = args()
+        scheduled.force = scheduled.force_digest = False
+        last = (NOW - timedelta(hours=2)).isoformat()
+        state = {"last_run": last, "health": {"last_attempt": last, "status": "Unhealthy",
+                                               "stopped": "verification"}}
+        with (patch.object(t, "load_state", return_value=state),
+              patch.object(t, "load_history", return_value=[observation()]),
+              patch.object(t, "read_checks", return_value=[]),
+              patch.object(t, "save_state") as save,
+              patch.object(t, "run_searches") as scan,
+              patch.object(t, "send_message", return_value=True) as send,
+              patch("builtins.print") as output):
+            self.assertEqual(t._run(scheduled, NOW), 0)
+            self.assertIn("Nothing due yet", output.call_args.args[0])
+            save.assert_not_called()
+            send.assert_not_called()
+            self.assertNotIn("last_digest", state)
+
+            state["health"].update(status="Healthy", stopped="")
+            self.assertEqual(t._run(scheduled, NOW), 0)
+            self.assertIn("Digest only", output.call_args.args[0])
+            send.assert_called_once()
+            save.assert_called_once()
+            self.assertEqual(state["last_digest"], TODAY.isoformat())
+            self.assertEqual(state["last_run"], last)
+            scan.assert_not_called()
+
+    def test_digest_state_waits_for_positive_telegram_acknowledgement(self):
+        scheduled = args()
+        scheduled.force = scheduled.force_digest = False
+        last = (NOW - timedelta(hours=2)).isoformat()
+        state = {"last_run": last, "health": {"last_attempt": last, "status": "Healthy"}}
+        with (patch.object(t, "load_state", return_value=state),
+              patch.object(t, "load_history", return_value=[observation()]),
+              patch.object(t, "read_checks", return_value=[]),
+              patch.object(t, "save_state"),
+              patch.object(t, "run_searches") as scan,
+              patch.object(t, "get_secret", return_value="dummy"),
+              patch.object(t.urllib.request, "urlopen") as request,
+              patch("builtins.print")):
+            response = request.return_value.__enter__.return_value
+            for body in (b'{"ok":false,"description":"private error"}', b'{}', b'null'):
+                response.read.return_value = body
+                self.assertEqual(t._run(scheduled, NOW), 1)
+                self.assertNotIn("last_digest", state)
+                self.assertIn("Could not send Telegram", self.log.call_args.args[0])
+                self.assertNotIn("private error", str(self.log.mock_calls))
+            response.read.return_value = b'{"ok":true,"result":{"message_id":42}}'
+            self.assertEqual(t._run(scheduled, NOW), 0)
+            self.assertEqual(state["last_digest"], TODAY.isoformat())
+            scan.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()
