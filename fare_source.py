@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import traceback
 import unicodedata
 from functools import lru_cache
 from urllib.parse import urlsplit
@@ -44,9 +45,82 @@ def _is_verification(page, url: str) -> bool:
         ("verifying", "verify you", "are you a robot", "before you continue", "unusual traffic")
     ):
         return True
-    return page.css_first(
+    if page.css_first(
         'form#captcha-form, .g-recaptcha, iframe[src*="/recaptcha/"], form[action*="/sorry/"]'
-    ) is not None
+    ) is not None:
+        return True
+    # A challenge may also include a data script. Ignore JS strings that
+    # describe the challenge on an otherwise normal results page.
+    if "unusual" in page.text().casefold():
+        visible = page.clone()
+        visible.strip_tags(["script", "style", "template"])
+        words = visible.text(separator=" ", strip=True).casefold().split()
+        return "unusual traffic from your computer network" in " ".join(words)
+    return False
+
+
+def _normalise_optional_data(script: str) -> str | None:
+    """Adapt two optional fields only after the pinned parser fails.
+
+    Never drop an itinerary or infer prices, flight details or the carrier
+    directory. The same parser must still accept the entire result.
+    """
+    _, marker, raw = script.partition("data:")
+    if not marker:
+        return None
+    raw = raw.lstrip()
+    decoder = json.JSONDecoder()
+    payload, end = decoder.raw_decode(raw)
+    tail = raw[end:].strip()
+    match = re.match(r",\s*sideChannel\s*:\s*", tail)
+    if not isinstance(payload, list) or not match:
+        return None
+    side, stop = decoder.raw_decode(tail, match.end())
+    if not isinstance(side, dict) or tail[stop:].strip() not in ("});", "})"):
+        return None
+    # parse_js splits on the last comma, which can be inside sideChannel.
+    changed = "," in tail[1:]
+    for section in payload[2:4]:
+        if not section:
+            continue
+        for row in section[0] or []:
+            flight = row[0]
+            if not isinstance(flight, list) or len(flight) < 22:
+                return None
+            # fast-flights reads emissions at [22][7:9] unconditionally.
+            # Missing measurements must remain unknown in the archive.
+            if len(flight) == 22:
+                flight.append(None)
+            extras = flight[22]
+            if extras is None or (isinstance(extras, list) and len(extras) < 9):
+                extras = extras or []
+                flight[22] = extras + [None] * (9 - len(extras))
+                changed = True
+    if changed:
+        return "data:" + json.dumps(payload, separators=(",", ":"), allow_nan=False) + ",sideChannel:{}"
+    return None
+
+
+def _parse_script(script: str):
+    if re.search(r"""\berrorHasStatus["']?\s*:\s*true\b""", script):
+        raise SearchError("incomplete", "Fare source reported an unresolved search.")
+    if "data:" not in script:
+        raise SearchError("parse", "Fare script has no data marker.")
+    if script.lstrip().startswith("AF_initDataCallback(") and not script.rstrip().endswith(("});", "})")):
+        raise SearchError("parse", "Truncated fare callback.")
+    try:
+        results = parse_js(script)
+    except (IndexError, TypeError, json.JSONDecodeError):
+        # Local only. Never repeat a request to recover optional fields.
+        normalised = _normalise_optional_data(script)
+        if normalised is None:
+            raise
+        script = normalised
+        results = parse_js(script)
+        print("Parsed fare callback after normalising optional metadata locally.")
+    if not results and not _explicitly_empty(script):
+        raise SearchError("incomplete")
+    return results
 
 
 def _explicitly_empty(script: str) -> bool:
@@ -76,14 +150,10 @@ def _read_response(response):
 
     data = page.css_first(r"script.ds\:1")
     if data is None:
-        # Avoid matching challenge-related strings embedded in ordinary JS.
-        if "unusual traffic from your computer network" in page.text().casefold():
-            raise SearchError("verification")
         raise SearchError("parse", "Expected fare data script is missing.")
 
-    script = data.text()
-    results = parse_js(script)
-    if not results and _explicitly_empty(script):
+    results = _parse_script(data.text())
+    if not results:
         return results
     priced = [fare for fare in results if type(fare.price) is int and fare.price > 0]
     if not priced:
@@ -127,8 +197,15 @@ def fetch_results(query):
     except FlightsNotFound:
         # The library raises this for Google's generic errorHasStatus response.
         raise SearchError("incomplete", "Fare source reported an unresolved search.") from None
-    except Exception:
-        raise SearchError("parse") from None
+    except json.JSONDecodeError:
+        raise SearchError("parse", "Invalid JSON in the fare callback.") from None
+    except Exception as exc:
+        # Only static stage names, a numeric source line and a bounded type.
+        # Raw exception messages may include the entire response or URL.
+        kind = type(exc).__name__ if type(exc) in (IndexError, TypeError, ValueError, KeyError) else "unexpected"
+        frames = traceback.extract_tb(exc.__traceback__)
+        stage = next((f"parse_js:{f.lineno}" for f in frames if f.name == "parse_js"), "response")
+        raise SearchError("parse", f"Unrecognised fare format at {stage} ({kind}).") from None
 
 
 # Known variants in saved fares. These aliases only apply when the user
