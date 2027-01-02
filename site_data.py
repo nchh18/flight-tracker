@@ -21,6 +21,22 @@ _HEALTH_FIELDS = (
     "no_match", "skipped", "stopped", "retries", "issues", "last_attempt",
     "last_success", "last_fare",
 )
+_BACKUP_COUNTS = ("requests", "fresh", "cached", "filtered", "errors", "sent", "limited")
+
+
+def _public_health(health):
+    public = {key: health[key] for key in _HEALTH_FIELDS if key in health}
+    # Never publish raw provider data, booking links or private watch settings.
+    backup = health.get("backup")
+    if isinstance(backup, dict):
+        counts = {}
+        for key in _BACKUP_COUNTS:
+            value = backup.get(key)
+            if type(value) is int and value >= 0 and (key != "limited" or value <= 1):
+                counts[key] = value
+        if counts:
+            public["backup"] = counts
+    return public
 
 
 def _compact(obj):
@@ -95,7 +111,7 @@ def build(root, cfg, history, visible, now, today, names):
     archive = gzip.compress(_compact(rows).encode("ascii"), compresslevel=6, mtime=0)
     data.update(
         today=today.isoformat(), built=now.astimezone(timezone.utc).isoformat(),
-        health={k: health[k] for k in _HEALTH_FIELDS if k in health},
+        health=_public_health(health),
         names=names, holidays=SG_HOLIDAYS, archive=base64.b64encode(archive).decode("ascii"),
     )
     # Escape HTML delimiters in all untrusted strings, including closing script tags.

@@ -16,6 +16,12 @@ recovery_horizon_days = 330
 # For watchlists, include early inventory as it opens. This also caps the return leg.
 watch_horizon_days = 355
 
+[backup]
+# Only on a due scheduled scan on main with a Google source failure.
+whentofly = true
+# Eight lookup slots reserved per request, at most two requests per scan.
+daily_live_budget = 60
+
 [dashboard]
 top_n = 3              # fares shown per destination (and trip type)
 lookback_days = 7      # only show fares seen in the last N days

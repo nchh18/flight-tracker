@@ -125,6 +125,40 @@ class EncryptedRunTests(unittest.TestCase):
         self.assertEqual(t.load_state()["health"]["failed_dates"], [])
         self.assert_private()
 
+    def test_backup_cannot_turn_a_verification_stop_into_a_healthy_scan(self):
+        import whentofly
+
+        def lookup(cfg, s, counts):
+            self.assertEqual((s.dest, s.adults, s.target), ("ICN", 1, 600))
+            counts["fresh"] += 1
+            return whentofly.Quote(s, s.start, s.latest, 321, CARRIER, NOW,
+                                   "https://whentofly.io/book/sample")
+
+        env = dict(GITHUB_EVENT_NAME="schedule", GITHUB_REPOSITORY="nchh18/flight-tracker",
+                   GITHUB_REF="refs/heads/main", GITHUB_RUN_ATTEMPT="1",
+                   TELEGRAM_BOT_TOKEN=random_key(), TELEGRAM_CHAT_ID="fake")
+        args = SimpleNamespace(force=False, dry_run=False, limit=None, force_digest=False, no_delay=False)
+        plan = [("korea", "ICN", "rt", date(2027, 4, i), date(2027, 4, i + 7))
+                for i in range(1, 7)]
+        self.fetch.side_effect = t.SearchError("verification", CARRIER)
+        with patch.dict(os.environ, **env), patch.object(t, "choose_batch", return_value=plan), \
+                patch.object(t.time, "sleep"), patch.object(whentofly, "lookup", side_effect=lookup):
+            self.assertEqual(t._run(args, NOW), 1)
+            self.assertEqual(t._run(args, NOW), 0)  # nothing due
+        self.assertEqual(self.fetch.call_count, 1)
+        state = t.load_state()
+        h = state["health"]
+        self.assertEqual((h["planned"], h["attempted"], h["completed"], h["found"],
+                          h["skipped"], h["stopped"], h["last_fare"]), (6, 1, 0, 0, 5, "verification", None))
+        self.assertEqual((h["backup"]["fresh"], h["backup"]["sent"]), (2, 2))
+        self.assertEqual(t.scan_cap(t.load_config()["schedule"], state["volume"]), 6)
+        self.assertEqual(t.load_history(), [])
+        self.assertEqual(state["alerted"], {})
+        self.assertEqual(state["backup"]["reserved"], 16)
+        self.assertEqual(self.telegram.call_count, 3)  # two backup alerts and Google warning
+        self.assertNotIn("whentofly.io/book", self.output.getvalue())
+        self.assert_private()
+
     def test_wrong_runner_secret_fails_closed(self):
         os.environ["TRACKER_WATCH_SECRET"] = random_key()
         with self.assertRaises(ValueError):

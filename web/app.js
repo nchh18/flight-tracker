@@ -158,7 +158,7 @@
     return `<div class="hero">${art}<div class="eyebrow">${esc(label)}</div><h1>${esc(title)}</h1><p>${esc(description)}</p>${action}</div>`;
   }
   function health() {
-    const h = DATA.health,
+    const h = DATA.health || {},
       late = !h.last_attempt || now - Date.parse(h.last_attempt) > 16 * 3600000;
     const why =
       {
@@ -175,8 +175,16 @@
     if (!d.open) d.showModal();
     d.scrollTop = 0;
   }
+  function backupStatus(b) {
+    if (!b) return "";
+    const count = (n, label) =>
+      `${Number.isSafeInteger(n) && n >= 0 ? n : "–"} ${label}${n === 1 ? "" : "s"}`;
+    return `<h3>WhentoFly backup</h3>
+ <p>${count(b.requests, "request")} · ${count(b.fresh, "fresh offer")} · ${count(b.cached, "cached offer")} withheld · ${count(b.filtered, "offer")} filtered · ${count(b.errors, "error")}</p>
+ <p>${b.limited === 1 ? "Backup stopped at a usage limit. " : ""}Telegram accepted ${count(b.sent, "backup alert")}. These results do not change Google coverage or scan health. Backup prices and booking links stay private.</p>`;
+  }
   function status() {
-    const h = DATA.health;
+    const h = DATA.health || {};
     modal(
       "Scan details",
       `<p>Last healthy scan · ${stamp(h.last_success)}<br>Last fare in a scheduled scan · ${stamp(h.last_fare)}</p>
@@ -186,7 +194,8 @@
      .map(([name, n]) => name.replaceAll("_", " ") + " × " + n)
      .join(", "),
  )}</p>
- <p>Scans are scheduled for 00:17, 08:17 and 16:17 Singapore time. A verification challenge stops the scan. Older quotes remain visible for up to ${DATA.days} days unless a newer check fails or withdraws them.</p>
+ <p>Scans are scheduled for 00:17, 08:17 and 16:17 Singapore time. A verification challenge stops Google searches. Older quotes remain visible for up to ${DATA.days} days unless a newer check fails or withdraws them.</p>
+ ${backupStatus(h.backup)}
  ${
    DATA.pending.length
      ? "<h3>Failed rechecks</h3>" +

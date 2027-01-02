@@ -55,6 +55,37 @@ Each scan starts at the current limit. Two healthy scans in a row raise the limi
 
 A valid answer includes a fare, an explicit empty result or all priced results filtered out. Errors and skipped searches stay in the denominator. Stopped and unhealthy scans exit with a failure code while preserving data. They pause the digest and median alerts. Fresh target hits can still be sent with a partial-scan label. Telegram warnings are limited to one per Singapore day. Never store bot tokens in this repository.
 
+### Free backup alerts
+
+When Google has a source error, the first attempt of a scheduled scan on
+`main` can try [WhentoFly](https://whentofly.io/integrators). A Google
+verification challenge or rate limit still stops Google immediately.
+The backup never runs on a manual job, rerun, dry run, dashboard build,
+or a scan with only empty or filtered results. Disable it with
+`[backup] whentofly = false` in `config.toml`.
+
+- Each affected scan tries at most two routes from the failed or skipped
+  public plan. The daily budget is 60 live lookups, counting eight for each
+  request even on a cache hit or error. That allows seven requests per UTC
+  day. A provider limit stops further requests in the scan. There are no
+  retries, payment details, API keys or paid upgrades.
+- The request shares airports, dates, adult count and search filters with
+  WhentoFly. It omits price targets and Telegram details. Google seller
+  quotes are disabled. WhentoFly may still perform its own route comparison.
+  Existing private watches are never forwarded. A separate opt-in encrypted
+  `data/backup.sealed` can reserve the first slot for a rotating, same-airport
+  return watch. Its matching uses local nights at the destination.
+- Telegram receives at most one qualifying quote per route. It must meet
+  the configured absolute target per adult, with a current seller timestamp,
+  known marketing carriers for all segments and no self-transfer. Cached,
+  mixed, undated and ambiguous offers are withheld. The original booking
+  link may earn WhentoFly a commission. Verify the price and operating
+  carriers before booking.
+- The dashboard shows aggregate counts under **Scan details**. Backup results
+  never enter Google history, median alerts, the digest or recovery metrics.
+  Only usage counters, a rotation cursor and encrypted re-alert thresholds
+  persist. A Telegram acknowledgement does not prove receipt.
+
 ### v1.2 · Quote history and display
 
 - `data/prices.csv` keeps observed fares for two calendar years. Changes to airline preferences affect rankings and comparisons without deleting history.
