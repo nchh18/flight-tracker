@@ -1,11 +1,11 @@
 # Cheap fares from SIN
 
-Dashboard built 02 Jan 2027 19:32 SGT
+Dashboard built 02 Jan 2027 23:25 SGT
 
 > **Scan health · Unhealthy**<br>
-> 6 planned · 3 attempted · 0 answered · 0 fares · 3 errors · 3 skipped<br>
-> Unrecognised response (2) · Google requested verification or restricted access (1)<br>
-> Last attempt 02 Jan 2027 14:37 SGT · Last healthy scan unknown · Latest fare 31 Dec 2026 14:38 SGT
+> 6 planned · 6 attempted · 0 answered · 0 fares · 6 errors · 0 skipped<br>
+> Unrecognised response (6)<br>
+> Last attempt 02 Jan 2027 23:25 SGT · Last healthy scan unknown · Latest fare 31 Dec 2026 14:38 SGT
 
 Fares for 1 adult in economy, seen in the last 7 days. Return prices cover both directions. Airlines and stops describe only the outbound flight. Check the return leg and current price on Google Flights.
 
@@ -13,19 +13,29 @@ Fares for 1 adult in economy, seen in the last 7 days. Return prices cover both 
 
 Up to six searches from this scan. Prices are unconfirmed.
 
-- [Auckland (AKL) · Return · 26 Mar 2027 – 05 Apr 2027](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMjZqBRIDU0lOcgUSA0FLTBoaEgoyMDI3LTA0LTA1agUSA0FLTHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&tfu=EgQIABABIgA&curr=SGD)
-- [Oslo (OSL) · One-way · 27 Nov 2027](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMTEtMjdqBRIDU0lOcgUSA09TTEIBAUgBiAEBmAEC&hl=en&tfu=EgQIABABIgA&curr=SGD)
-- [Hong Kong (HKG) · Return · 15 Aug 2027 – 19 Aug 2027](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDgtMTVqBRIDU0lOcgUSA0hLRxoaEgoyMDI3LTA4LTE5agUSA0hLR3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&tfu=EgQIABABIgA&curr=SGD)
+- [Da Nang (DAD) · Return · 01 Apr 2027 – 05 Apr 2027](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMDFqBRIDU0lOcgUSA0RBRBoaEgoyMDI3LTA0LTA1agUSA0RBRHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&tfu=EgQIABABIgA&curr=SGD)
+- [Nice (NCE) · One-way · 02 Feb 2027](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDJqBRIDU0lOcgUSA05DRUIBAUgBiAEBmAEC&hl=en&tfu=EgQIABABIgA&curr=SGD)
+- [Vienna (VIE) · Return · 03 Feb 2027 – 13 Feb 2027](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMDNqBRIDU0lOcgUSA1ZJRRoaEgoyMDI3LTAyLTEzagUSA1ZJRXIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&tfu=EgQIABABIgA&curr=SGD)
+- [Melbourne (MEL) · Return · 09 Jun 2027 – 19 Jun 2027](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDYtMDlqBRIDU0lOcgUSA01FTBoaEgoyMDI3LTA2LTE5agUSA01FTHIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&tfu=EgQIABABIgA&curr=SGD)
+- [Hong Kong (HKG) · Return · 16 Mar 2027 – 23 Mar 2027](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTZqBRIDU0lOcgUSA0hLRxoaEgoyMDI3LTAzLTIzagUSA0hLR3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&tfu=EgQIABABIgA&curr=SGD)
+- [Hanoi (HAN) · Return · 14 Feb 2027 – 18 Feb 2027](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDItMTRqBRIDU0lOcgUSA0hBThoaEgoyMDI3LTAyLTE4agUSA0hBTnIFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&tfu=EgQIABABIgA&curr=SGD)
+
+</details>
+
+<details><summary>Failed rechecks · 1 unverified prices</summary>
+
+These older quotes are excluded from rankings.
+
+- Hong Kong (HKG) · Return · Tue 16 Mar – Tue 23 Mar · last seen at S$501 on 31 Dec 2026 14:38 SGT
 
 </details>
 
 **Asia-Pacific**
 
-- [Hong Kong](#hong-kong) S$501 return
 
-<details><summary>Regions without an eligible quote (8)</summary>
+<details><summary>Regions without an eligible quote (9)</summary>
 
-Thailand, Vietnam, Taiwan, China, Japan, Korea, Australia, New Zealand
+Thailand, Vietnam, Hong Kong, Taiwan, China, Japan, Korea, Australia, New Zealand
 
 </details>
 
@@ -40,12 +50,6 @@ Thailand, Vietnam, Taiwan, China, Japan, Korea, Australia, New Zealand
 Portugal, France, Ireland, Netherlands, Belgium, Germany, Luxembourg, Greece, Croatia, Slovenia, Austria, Czechia, Denmark, Sweden, Finland, Iceland, Norway
 
 </details>
-
-## Hong Kong
-
-- [**S$501**](https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDMtMTZqBRIDU0lOcgUSA0hLRxoaEgoyMDI3LTAzLTIzagUSA0hLR3IFEgNTSU5CAQFIAYgBAZgBAQ%3D%3D&hl=en&tfu=EgQIABABIgA&curr=SGD) · Hong Kong (HKG)<br>
-  Tue 16 Mar – Tue 23 Mar (7 nights)<br>
-  Outbound Singapore Airlines, direct · return unverified · Seen 31 Dec 2026 14:38 SGT
 
 ## Spain
 

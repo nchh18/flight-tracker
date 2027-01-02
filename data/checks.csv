@@ -11,3 +11,9 @@ checked_at,dest,trip,depart,ret,status,issue,attempts
 2027-01-02T06:37:17+00:00,MAD,ow,2027-10-14,,skipped,verification,0
 2027-01-02T06:37:17+00:00,FCO,ow,2027-11-11,,skipped,verification,0
 2027-01-02T06:37:17+00:00,CDG,ow,2027-01-29,,skipped,verification,0
+2027-01-02T15:25:09+00:00,DAD,rt,2027-04-01,2027-04-05,error,parse,1
+2027-01-02T15:25:09+00:00,NCE,ow,2027-02-02,,error,parse,1
+2027-01-02T15:25:09+00:00,VIE,rt,2027-02-03,2027-02-13,error,parse,1
+2027-01-02T15:25:09+00:00,MEL,rt,2027-06-09,2027-06-19,error,parse,1
+2027-01-02T15:25:09+00:00,HKG,rt,2027-03-16,2027-03-23,error,parse,1
+2027-01-02T15:25:09+00:00,HAN,rt,2027-02-14,2027-02-18,error,parse,1
